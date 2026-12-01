@@ -99,6 +99,11 @@ PROJECTS = [
     dict(num='07', title='PUNCH4NFDI Infrastructure', lang='HPC · storage',
          href='https://doi.org/10.1051/epjconf/202533701264',
          desc='Compute and storage infrastructure for the German National Research Data Infrastructure (NFDI): scalable, reliable HPC services for scientific data — the substrate that DRP-Hub and the AIP data services run on.'),
+    dict(num='08', title='OpenMHD-RS', lang='Rust · MPI · Rayon',
+         href='openmhd-rs/knowledge-graph/',
+         desc='An independent Rust implementation of vector-potential ideal MHD on moving Voronoi meshes, after Springel, Mayer &amp; Pakmor (2026), validated gate by gate on REANA on the way to a magnetised 3D galaxy-merger simulation. The <b>interactive knowledge graph</b> places the code at the centre of the 56 works it builds on and replays how its algorithms and physics were implemented.',
+         meta='interactive knowledge graph · 56 works · 731 commits · snapshot 30 Nov 2026',
+         details='openmhd_deepdive.html'),
 ]
 
 SW = [

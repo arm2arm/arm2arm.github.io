@@ -106,6 +106,18 @@ in the home overview and page meta update too.
    Read time is computed from the word count. **Never rename a published
    slug** — it is the post's URL.
 
+## Hosted static apps (not generated)
+
+`openmhd-rs/knowledge-graph/` is the interactive OpenMHD-RS knowledge graph,
+copied from `docs/images/knowledge_graph/` of
+[openmhd-rs-](https://github.com/arm2arm/openmhd-rs-) (project 08 links to it).
+`build.py` does not touch it. The hosted copy differs from the source only in
+its `<head>` (title, description, canonical, Open Graph card `card.jpg`,
+favicon, and a pre-paint script that follows the saved site theme), a
+breadcrumb back to the site, three outbound links, and intrinsic image sizes.
+Refresh it only together with a knowledge-graph refresh in openmhd-rs-, and
+update the snapshot date in project 08 and `content/pages/openmhd_deepdive.html`.
+
 ## Add a software repo / benchmark section
 
 - Software: append `('Name', 'Lang', 'description — HTML allowed', 'https://…', 'meta or ''')`
