@@ -1,0 +1,39 @@
+<div style="padding: 0 8px">
+      <details class="detail">
+        <summary>
+          <span class="dmark">▸</span>
+          <span class="dtitle">OpenMHD-RS deep dive</span>
+          <span class="dsub">vector-potential MHD on moving Voronoi meshes · gated validation · literature knowledge graph</span>
+        </summary>
+        <div class="dbody">
+
+          <h4>What it is</h4>
+          <p>An independent Rust 2024 implementation of the vector-potential ideal-MHD method on moving
+          Voronoi meshes described by Springel, Mayer &amp; Pakmor (2026), parallelised with MPI and Rayon.
+          It is not an AREPO fork and makes no claim of numerical equivalence. The long-term goal is a 3D
+          moving-mesh galaxy merger with self-gravitating, magnetised gas, stars and dark matter.</p>
+
+          <h4>Validation by gates</h4>
+          <p>Each stage advances only after preregistered numerical tests pass on REANA, one workflow per
+          case, with archived inputs, hashes and independent reviews. Accepted so far, each within a stated
+          scope: the method specification (M0), the periodic 2.5D reference solver (M1), static 3D Voronoi
+          geometry (M2a) and static 3D spatial operators (M2b). Moving-mesh 3D MHD (M2c) is in progress.</p>
+
+          <h4>The knowledge graph</h4>
+          <p>The interactive view puts the code at the centre and the 56 works it builds on around it,
+          grouped by research area and sized by how many repository files cite them. A time slider replays
+          how the literature and the code grew together, alongside a map of when each algorithm and piece
+          of physics was implemented.</p>
+          <div class="statline">
+            <div><div class="sv">56</div><div class="sk">works</div></div>
+            <div><div class="sv">731</div><div class="sk">commits</div></div>
+            <div><div class="sv">58,389</div><div class="sk">lines of Rust</div></div>
+            <div><div class="sv">M0–M2b</div><div class="sk">accepted gates</div></div>
+          </div>
+          <p class="rmeta" style="margin-top:18px">
+            <span>snapshot of 30 November 2026 · <a href="openmhd-rs/knowledge-graph/">open the interactive knowledge graph</a></span>
+            <span>code: <a href="https://github.com/arm2arm/openmhd-rs-" target="_blank" rel="noopener">github.com/arm2arm/openmhd-rs-</a> (MIT) · method: <a href="https://arxiv.org/abs/2609.35989" target="_blank" rel="noopener">arXiv:2609.35989</a></span>
+          </p>
+        </div>
+      </details>
+      </div>
