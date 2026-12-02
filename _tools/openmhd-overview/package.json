@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Static formula rendering for the OpenMHD-RS overview post",
+  "dependencies": {
+    "katex": "0.16.47"
+  }
+}

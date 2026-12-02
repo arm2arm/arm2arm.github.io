@@ -102,7 +102,7 @@ PROJECTS = [
     dict(num='08', title='OpenMHD-RS', lang='Rust · MPI · Rayon',
          href='openmhd-rs/knowledge-graph/',
          desc='An independent Rust implementation of vector-potential ideal MHD on moving Voronoi meshes, after Springel, Mayer &amp; Pakmor (2026), validated gate by gate on REANA on the way to a magnetised 3D galaxy-merger simulation. The <b>interactive knowledge graph</b> places the code at the centre of the 56 works it builds on and replays how its algorithms and physics were implemented.',
-         meta='interactive knowledge graph · 56 works · 731 commits · snapshot 30 Nov 2026',
+         meta='interactive knowledge graph · 56 works · 731 commits · snapshot 30 Nov 2026 · see also the <b>Blog</b> — its equations, plots and movies',
          details='openmhd_deepdive.html'),
 ]
 
@@ -349,11 +349,13 @@ def build_footer():
 </footer>''' % (SITE['footer'], links)
 
 def page(active, title, desc, body, mail=False, noindex=False,
-         path=None, og_type='website', jsonld=None):
+         path=None, og_type='website', jsonld=None, css=()):
     # `path` = output file relative to the repo root (drives canonical URL and
     # the relative `root` prefix for pages in subfolders such as blog/).
+    # `css` = extra stylesheets (repo-relative), linked before style.css.
     root = '../' * path.count('/') if path else ''
     meta = '' if (noindex or not path) else social_meta(path, title, desc, og_type, jsonld)
+    meta += ''.join('\n<link rel="stylesheet" href="%s%s">' % (root, c) for c in css)
     head_part = head(active, title, desc, root, meta)
     if noindex:
         head_part = head_part.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
@@ -577,7 +579,10 @@ def post_body(p):
     return frag(os.path.join('..', 'blog', p['slug'] + '.html'))
 
 def read_minutes(p):
-    words = len(re.sub(r'<[^>]+>', ' ', post_body(p)).split())
+    # rendered formulas (<!--math-->…<!--/math-->) and reference appendices
+    # (<!--reference-->…<!--/reference-->) are not counted as prose
+    body = re.sub(r'<!--(math|reference)-->.*?<!--/\1-->', ' ', post_body(p), flags=re.S)
+    words = len(re.sub(r'<[^>]+>', ' ', body).split())
     return max(1, round(words / 200))
 
 def blog_teaser():
@@ -647,7 +652,7 @@ def build_post(p):
           'author': {'@type': 'Person', 'name': SITE['name'], 'url': SITE_URL},
           'keywords': p.get('tags', [])}
     return page('blog', p['title'] + ' — ' + SITE['name'], H.escape(p['summary'], quote=True),
-                body, path=path, og_type='article', jsonld=ld)
+                body, path=path, og_type='article', jsonld=ld, css=p.get('css', ()))
 
 def build_feed():
     def x(s): return H.escape(H.unescape(s), quote=False)
