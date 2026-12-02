@@ -4,8 +4,15 @@
   <link href="https://arm2arm.github.io/blog/"/>
   <link rel="self" href="https://arm2arm.github.io/blog/feed.xml"/>
   <id>https://arm2arm.github.io/blog/</id>
-  <updated>2026-11-10T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Dr. Arman Khalatyan</name></author>
+  <entry>
+    <title>Magnetic Fields on a Moving Mesh: OpenMHD-RS in Equations, Plots and Movies</title>
+    <link href="https://arm2arm.github.io/blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html"/>
+    <id>https://arm2arm.github.io/blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>A guided tour of OpenMHD-RS, an independent Rust implementation of vector-potential magnetohydrodynamics on moving Voronoi meshes: all 58 displayed equations of its documentation, all 117 plots and six movies, from 2.5D Alfvén waves to moving 3D meshes and a collisionless galaxy merger.</summary>
+  </entry>
   <entry>
     <title>Eight GPUs, Two Generations: Benchmarking Open LLMs for an Astronomy Institute</title>
     <link href="https://arm2arm.github.io/blog/benchmarking-open-llms-on-a-mixed-gpu-server-10-11-2026.html"/>
