@@ -25,6 +25,18 @@
     "GPU Benchmarks",
     "HPC"
    ]
+  },
+  {
+   "slug": "interactive-galaxy-merger",
+   "date": "2026-12-04",
+   "title": "An interactive 3D galaxy merger",
+   "subtitle": "Recorded particle trajectories from OpenMHD-RS",
+   "summary": "Rotate and replay a collisionless merger of two model galaxies with 100 particles each.",
+   "tags": [
+    "Astronomy",
+    "Simulations",
+    "OpenMHD-RS"
+   ]
   }
  ]
 }
