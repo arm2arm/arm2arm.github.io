@@ -42,6 +42,30 @@
    "css": [
     "assets/katex/katex.min.css"
    ]
+  },
+  {
+   "slug": "interactive-galaxy-merger",
+   "date": "2026-12-04",
+   "title": "An interactive 3D galaxy merger",
+   "subtitle": "Recorded particle trajectories from OpenMHD-RS",
+   "summary": "Rotate and replay a collisionless merger of two model galaxies with 100 particles each.",
+   "tags": [
+    "Astronomy",
+    "Simulations",
+    "OpenMHD-RS"
+   ]
+  },
+  {
+   "slug": "openmhd-rs-development-progress-report",
+   "date": "2026-12-11",
+   "title": "OpenMHD-RS Development Progress Report",
+   "subtitle": "Five rotating gas disks on moving Voronoi meshes",
+   "summary": "Watch five moving-mesh gas disks, from steady rotation to thermal ripples in a 15,000-cell disk, and see where OpenMHD-RS stands on 3D MHD validation.",
+   "tags": [
+    "Computational Astrophysics",
+    "Simulations",
+    "OpenMHD-RS"
+   ]
   }
  ]
 }
