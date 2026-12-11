@@ -27,6 +27,23 @@
    ]
   },
   {
+   "slug": "openmhd-rs-in-equations-plots-and-movies-02-12-2026",
+   "date": "2026-12-02",
+   "title": "Magnetic Fields on a Moving Mesh: OpenMHD-RS in Equations, Plots and Movies",
+   "subtitle": "Every equation, plot and movie from an independent Rust implementation of vector-potential MHD on moving Voronoi meshes",
+   "summary": "A guided tour of OpenMHD-RS, an independent Rust implementation of vector-potential magnetohydrodynamics on moving Voronoi meshes: all 58 displayed equations of its documentation, all 117 plots and six movies, from 2.5D Alfvén waves to moving 3D meshes and a collisionless galaxy merger.",
+   "tags": [
+    "OpenMHD-RS",
+    "Astrophysics",
+    "Magnetohydrodynamics",
+    "Numerical Methods",
+    "Rust"
+   ],
+   "css": [
+    "assets/katex/katex.min.css"
+   ]
+  },
+  {
    "slug": "interactive-galaxy-merger",
    "date": "2026-12-04",
    "title": "An interactive 3D galaxy merger",

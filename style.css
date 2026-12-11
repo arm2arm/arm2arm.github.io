@@ -604,3 +604,60 @@ img { max-width: 100%; height: auto; display: block; }
   .blog-prose { font-size: 17px; line-height: 1.75; }
   .blog-prose h2 { font-size: 23px; }
 }
+
+/* posts with figures, movies and formulas (KaTeX markup rendered at build
+   time; its stylesheet comes from the post's "css" entry in blog.json) */
+.blog-prose [id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.blog-prose code { font-family: var(--mono); font-size: .8em; color: var(--ink); overflow-wrap: anywhere; }
+.blog-prose .nw { white-space: nowrap; }
+.post-list { margin: 0 0 1.4em; padding-left: 1.3em; }
+.post-list li { margin: .35em 0; }
+.toc { margin: 2em 0 2.4em; padding: 16px 22px 18px; border: 1px solid var(--rule); background: var(--paper-2); }
+.toc-title {
+  font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--muted); margin-bottom: 6px;
+}
+.toc ol { padding-left: 1.6em; font-size: 16px; line-height: 1.75; }
+.blog-prose .toc a { text-decoration: none; }
+.blog-prose .toc a:hover { text-decoration: underline; }
+.post-fig { margin: 2em 0 2.2em; }
+.post-fig .fig-link { display: block; }
+.post-fig img, .post-fig video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.post-fig video { background: #000; }
+.post-fig figcaption { font-size: 15px; line-height: 1.6; color: var(--muted); margin-top: .75em; }
+.fig-grid { display: grid; grid-template-columns: 1fr; gap: 0 24px; }
+.fig-grid .post-fig { margin: 18px 0 6px; }
+.fig-grid .post-fig figcaption { font-size: 14px; }
+.blog-prose .eq { margin: 1.5em 0 1.7em; }
+.blog-prose .katex { font-size: 1.1em; }
+/* display formulas are flush left (KaTeX fleqn); on wide screens they may run
+   into the free space right of the text column, and scroll when still wider */
+.blog-prose .katex-display {
+  margin: 0; padding: .3em 0 .5em; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent;
+}
+.blog-prose .katex-display::-webkit-scrollbar { height: 5px; }
+.blog-prose .katex-display::-webkit-scrollbar-thumb { background: var(--rule-strong); }
+.blog-prose .katex-display > .katex { font-size: 1.05em; color: var(--ink); }
+.blog-prose .katex-display.fleqn > .katex { padding-left: .8em; }
+.eq-note { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.eq-num { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+.eq-src { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.blog-prose .status { margin: 0 0 1.6em; }
+.blog-prose .status li { font-size: 15.5px; }
+.blog-prose .post-table { margin: 1.2em 0 1.8em; }
+.blog-prose .post-table th, .blog-prose .post-table td { vertical-align: top; }
+.blog-prose .atlas .dtitle { font-size: 19px; }
+.blog-prose .atlas + .atlas { margin-top: 14px; }
+@media (min-width: 600px) {
+  .fig-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 760px) {
+  .blog-prose .eq .katex-display { width: min(calc(var(--wrap) - 2 * var(--pad)), calc(100vw - 2 * var(--pad))); }
+}
+@media (max-width: 759px) {
+  .blog-prose .katex-display > .katex { font-size: 1em; }
+  .blog-prose .katex-display.fleqn > .katex { padding-left: 0; }
+  .blog-prose .post-table { white-space: normal; font-size: 14px; }
+  .blog-prose .post-table th, .blog-prose .post-table td { padding: 8px; min-width: 7em; }
+}

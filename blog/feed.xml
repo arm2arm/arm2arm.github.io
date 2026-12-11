@@ -21,6 +21,13 @@
     <summary>Rotate and replay a collisionless merger of two model galaxies with 100 particles each.</summary>
   </entry>
   <entry>
+    <title>Magnetic Fields on a Moving Mesh: OpenMHD-RS in Equations, Plots and Movies</title>
+    <link href="https://arm2arm.github.io/blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html"/>
+    <id>https://arm2arm.github.io/blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>A guided tour of OpenMHD-RS, an independent Rust implementation of vector-potential magnetohydrodynamics on moving Voronoi meshes: all 58 displayed equations of its documentation, all 117 plots and six movies, from 2.5D Alfvén waves to moving 3D meshes and a collisionless galaxy merger.</summary>
+  </entry>
+  <entry>
     <title>Eight GPUs, Two Generations: Benchmarking Open LLMs for an Astronomy Institute</title>
     <link href="https://arm2arm.github.io/blog/benchmarking-open-llms-on-a-mixed-gpu-server-10-11-2026.html"/>
     <id>https://arm2arm.github.io/blog/benchmarking-open-llms-on-a-mixed-gpu-server-10-11-2026.html</id>

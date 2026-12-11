@@ -106,6 +106,24 @@ in the home overview and page meta update too.
    Read time is computed from the word count. **Never rename a published
    slug** — it is the post's URL.
 
+### Posts with formulas, plots and movies
+
+- Formulas are rendered to static HTML before the post is written (KaTeX
+  0.16.47 in `assets/katex/`; no script runs on the page). A post that
+  contains them lists the stylesheet in its `blog.json` entry:
+  `"css": ["assets/katex/katex.min.css"]` — `build.py` links each listed
+  stylesheet before `style.css`.
+- Read time skips rendered formulas wrapped in `<!--math-->…<!--/math-->`
+  and appendices wrapped in `<!--reference-->…<!--/reference-->`.
+- Post styles: `.post-fig` (figure or movie with caption), `.fig-grid`,
+  `.eq`/`.eq-note`, `.toc`, `.post-list`, `.post-table` and collapsed
+  `.detail.atlas` groups.
+- The OpenMHD-RS overview post (2 December 2026) is **generated** by
+  `_tools/openmhd-overview/` (see its README; Jekyll does not publish
+  `_tools/`). Change the generator rather than the 850 kB fragment. Its media
+  are in `openmhd-rs/figures/` (WebP plots that mirror the repository paths)
+  and `openmhd-rs/movies/` (MP4 movies and posters).
+
 ## Hosted static apps (not generated)
 
 `openmhd-rs/knowledge-graph/` is the interactive OpenMHD-RS knowledge graph,
