@@ -131,7 +131,7 @@
 </script>
 <main id="main">
 <div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · 3 min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · 4 min read</p>
   <h1>OpenMHD-RS Development Progress Report</h1>
   <p class="meta">Dr. Arman Khalatyan · Computational Astrophysics · Simulations · OpenMHD-RS</p>
 </div></div>
@@ -196,7 +196,7 @@
 
 <p>On the gravity side, the merged matched-box replay reproduces the archived power-spectrum and halo-count verdicts against GADGET-4. The 32³ and 64³ dark-matter campaigns both retain their failed verdicts. The replay makes those comparisons reproducible as the cosmology solver develops. <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/docs/C1_PERIODIC_DARK_MATTER.md#replay-the-matched-gadget-4-verdicts" target="_blank" rel="noopener">Replay and measurements</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/96" target="_blank" rel="noopener">Replay PR</a>.</p>
 
-<p>As of 11 December 2026, the MHD local-timestep prototype is an open draft. Its separate 64³ fixed and rigid-rest vortex tests have reported startup, with endpoint verdicts pending in the public record. The draft tracks those tests and the shorter local-versus-global comparisons. <a href="https://github.com/arm2arm/openmhd-rs-/pull/100" target="_blank" rel="noopener">Local-timestep PR and current status</a>.</p>
+<p>As of 11 December 2026, the MHD local-timestep prototype remains an open draft. The draft reports that both separate 64³ vortex tests, one fixed and one rigid-rest, reached the endpoint with positive density and pressure. Both met the registered field and spectrum limits against the archived global-timestep runs. Both still missed every field limit and the spectrum limit against the independent Athena++ constrained-transport reference. <a href="https://github.com/arm2arm/openmhd-rs-/pull/100" target="_blank" rel="noopener">Local-timestep draft</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/3b541d91ed982c106f00a3e838db4cebd18b4314/benchmarks/m4/mhd_local_steps/SCALE_RESULTS.md" target="_blank" rel="noopener">Endpoint evidence</a>.</p>
     </article>
     <p class="post-foot"><a href="index.html">← All posts</a></p>
   </div>
