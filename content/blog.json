@@ -37,6 +37,18 @@
     "Simulations",
     "OpenMHD-RS"
    ]
+  },
+  {
+   "slug": "openmhd-rs-development-progress-report",
+   "date": "2026-12-11",
+   "title": "OpenMHD-RS Development Progress Report",
+   "subtitle": "Five rotating gas disks on moving Voronoi meshes",
+   "summary": "Watch five moving-mesh gas disks, from steady rotation to thermal ripples in a 15,000-cell disk, and see where OpenMHD-RS stands on 3D MHD validation.",
+   "tags": [
+    "Computational Astrophysics",
+    "Simulations",
+    "OpenMHD-RS"
+   ]
   }
  ]
 }
