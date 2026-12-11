@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="ocean">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1626">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' fill='%234FA3D1' font-family='Georgia'%3EA.%3C/text%3E%3C/svg%3E">
+<script>
+/* apply saved theme + accent before first paint — no flash.
+   Default (no saved choice): ocean + dark (blue). */
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+    var a = localStorage.getItem('accent');
+    if (a !== 'ocean' && a !== 'paper') { a = 'ocean'; }
+    var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"}[a + '-' + t];
+    var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"}[a + '-' + t];
+    var r = document.documentElement;
+    r.setAttribute('data-theme', t);
+    r.setAttribute('data-accent', a);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  } catch (e) {}
+})();
+</script>
+<title>OpenMHD-RS Development Progress Report — Dr. Arman Khalatyan</title>
+<meta name="description" content="Watch five moving-mesh gas disks, from steady rotation to thermal ripples in a 15,000-cell disk, and see where OpenMHD-RS stands on 3D MHD validation.">
+<link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Arman Khalatyan">
+<meta property="og:title" content="OpenMHD-RS Development Progress Report — Dr. Arman Khalatyan">
+<meta property="og:description" content="Watch five moving-mesh gas disks, from steady rotation to thermal ripples in a 15,000-cell disk, and see where OpenMHD-RS stands on 3D MHD validation.">
+<meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html">
+<meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "Watch five moving-mesh gas disks, from steady rotation to thermal ripples in a 15,000-cell disk, and see where OpenMHD-RS stands on 3D MHD validation.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">A. Khalatyan<span class="dot">.</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Home</a>
+      <a class="nav-link" href="../publications.html">Publications</a>
+      <a class="nav-link" href="../projects.html">Projects</a>
+      <a class="nav-link" href="../benchmarks.html">Benchmarks</a>
+      <a class="nav-link" href="../gallery.html">Gallery</a>
+      <a class="nav-link" href="../software.html">Software</a>
+      <a class="nav-link active" href="../blog/index.html" aria-current="page">Blog</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <span class="nav-tools">
+        <button type="button" class="accent-toggle" id="accent-toggle" aria-label="Switch to Paper palette" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</nav>
+<script>
+/* theme + accent toggles — persist per visitor */
+(function () {
+  var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"};
+  var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"};
+  function apply() {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') || 'light';
+    var a = r.getAttribute('data-accent') || 'ocean';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome[a + '-' + t]); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav[a + '-' + t] + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  }
+  var b1 = document.getElementById('theme-toggle');
+  if (b1) { b1.addEventListener('click', function () {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    apply();
+  }); }
+  var b2 = document.getElementById('accent-toggle');
+  if (b2) { b2.addEventListener('click', function () {
+    var r = document.documentElement;
+    var a = r.getAttribute('data-accent') === 'ocean' ? 'paper' : 'ocean';
+    r.setAttribute('data-accent', a);
+    try { localStorage.setItem('accent', a); } catch (e) {}
+    apply();
+  }); }
+})();
+</script>
+<main id="main">
+<div class="pagehead post-head"><div class="wrap">
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · 3 min read</p>
+  <h1>OpenMHD-RS Development Progress Report</h1>
+  <p class="meta">Dr. Arman Khalatyan · Computational Astrophysics · Simulations · OpenMHD-RS</p>
+</div></div>
+<section class="section">
+  <div class="wrap">
+    <article class="blog-prose">
+<p>Follow the gold dot in the first movie. It marks a mesh generator orbiting inside a rotating gas disk. Its Voronoi cell stretches and changes neighbors as the disk turns. Gas can cross the moving faces, so following that polygon does not mean following a fixed parcel of gas.</p>
+
+<p><a href="https://github.com/arm2arm/openmhd-rs-" target="_blank" rel="noopener">OpenMHD-RS</a> is an independent Rust implementation of an ideal magnetohydrodynamics (MHD) method for moving Voronoi meshes. The MHD solver evolves a cell-centered vector potential and reconstructs the magnetic field from its curl. The five films below come from a separate 2D ideal-gas demonstration of moving-mesh hydrodynamics. They use first-order finite-volume fluxes, reflecting box walls and prescribed radial gravity. The demonstrations evolve neither a magnetic field nor gas self-gravity.</p>
+
+<h2>Five views of a moving gas disk</h2>
+
+<h3 id="rotating-disk">Rotating Gaussian disk</h3>
+<figure class="disk-movie">
+  <video controls playsinline preload="none" width="1440" height="864" poster="../img/openmhd-disk/rotating.webp" aria-labelledby="rotating-disk" aria-describedby="rotating-caption">
+    <source src="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/rotating-voronoi-disk.mp4" type="video/mp4">
+  </video>
+  <figcaption id="rotating-caption">Color shows gas surface density. Three mesh generators leave trails, and the inset follows the gold generator and its changing Voronoi polygon. <span class="disk-movie-file">950 cells · 16 seconds · 10.7 MiB · <a href="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/rotating-voronoi-disk.mp4" download target="_blank" rel="noopener">Download MP4</a></span></figcaption>
+</figure>
+
+<h3 id="heated-disk">Steady central heating</h3>
+<figure class="disk-movie">
+  <video controls playsinline preload="none" width="1440" height="864" poster="../img/openmhd-disk/heated.webp" aria-labelledby="heated-disk" aria-describedby="heated-caption">
+    <source src="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/heated-voronoi-disk.mp4" type="video/mp4">
+  </video>
+  <figcaption id="heated-caption">A stationary Gaussian heater adds internal energy near the origin. Cell color shows surface density times temperature, numerically equal to pressure in the adopted units. The final mass-weighted central temperature within radius 0.45 is 0.50 in code units, compared with 0.35 without heating. <span class="disk-movie-file">950 cells · 16 seconds · 14.0 MiB · <a href="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/heated-voronoi-disk.mp4" download target="_blank" rel="noopener">Download MP4</a></span></figcaption>
+</figure>
+
+<h3 id="pulsing-disk">Ten bursts in a faster disk</h3>
+<figure class="disk-movie">
+  <video controls playsinline preload="none" width="1440" height="864" poster="../img/openmhd-disk/pulsing.webp" aria-labelledby="pulsing-disk" aria-describedby="pulsing-caption">
+    <source src="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/pulsing-voronoi-disk.mp4" type="video/mp4">
+  </video>
+  <figcaption id="pulsing-caption">The disk starts with 1.5 times the original angular speed and a correspondingly adjusted radial field. The lower-right panel shows the mass-weighted annular radial-velocity difference from a matched heat-off run. The first crest passes radii 0.45, 0.85 and 1.25 in that order. <span class="disk-movie-file">1,250 cells · 30 seconds · 31.4 MiB · <a href="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/pulsing-voronoi-disk.mp4" download target="_blank" rel="noopener">Download MP4</a></span></figcaption>
+</figure>
+
+<h3 id="exponential-disk">Pulses in an exponential disk</h3>
+<figure class="disk-movie">
+  <video controls playsinline preload="none" width="1440" height="864" poster="../img/openmhd-disk/exponential.webp" aria-labelledby="exponential-disk" aria-describedby="exponential-caption">
+    <source src="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/exponential-voronoi-disk.mp4" type="video/mp4">
+  </video>
+  <figcaption id="exponential-caption">The initial surface density follows a softened, tapered exponential on a dilute background. The rotation curve is nearly flat across the main disk. The film compresses 30 units of simulation time into 15 seconds. <span class="disk-movie-file">1,500 cells · 15 seconds · 25.8 MiB · <a href="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/exponential-voronoi-disk.mp4" download target="_blank" rel="noopener">Download MP4</a></span></figcaption>
+</figure>
+
+<h3 id="exponential-15k-disk">The exponential disk at 15,000 cells</h3>
+<figure class="disk-movie">
+  <video controls playsinline preload="none" width="1440" height="864" poster="../img/openmhd-disk/exponential-15k.webp" aria-labelledby="exponential-15k-disk" aria-describedby="exponential-15k-caption">
+    <source src="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/exponential-15k-voronoi-disk.mp4" type="video/mp4">
+  </video>
+  <figcaption id="exponential-15k-caption">The same ideal-gas setup uses ten times as many cells, with the same prescribed radial gravity and sequence of heat pulses. The heated run reached simulation time 30 in 6,678 accepted steps. The first crest again reached the three sampled radii in outward order. <span class="disk-movie-file">15,000 cells · 15 seconds · 48.8 MiB · <a href="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/exponential-15k-voronoi-disk.mp4" download target="_blank" rel="noopener">Download MP4</a></span></figcaption>
+</figure>
+
+<p>The tenfold cell-count increase gives a finer view of the flow. Establishing convergence would require a resolution ladder with a common error measure. Self-gravitating and magnetized disks have their own proposed validation milestones. <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/galaxy/ROTATING_VORONOI_DISK_MOVIES.md" target="_blank" rel="noopener">Repository movie index</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/docs/ROADMAP.md#m6--self-gravitating-disc-physics-future-unscheduled" target="_blank" rel="noopener">Disc physics roadmap</a>.</p>
+
+<h2>What has been validated</h2>
+
+<p>The accepted M1 reference passed 58 registered checks over 214 fresh cases on periodic fixed or rigidly translated 2.5D meshes. In 2.5D the fields depend on two coordinates and retain all three vector components. The project also accepted scoped tests for static 3D Voronoi geometry and magnetic reconstruction. The December M2c qualification covers regular fixed and rigid 3D meshes for standing and travelling Alfvén waves. <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/tests/reference/m1_final_acceptance/README.md" target="_blank" rel="noopener">M1 evidence</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/docs/ROADMAP.md" target="_blank" rel="noopener">Milestone scopes</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/85" target="_blank" rel="noopener">M2c decision</a>.</p>
+
+<h2>Recent results and work in progress</h2>
+
+<p>The broader M2 physical gate closed without a pass. A merged opt-in dual-energy scheme addresses pressure recovery when kinetic energy dominates. Both subsequent 64³ globally stepped Orszag–Tang runs reached their endpoints with positive density and pressure. Both still missed the frozen field-accuracy and magnetic-spectrum limits. A separate merged optimization removed serial mesh-sweep and face-exchange work while reproducing the compared scientific traces byte for byte. <a href="https://github.com/arm2arm/openmhd-rs-/pull/90" target="_blank" rel="noopener">M2 decision</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/benchmarks/m2/dual_energy/RESULTS.md" target="_blank" rel="noopener">Dual-energy vortex measurements</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/98" target="_blank" rel="noopener">Endpoint results PR</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/97" target="_blank" rel="noopener">Scaling PR</a>.</p>
+
+<p>On the gravity side, the merged matched-box replay reproduces the archived power-spectrum and halo-count verdicts against GADGET-4. The 32³ and 64³ dark-matter campaigns both retain their failed verdicts. The replay makes those comparisons reproducible as the cosmology solver develops. <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/docs/C1_PERIODIC_DARK_MATTER.md#replay-the-matched-gadget-4-verdicts" target="_blank" rel="noopener">Replay and measurements</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/96" target="_blank" rel="noopener">Replay PR</a>.</p>
+
+<p>As of 11 December 2026, the MHD local-timestep prototype is an open draft. Its separate 64³ fixed and rigid-rest vortex tests have reported startup, with endpoint verdicts pending in the public record. The draft tracks those tests and the shorter local-versus-global comparisons. <a href="https://github.com/arm2arm/openmhd-rs-/pull/100" target="_blank" rel="noopener">Local-timestep PR and current status</a>.</p>
+    </article>
+    <p class="post-foot"><a href="index.html">← All posts</a></p>
+  </div>
+</section></main>
+<footer class="footbar">
+  <div class="wrap">
+    <span class="cr">© 2026 Dr. Arman Khalatyan · Leibniz Institute for Astrophysics Potsdam</span>
+    <span class="fl">
+      <a href="https://github.com/arm2arm" target="_blank" rel="noopener">GitHub</a> · <a href="https://orcid.org/0000-0002-8913-0690" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/arm2arm" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

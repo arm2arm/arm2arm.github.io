@@ -585,6 +585,10 @@ img { max-width: 100%; height: auto; display: block; }
 .blog-prose h3 { font-size: 21px; }
 .blog-prose strong { color: var(--ink); font-weight: 500; }
 .blog-prose a { text-decoration: underline; text-underline-offset: 3px; }
+.disk-movie { margin: 0 0 2em; }
+.disk-movie video { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; background: #101318; }
+.disk-movie figcaption { margin-top: .6em; font-size: .9em; line-height: 1.55; }
+.disk-movie-file { display: block; margin-top: .35em; color: var(--muted); }
 /* the closing italic notes read as an aside */
 .blog-prose p:last-child, .blog-prose p:nth-last-child(2):has(> em:only-child) {
   font-size: 15px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1.1em;
