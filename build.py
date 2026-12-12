@@ -101,8 +101,8 @@ PROJECTS = [
          desc='Compute and storage infrastructure for the German National Research Data Infrastructure (NFDI): scalable, reliable HPC services for scientific data — the substrate that DRP-Hub and the AIP data services run on.'),
     dict(num='08', title='OpenMHD-RS', lang='Rust · MPI · Rayon',
          href='openmhd-rs/knowledge-graph/',
-         desc='An independent Rust implementation of vector-potential ideal MHD on moving Voronoi meshes, after Springel, Mayer &amp; Pakmor (2026), validated gate by gate on REANA on the way to a magnetised 3D galaxy-merger simulation. The <b>interactive knowledge graph</b> places the code at the centre of the 56 works it builds on and replays how its algorithms and physics were implemented.',
-         meta='interactive knowledge graph · 56 works · 731 commits · snapshot 30 Nov 2026 · see also the <b>Blog</b> — its equations, plots and movies',
+         desc='An independent Rust implementation of vector-potential ideal MHD on moving Voronoi meshes, after Springel, Mayer &amp; Pakmor (2026), validated gate by gate on REANA on the way to a magnetised 3D galaxy-merger simulation. The <b>interactive knowledge graph</b> connects 74 works to the code and tracks 37 components. The <b>development report</b> covers gas refinement, 3D magnetic tests and an isolated disk encounter.',
+         meta='interactive knowledge graph · 74 works · 1,587 commits · development snapshot 12 Dec 2026 · see also the <b>Blog</b> — its equations, plots and movies',
          details='openmhd_deepdive.html'),
 ]
 
@@ -651,6 +651,8 @@ def build_post(p):
           'datePublished': p['date'], 'url': page_url(path),
           'author': {'@type': 'Person', 'name': SITE['name'], 'url': SITE_URL},
           'keywords': p.get('tags', [])}
+    if 'updated' in p:
+        ld['dateModified'] = p['updated']
     return page('blog', p['title'] + ' — ' + SITE['name'], H.escape(p['summary'], quote=True),
                 body, path=path, og_type='article', jsonld=ld, css=p.get('css', ()))
 
@@ -665,8 +667,8 @@ def build_feed():
     <id>%s</id>
     <updated>%sT00:00:00Z</updated>
     <summary>%s</summary>
-  </entry>''' % (x(p['title']), url, url, p['date'], x(p['summary'])))
-    updated = BLOG['posts'][0]['date'] if BLOG['posts'] else '2026-01-01'
+  </entry>''' % (x(p['title']), url, url, p.get('updated', p['date']), x(p['summary'])))
+    updated = max((p.get('updated', p['date']) for p in BLOG['posts']), default='2026-01-01')
     return '''<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>%s — Blog</title>
@@ -687,7 +689,7 @@ def build_sitemap():
         lastmod = ''
         if name.startswith('blog/') and name != 'blog/index.html':
             slug = name[5:-5]
-            lastmod = next(('<lastmod>%s</lastmod>' % p['date'] for p in BLOG['posts'] if p['slug'] == slug), '')
+            lastmod = next(('<lastmod>%s</lastmod>' % p.get('updated', p['date']) for p in BLOG['posts'] if p['slug'] == slug), '')
         urls.append('  <url><loc>%s</loc>%s</url>' % (page_url(name), lastmod))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % '\n'.join(urls))
@@ -760,6 +762,8 @@ def check_content():
                 issues.append('blog post missing %r: %s' % (k, p.get('slug', '?')))
         if not re.match(r'^\d{4}-\d{2}-\d{2}$', p.get('date', '')):
             issues.append('blog post date must be YYYY-MM-DD: %s' % p.get('slug', '?'))
+        if 'updated' in p and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', p['updated']) or p['updated'] < p['date']):
+            issues.append('invalid post update date: %s' % p.get('slug', '?'))
         if not os.path.exists(os.path.join(CONTENT, 'blog', p.get('slug', '') + '.html')):
             issues.append('blog post body missing: content/blog/%s.html' % p.get('slug', '?'))
     return issues

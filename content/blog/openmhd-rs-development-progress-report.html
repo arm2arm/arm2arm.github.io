@@ -1,8 +1,147 @@
+<p id="december-2026"><strong>Updated 13 December 2026.</strong> In the movie below, watch the gas where two filaments meet. The cells move inward with the flow. When a dense cell still carries enough mass, the code can add a new site and redistribute gas across the new polygons. The run starts with 4,096 gas cells and ends with 4,918.</p>
+
+<p><a href="#encounter"><strong>Watch the galaxy merger and see the results</strong></a> · <a href="../openmhd-rs/knowledge-graph/">Explore the code and its references</a></p>
+
+<figure class="post-fig">
+  <video controls playsinline preload="none" width="1824" height="828" poster="../openmhd-rs/figures/december-2026/gas.webp" aria-label="Gas and dark matter in a planar expanding box" aria-describedby="gas-caption">
+    <source src="../openmhd-rs/movies/planar-gas-64.mp4" type="video/mp4">
+  </video>
+  <figcaption id="gas-caption">From redshift 49 to the present. The left panel follows the dark matter, the middle shows gas density and the right enlarges a 6 Mpc/h square of the Voronoi mesh. Pink dots mark inserted gas sites. The movie uses 73 simulation outputs. <a href="../openmhd-rs/movies/planar-gas-64.mp4">Open the movie</a></figcaption>
+</figure>
+
+<p>This is the first result here that combines an expanding background, live dark matter and gas on a refining mesh. It is a two-dimensional test. The next question is whether the same structures survive changes in force resolution, timestep and dimensionality.</p>
+
+<nav class="toc" aria-label="Report sections">
+  <div class="toc-title">In this report</div>
+  <ol>
+    <li><a href="#gas-box">What refinement changed</a></li>
+    <li><a href="#mhd-recovery">Six 3D magnetic tests recovered</a></li>
+    <li><a href="#clocks-and-ranks">Individual timesteps and 96-core runs</a></li>
+    <li><a href="#gravity">What the 64³ gravity test measures</a></li>
+    <li><a href="#encounter">Galaxy merger movie and results</a></li>
+    <li><a href="#evidence">The knowledge graph and next tests</a></li>
+    <li><a href="#disk-archive">The original five rotating disks</a></li>
+  </ol>
+</nav>
+
+<h2 id="gas-box">What refinement changed</h2>
+<p>The periodic square is 50 comoving Mpc/h across. Its synthetic initial density varies in two directions and repeats unchanged along the third. We assigned 16% of the mass to gas and the rest to 4,096 dark matter particles. Both contribute to the same 64² particle-mesh gravity calculation. The gas is adiabatic, with no magnetic field, cooling or star formation.</p>
+
+<p>A <a href="https://arxiv.org/abs/1503.07868">predictive Lloyd correction</a> nudges each mesh generator toward the centroid of its future cell. In this run the mean offset fell by only 0.27%. Refinement had a larger visible effect. The first insertion occurred at redshift 6.37. The following comparison keeps the initial conditions and mesh motion the same and changes whether cells can be added.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/refinement.webp"><img loading="lazy" src="../openmhd-rs/figures/december-2026/refinement.webp" width="2584" height="1224" alt="The same dense region with 271 fixed-count sites and 629 adaptive sites."></a>
+  <figcaption>A 2 Mpc/h square at redshift zero. Its median cell width, measured as the square root of the polygon area, falls from 0.118 to 0.077 Mpc/h. All three runs use Lloyd motion. The right panel halves the step cap.</figcaption>
+</figure>
+
+<table class="bench-table post-table">
+  <caption>Three runs to redshift zero</caption>
+  <thead><tr><th scope="col">Gas mesh</th><th scope="col">Final cells</th><th scope="col">Steps</th><th scope="col">Peak gas density / mean</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Fixed count</th><td>4,096</td><td>820</td><td>114.95</td></tr>
+    <tr><th scope="row">Adaptive</th><td>4,918</td><td>982</td><td>138.57</td></tr>
+    <tr><th scope="row">Adaptive, half the step cap</th><td>4,920</td><td>1,091</td><td>138.59</td></tr>
+  </tbody>
+</table>
+
+<p>Halving the upper bound on the step changed the large-scale gas density modes by 0.030% in relative L2 norm. Holding the cell count fixed changed them by 1.13%. Both comparisons use the same particle-mesh grid and Fourier modes with 0 &lt; |n| ≤ 8. The adaptive run took ten successful retries. Relative gas mass drift stayed below 3 × 10⁻¹⁴. These are checks on this first-order planar model, whose <a href="https://arxiv.org/abs/astro-ph/9710119">supercomoving variables</a> account for expansion.</p>
+
+<h2 id="mhd-recovery">Six 3D magnetic tests recovered</h2>
+<p>On 9 December, the 3D campaign missed six checks. The new opt-in method, called Drift, passed all six in one 28-case REANA campaign. It uses a projected initial field and a revised face calculation. The campaign covered a transported sphere, a blast and an Orszag–Tang vortex, each on a fixed grid and on a grid in uniform translation.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/progress.webp"><img loading="lazy" src="../openmhd-rs/figures/december-2026/progress.webp" width="1856" height="1376" alt="Progression from six failed checks to all six passing on the Drift build."></a>
+  <figcaption>The same pass limits apply throughout. Each row is one build. The six columns are the physical checks. The original 9 December failures remain part of the record.</figcaption>
+</figure>
+
+<p>The closest result was the translating vortex. Its x-momentum error was 0.014684 against a limit of 0.014969, a margin of 1.9%. Its magnetic spectrum error was 0.003059 against 0.003334. All 13 checkpoint hashes agreed in an independent run on a second machine.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/vortex.webp"><img loading="lazy" src="../openmhd-rs/figures/december-2026/vortex.webp" width="2240" height="1544" alt="Midplane slices from the fixed and rigidly translated 64 cubed vortex comparison."></a>
+  <figcaption>At t = 1, the three left columns show the constrained-transport reference and the two Drift runs. The right columns show signed differences. The registered check uses volume averages on a common 16³ grid.</figcaption>
+</figure>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/blast.webp"><img loading="lazy" src="../openmhd-rs/figures/december-2026/blast.webp" width="2240" height="1544" alt="Magnetized blast compared with the reference at t = 0.02."></a>
+  <figcaption>The same Drift build on the magnetized blast. Each row shows density, pressure or magnetic field across the midplane.</figcaption>
+</figure>
+
+<p>The method reconstructs the magnetic field from a vector potential. We still measure divergence independently. The translating vortex gave normalized RMS values of 0.02580 for the cell least-squares and face-mean operators and 0.02704 for the limited-face operator. The results apply to regular periodic grids with a shared clock. Deforming 3D cells and changes of neighbours remain separate tests.</p>
+
+<h2 id="clocks-and-ranks">Individual timesteps and 96-core runs</h2>
+<p>When neighbouring cells advance at different rates, both must receive the same flux with opposite signs. The slower cell stores its share until it advances. A restart test stops while some of those deposits are still pending. On a prescribed two-level schedule, halving the timestep reduced the magnetic error by about a factor of four.</p>
+
+<p>Letting the fluid select the schedule exposed a failure. The local wave speed could change after a cell chose its step. Both initial runs needed retries. Reserving one eighth of each starting Courant limit left enough room in these two 16³ tests. The fixed and translating vortices completed 10 and 11 mixed intervals respectively without a retry. The tests ended at t = 1/64. A long run with local timesteps on a deforming grid is still open.</p>
+
+<p>In a separate synchronized test, four 8³ blast and vortex restarts matched serial output byte for byte when switching from 96 MPI ranks to eight ranks with twelve threads each. A weighted Peano–Hilbert ordering divides the face work. Each rank still holds the full cell state and repeats reconstruction and projection.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/scaling.webp"><img loading="lazy" src="../openmhd-rs/figures/december-2026/scaling.webp" width="1980" height="1179" alt="Elapsed time and data received for different MPI and thread layouts in the planar gas calculation."></a>
+  <figcaption>With the same 96 cores, eight ranks with twelve threads each exchanged much less data. The panels count all data received by ranks, including transfers within a node.</figcaption>
+</figure>
+
+<p>The planar gas calculation took 216.28 seconds on one core, 92.44–92.82 seconds on 96 ranks and 69.62–69.81 seconds with eight ranks and twelve threads each. The hybrid layout cut total received data from 306.22 to 22.55 GiB. This small box makes the cost of copying data evident. The next parallel work is to keep only the cells and neighbouring data each rank needs.</p>
+
+<h2 id="gravity">What the 64³ gravity test measures</h2>
+<p>The new TreePM path uses a mesh for long-range gravity and reciprocal octree interactions with quadrupole moments for short-range forces. The <a href="https://arxiv.org/abs/2010.03567">GADGET-4 paper</a> describes the force split. <a href="https://arxiv.org/abs/astro-ph/0003209">Dehnen’s tree method</a> motivates treating interactions symmetrically.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/gravity.webp"><img loading="lazy" src="../openmhd-rs/figures/december-2026/gravity.webp" width="2392" height="1006" alt="The 64 cubed dark matter force comparison and the time spent evaluating the particle mesh and tree."></a>
+  <figcaption>The acceleration comparison tests parallel reproducibility. Accuracy against a fully opened tree is a separate, smaller experiment.</figcaption>
+</figure>
+
+<p>For one configuration of 262,144 dark matter particles on a 128³ force mesh, the acceleration field on 96 ranks differed from the serial version by 2.18 × 10⁻¹⁶ in relative L2 norm. Agreement between two layouts can coexist with a physical error. In the separate matched-box comparison, only 6 of 12 power-spectrum bands passed at 64³, and just 1 of 12 passed the timestep comparison. We still need to separate those errors before interpreting structure growth in a coupled 3D box.</p>
+
+<h2 id="encounter">Galaxy merger over 10 billion years</h2>
+<p>In this separate experiment, two disks start 780 kpc apart on a bound orbit. Each has an exponential gas disk and a live, truncated <a href="https://arxiv.org/abs/astro-ph/9611107">Navarro–Frenk–White halo</a>. The orbit uses <a href="https://arxiv.org/abs/1205.6864">Local Group scales</a>. The outcome for the real Milky Way and Andromeda <a href="https://arxiv.org/abs/2408.00064">remains uncertain</a>.</p>
+
+<figure class="post-fig">
+  <video controls playsinline preload="none" width="1600" height="768" poster="../openmhd-rs/figures/december-2026/passage.webp" aria-label="Two coplanar disks and their live halos over 10 billion years" aria-describedby="passage-caption">
+    <source src="../openmhd-rs/movies/isolated-pair.mp4" type="video/mp4">
+  </video>
+  <figcaption id="passage-caption">Each galaxy begins with 10,000 isothermal gas cells and 10,000 dark matter particles. The left panel projects the three-dimensional halos. The right panel follows a 14 kpc square around the gas core of the first disk. The 501 outputs are 20 million years apart. The first 7.70 billion years ran on 96 cores and the final 2.30 billion years on 48. The zoom changes and the gas colour scale stays fixed. <a href="../openmhd-rs/movies/isolated-pair.mp4">Open the movie</a></figcaption>
+</figure>
+
+<p>The disks first passed within 31.75 kpc at 4.06 billion years and moved apart again. To distinguish a flyby from a merger, we tracked the central material of each original galaxy separately. The gas centers had to stay within 5 kpc and the halo centers within 10 kpc for at least 750 million years of sampled time. From 6.94 to 7.70 billion years, both conditions held at all 39 outputs.</p>
+
+<p>At 7.70 billion years the gas centers were 0.14 kpc apart and the halo centers 0.32 kpc apart. A separate gas knot 10.3 kpc away held 10.24% of all the gas within a radius of 2 kpc. The central aperture held 63.6%. The original cores had coalesced, but the knot warranted a closer look.</p>
+
+<p>This is an exploratory isothermal model with planar gas, three-dimensional halos and no stellar disk. It uses fixed gas masses and a modified <a href="https://arxiv.org/abs/0912.0629">Voronoi pressure force</a>. At 7.70 billion years, 44.6% of the gas cells were smaller than the area used to soften the pressure calculation. At 10 billion years that share was 45.2%. This limits how precisely we can interpret the central density.</p>
+
+<p><strong>The single-disk control changes the interpretation.</strong> The gas half-mass radius fell from 5.83 to 2.20 kpc by the time of the pair’s first passage, even in isolation. It reached 1.61 kpc after 7.70 billion years. The model contracts significantly on its own. We cannot attribute the dense center to the encounter alone.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/history.webp"><img src="../openmhd-rs/figures/december-2026/history.webp" loading="lazy" width="2240" height="1120" alt="The pair separates again after first passage and coalesces later. A single gas disk also contracts substantially."></a>
+  <figcaption>The shaded interval marks 760 million years of sampled coalescence. The pink dashed line follows the isolated 48-core control. The final separations are below the 1.1 kpc gravitational softening scale. <a href="../openmhd-rs/figures/december-2026/history.csv">Download the time series</a></figcaption>
+</figure>
+
+<h3 id="remnant">What happened to the second gas knot?</h3>
+<p>At 7.70 billion years the image still showed a second bright patch, so we followed the pair for another 2.30 billion years. We switched from 96 to 48 cores and first checked that the restart reproduced the previous endpoint byte for byte.</p>
+
+<p>We measured the strongest gas concentration more than 5 kpc from the common center, using a 2 kpc aperture at each output. This follows the strongest peak, which may change identity. From 8.14 billion years onward this aperture held less than 5% of the gas and both pairs of centers stayed together by the original distance criteria. Over the final 760 million years its largest share was 1.63%. At 10 billion years it held 229 of the 20,000 gas cells, or 1.15%.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/remnant.webp"><img src="../openmhd-rs/figures/december-2026/remnant.webp" loading="lazy" width="1920" height="922" alt="At 10 billion years the dark matter and gas each have one dominant central concentration. The enlarged mesh shows the compact gas core."></a>
+  <figcaption>At 10 billion years the measured gas and halo separations were both below the 1.1 kpc force softening scale. The simulation resolves a sustained merger of the original cores. It cannot establish that the remnant has reached equilibrium. Download the <a href="../openmhd-rs/figures/december-2026/apertures.csv">gas and halo counts</a> and <a href="../openmhd-rs/figures/december-2026/continuation.csv">48-core measurements</a>.</figcaption>
+</figure>
+
+
+<h2 id="evidence">The knowledge graph and next tests</h2>
+<p>The <a href="../openmhd-rs/knowledge-graph/">interactive knowledge graph</a> follows 64 cited works and ten named methods across 37 components. Move the time slider to see when the gravity, mesh and parallel methods entered the code. A star on the <a href="../openmhd-rs/knowledge-graph/#map-h">implementation map</a> marks a recorded acceptance decision with a specific scope.</p>
+
+<p>The graph records 1,587 commits and 92,566 lines of Rust at development snapshot <code>0de1662a25</code> on 12 December. The measurements here include subsequent runs. The recovery and pilot code live on a development branch. Public source links point to identical files on <a href="https://github.com/arm2arm/openmhd-rs-/tree/4b28fa13ce6e40949d78d58c4911cbbcb298ae51">the published revision</a>. The graph labels other paths as development copies.</p>
+
+<p><a href="../openmhd-rs/figures/december-2026/measurements.json">Download the measurements</a> for the four 64³ endpoints, the fluid-selected timestep tests, the three planar runs and both stages of the galaxy merger. The file includes source identifiers, diagnostic values and frame hashes.</p>
+
+<p>The target is <strong>64³ moving gas cells plus 64³ dark matter particles</strong> in an expanding volume. First come small 3D tests of reciprocal gas and particle forces, energy accounting and restart. Then we can compare shared and individual clocks, test mesh refinement under collapse and repeat across MPI layouts. Only after those comparisons can we judge a much larger cosmological calculation.</p>
+
+<hr>
+<h2 id="disk-archive">11 December archive · five rotating disks</h2>
+<p>The original report below records the status before the 28-case recovery. Its five disk movies use prescribed forces.</p>
+
 <p>Follow the gold dot in the first movie. It marks a mesh generator orbiting inside a rotating gas disk. Its Voronoi cell stretches and changes neighbors as the disk turns. Gas can cross the moving faces, so following that polygon does not mean following a fixed parcel of gas.</p>
 
 <p><a href="https://github.com/arm2arm/openmhd-rs-" target="_blank" rel="noopener">OpenMHD-RS</a> is an independent Rust implementation of an ideal magnetohydrodynamics (MHD) method for moving Voronoi meshes. The MHD solver evolves a cell-centered vector potential and reconstructs the magnetic field from its curl. The five films below come from a separate 2D ideal-gas demonstration of moving-mesh hydrodynamics. They use first-order finite-volume fluxes, reflecting box walls and prescribed radial gravity. The demonstrations evolve neither a magnetic field nor gas self-gravity.</p>
-
-<h2>Five views of a moving gas disk</h2>
 
 <h3 id="rotating-disk">Rotating Gaussian disk</h3>
 <figure class="disk-movie">
@@ -46,11 +185,11 @@
 
 <p>The tenfold cell-count increase gives a finer view of the flow. Establishing convergence would require a resolution ladder with a common error measure. Self-gravitating and magnetized disks have their own proposed validation milestones. <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/galaxy/ROTATING_VORONOI_DISK_MOVIES.md" target="_blank" rel="noopener">Repository movie index</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/docs/ROADMAP.md#m6--self-gravitating-disc-physics-future-unscheduled" target="_blank" rel="noopener">Disc physics roadmap</a>.</p>
 
-<h2>What has been validated</h2>
+<h2>Validation as of 11 December</h2>
 
 <p>The accepted M1 reference passed 58 registered checks over 214 fresh cases on periodic fixed or rigidly translated 2.5D meshes. In 2.5D the fields depend on two coordinates and retain all three vector components. The project also accepted scoped tests for static 3D Voronoi geometry and magnetic reconstruction. The December M2c qualification covers regular fixed and rigid 3D meshes for standing and travelling Alfvén waves. <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/tests/reference/m1_final_acceptance/README.md" target="_blank" rel="noopener">M1 evidence</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/docs/ROADMAP.md" target="_blank" rel="noopener">Milestone scopes</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/85" target="_blank" rel="noopener">M2c decision</a>.</p>
 
-<h2>Recent results and work in progress</h2>
+<h2>Work in progress on 11 December</h2>
 
 <p>The broader M2 physical gate closed without a pass. A merged opt-in dual-energy scheme addresses pressure recovery when kinetic energy dominates. Both subsequent 64³ globally stepped Orszag–Tang runs reached their endpoints with positive density and pressure. Both still missed the frozen field-accuracy and magnetic-spectrum limits. A separate merged optimization removed serial mesh-sweep and face-exchange work while reproducing the compared scientific traces byte for byte. <a href="https://github.com/arm2arm/openmhd-rs-/pull/90" target="_blank" rel="noopener">M2 decision</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/41ccb33d112525fc4fbf2f8ab9bde483a565e024/benchmarks/m2/dual_energy/RESULTS.md" target="_blank" rel="noopener">Dual-energy vortex measurements</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/98" target="_blank" rel="noopener">Endpoint results PR</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/97" target="_blank" rel="noopener">Scaling PR</a>.</p>
 

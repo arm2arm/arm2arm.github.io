@@ -58,9 +58,10 @@
   {
    "slug": "openmhd-rs-development-progress-report",
    "date": "2026-12-11",
+   "updated": "2026-12-13",
    "title": "OpenMHD-RS Development Progress Report",
-   "subtitle": "Five rotating gas disks on moving Voronoi meshes",
-   "summary": "Watch five moving-mesh gas disks, from steady rotation to thermal ripples in a 15,000-cell disk, and see where OpenMHD-RS stands on 3D MHD validation.",
+   "subtitle": "Moving gas cells, self-gravity and the tests behind a 3D simulation",
+   "summary": "Watch two galaxies merge over 10 billion years and gas form filaments in a 50 Mpc/h square. Explore the updated knowledge graph, six recovered 3D MHD checks and the 96-core results.",
    "tags": [
     "Computational Astrophysics",
     "Simulations",
