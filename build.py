@@ -603,6 +603,14 @@ def person_jsonld():
         'sameAs': same,
     }
 
+def post_date(p, *, compact=False):
+    """Show revisions explicitly while keeping the original publication date."""
+    published = '<time datetime="%s">%s</time>' % (p['date'], nice_date(p['date']))
+    if 'updated' not in p:
+        return nice_date(p['date']) if compact else published
+    modified = 'Updated <time datetime="%s">%s</time>' % (p['updated'], nice_date(p['updated']))
+    return modified if compact else published + ' · ' + modified
+
 def build_blog_index():
     rows = []
     for p in BLOG['posts']:
@@ -611,7 +619,7 @@ def build_blog_index():
         <div class="rhead"><span class="rnum">%s</span><span class="rtitle">%s</span></div>
         <p class="rdesc">%s</p>
         <div class="rmeta"><span>%d min read</span><span>%s</span></div>
-      </a>''' % (p['slug'], nice_date(p['date']), H.escape(p['title']),
+      </a>''' % (p['slug'], post_date(p, compact=True), H.escape(p['title']),
                  H.escape(p['summary']), read_minutes(p), tags))
     n = len(BLOG['posts'])
     body = '''<div class="pagehead"><div class="wrap">
@@ -633,7 +641,7 @@ def build_post(p):
     path = 'blog/%s.html' % p['slug']
     tags = ' · '.join(H.escape(t) for t in p.get('tags', []))
     body = '''<div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="%s">%s</time> · %d min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · %s · %d min read</p>
   <h1>%s</h1>
   <p class="meta">%s · %s</p>
 </div></div>
@@ -644,7 +652,7 @@ def build_post(p):
     </article>
     <p class="post-foot"><a href="index.html">← All posts</a></p>
   </div>
-</section>''' % (p['date'], nice_date(p['date']), read_minutes(p), H.escape(p['title']),
+</section>''' % (post_date(p), read_minutes(p), H.escape(p['title']),
                  H.escape(SITE['name']), tags, post_body(p))
     ld = {'@context': 'https://schema.org', '@type': 'BlogPosting',
           'headline': p['title'], 'description': p['summary'],
