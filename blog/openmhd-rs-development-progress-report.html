@@ -40,17 +40,17 @@
 })();
 </script>
 <title>OpenMHD-RS Development Progress Report — Dr. Arman Khalatyan</title>
-<meta name="description" content="Watch two galaxies merge over 10 billion years and gas form filaments in a 50 Mpc/h square. Explore the updated knowledge graph, six recovered 3D MHD checks and the 96-core results.">
+<meta name="description" content="Explore 79 works in the updated knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.">
 <link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Dr. Arman Khalatyan">
 <meta property="og:title" content="OpenMHD-RS Development Progress Report — Dr. Arman Khalatyan">
-<meta property="og:description" content="Watch two galaxies merge over 10 billion years and gas form filaments in a 50 Mpc/h square. Explore the updated knowledge graph, six recovered 3D MHD checks and the 96-core results.">
+<meta property="og:description" content="Explore 79 works in the updated knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.">
 <meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html">
 <meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "Watch two galaxies merge over 10 billion years and gas form filaments in a 50 Mpc/h square. Explore the updated knowledge graph, six recovered 3D MHD checks and the 96-core results.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"], "dateModified": "2026-12-13"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "Explore 79 works in the updated knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"], "dateModified": "2026-12-16"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -131,16 +131,18 @@
 </script>
 <main id="main">
 <div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · Updated <time datetime="2026-12-13">13 December 2026</time> · 13 min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · Updated <time datetime="2026-12-16">16 December 2026</time> · 15 min read</p>
   <h1>OpenMHD-RS Development Progress Report</h1>
   <p class="meta">Dr. Arman Khalatyan · Computational Astrophysics · Simulations · OpenMHD-RS</p>
 </div></div>
 <section class="section">
   <div class="wrap">
     <article class="blog-prose">
-<p id="december-2026">In the movie below, watch the gas where two filaments meet. The cells move inward with the flow. When a dense cell still carries enough mass, the code can add a new site and redistribute gas across the new polygons. The run starts with 4,096 gas cells and ends with 4,918.</p>
+<p id="december-2026"><strong>16 December update</strong> · <a href="#december-16">Moving waves, MPI restarts and the 12 remaining core checks</a> · <a href="../openmhd-rs/knowledge-graph/">Knowledge graph</a></p>
 
-<p><a href="#encounter"><strong>Watch the galaxy merger and see the results</strong></a> · <a href="../openmhd-rs/knowledge-graph/">Explore the code and its references</a></p>
+<p>In the movie below, watch the gas where two filaments meet. The cells move inward with the flow. When a dense cell still carries enough mass, the code can add a new site and redistribute gas across the new polygons. The run starts with 4,096 gas cells and ends with 4,918.</p>
+
+<p><a href="#encounter"><strong>Watch the galaxy merger and see the results</strong></a></p>
 
 <figure class="post-fig">
   <video controls playsinline preload="none" width="1824" height="828" poster="../openmhd-rs/figures/december-2026/gas.webp" aria-label="Gas and dark matter in a planar expanding box" aria-describedby="gas-caption">
@@ -154,6 +156,7 @@
 <nav class="toc" aria-label="Report sections">
   <div class="toc-title">In this report</div>
   <ol>
+    <li><a href="#december-16">What changed on 16 December</a></li>
     <li><a href="#gas-box">What refinement changed</a></li>
     <li><a href="#mhd-recovery">Six 3D magnetic tests recovered</a></li>
     <li><a href="#clocks-and-ranks">Individual timesteps and 96-core runs</a></li>
@@ -163,6 +166,39 @@
     <li><a href="#disk-archive">The original five rotating disks</a></li>
   </ol>
 </nav>
+
+<h2 id="december-16">16 December · How far can we trust the moving mesh?</h2>
+
+<p>We can pause a moving-mesh calculation with gas transfers still pending, change the number of MPI ranks and recover the same result. A harder test asks how accurately the mesh carries a magnetic wave as the cells change shape. These two tests give different answers.</p>
+
+<p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/docs/M3_PARALLEL_RESULTS.md">parallel tests</a>, a checkpoint written on two ranks resumed on four with 32 cells still waiting for their next update. All five comparisons reproduced the serial trajectory. On an 8³ mesh with eight ranks, sending the face measurements needed for flux calculations only to the ranks that use them reduced total received bytes by 1.60%. Every rank still reconstructs the full geometry.</p>
+
+<p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/tests/reference/m2c_oblique_wave/b01-errors-w92-20261216/README.md">deforming mesh test</a>, the constant gauge and mean magnetic field passed their checks in all three reference frames through window 92 of 128. Yet at that point the magnetic errors on the 8³ mesh were 68.84% of the standing wave amplitude and 68.71% of the travelling wave amplitude. Preserving a mean field leaves room for large errors in the wave itself.</p>
+
+<figure class="post-fig">
+  <video controls playsinline muted preload="none" width="1280" height="720" poster="../openmhd-rs/knowledge-graph/evolution-preview.jpg" aria-label="The development of OpenMHD-RS and its literature from 3 November to 16 December 2026">
+    <source src="../openmhd-rs/knowledge-graph/knowledge_graph_evolution.mp4" type="video/mp4">
+  </video>
+  <figcaption>Each frame advances six hours through the development history. In the <a href="../openmhd-rs/knowledge-graph/">interactive graph</a>, select a paper to see where the code cites it, or use the slider to revisit an earlier date. The <a href="../openmhd-rs/knowledge-graph/#results">roadmap</a> shows the latest snapshot.</figcaption>
+</figure>
+
+<table class="bench-table post-table">
+  <caption>Core solver and release checks on 16 December 2026</caption>
+  <thead><tr><th scope="col">Milestone</th><th scope="col">Checked</th><th scope="col">Open</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">M0 · Numerical specification</th><td>7/7</td><td>0</td></tr>
+    <tr><th scope="row">M1 · Serial reference</th><td>9/9</td><td>0</td></tr>
+    <tr><th scope="row">M2 · Moving 3D MHD</th><td>34/39</td><td>5</td></tr>
+    <tr><th scope="row">M3 · MPI and Rayon</th><td>15/16</td><td>1</td></tr>
+    <tr><th scope="row">M4 · Adaptation, clocks and gravity</th><td>11/15</td><td>4</td></tr>
+    <tr><th scope="row">M5 · Release validation</th><td>4/6</td><td>2</td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">Core and release</th><td>80/92</td><td>12</td></tr></tfoot>
+</table>
+
+<p>That gives <strong>87.0%</strong> for the core and release checks. Including cosmology and the planned disc experiments gives <strong>96 of 141 (68.1%)</strong>. Each item counts once. The effort varies considerably. For example, the last MPI item includes distributing the remaining geometry and measuring performance across nodes.</p>
+
+<p>The updated <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/docs/galaxy/M6_DISC_METHODS.md">disc review</a> separates the planned local shearing sheet and stratified gas and dust tests from the global protoplanetary disc literature. Five more papers now appear in the graph, including work on disc winds, spiral formation and the gravitational force in thin discs.</p>
 
 <h2 id="gas-box">What refinement changed</h2>
 <p>The periodic square is 50 comoving Mpc/h across. Its synthetic initial density varies in two directions and repeats unchanged along the third. We assigned 16% of the mass to gas and the rest to 4,096 dark matter particles. Both contribute to the same 64² particle-mesh gravity calculation. The gas is adiabatic, with no magnetic field, cooling or star formation.</p>
@@ -267,13 +303,13 @@
 
 
 <h2 id="evidence">The knowledge graph and next tests</h2>
-<p>The <a href="../openmhd-rs/knowledge-graph/">interactive knowledge graph</a> follows 64 cited works and ten named methods across 37 components. Move the time slider to see when the gravity, mesh and parallel methods entered the code. A star on the <a href="../openmhd-rs/knowledge-graph/#map-h">implementation map</a> marks a recorded acceptance decision with a specific scope.</p>
+<p>The <a href="../openmhd-rs/knowledge-graph/">interactive knowledge graph</a> follows 69 cited works and ten named methods across 42 components. Move the time slider to see when the gravity, mesh and parallel methods entered the code. A star on the <a href="../openmhd-rs/knowledge-graph/#map-h">implementation map</a> marks a recorded acceptance decision with a specific scope.</p>
 
-<p>The graph records 1,587 commits and 92,566 lines of Rust at development snapshot <code>0de1662a25</code> on 12 December. The measurements here include subsequent runs. The recovery and pilot code live on a development branch. Public source links point to identical files on <a href="https://github.com/arm2arm/openmhd-rs-/tree/4b28fa13ce6e40949d78d58c4911cbbcb298ae51">the published revision</a>. The graph labels other paths as development copies.</p>
+<p>The <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/docs/DEVELOPMENT_STATUS.md">public source snapshot</a> at <code>06e7300112</code> on 16 December contains 2,657 commits and 138,694 lines of Rust. The history replay reproduced all 2,921 selected text files byte for byte. The graph links directly to the source files at that revision.</p>
 
 <p><a href="../openmhd-rs/figures/december-2026/measurements.json">Download the measurements</a> for the four 64³ endpoints, the fluid-selected timestep tests, the three planar runs and both stages of the galaxy merger. The file includes source identifiers, diagnostic values and frame hashes.</p>
 
-<p>The target is <strong>64³ moving gas cells plus 64³ dark matter particles</strong> in an expanding volume. First come small 3D tests of reciprocal gas and particle forces, energy accounting and restart. Then we can compare shared and individual clocks, test mesh refinement under collapse and repeat across MPI layouts. Only after those comparisons can we judge a much larger cosmological calculation.</p>
+<p>The target is <strong>64³ moving gas cells plus 64³ dark matter particles</strong> in an expanding volume. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/benchmarks/cosmology/coupled-box/RESULTS.md">small 3D tests</a> now follow the growth of a perturbation and the first crossing of particle layers with fixed comoving gas sites, zero magnetic field and one clock. We still need to close the energy budget on moving cells, compare individual clocks against a shared clock and validate refinement during collapse across MPI layouts.</p>
 
 <hr>
 <h2 id="disk-archive">11 December archive · five rotating disks</h2>

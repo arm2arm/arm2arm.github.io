@@ -102,7 +102,7 @@ PROJECTS = [
     dict(num='08', title='OpenMHD-RS', lang='Rust · MPI · Rayon',
          href='openmhd-rs/knowledge-graph/',
          desc='An independent Rust implementation of vector-potential ideal MHD on moving Voronoi meshes, after Springel, Mayer &amp; Pakmor (2026), validated gate by gate on REANA on the way to a magnetised 3D galaxy-merger simulation. The <b>interactive knowledge graph</b> connects 74 works to the code and tracks 37 components. The <b>development report</b> covers gas refinement, 3D magnetic tests and an isolated disk encounter.',
-         meta='interactive knowledge graph · 74 works · 1,587 commits · development snapshot 12 Dec 2026 · see also the <b>Blog</b> — its equations, plots and movies',
+         meta='interactive knowledge graph · 79 works · 2,657 commits · public snapshot 16 Dec 2026 · see also the <b>Blog</b> — its equations, plots and movies',
          details='openmhd_deepdive.html'),
 ]
 
