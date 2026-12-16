@@ -31,9 +31,22 @@
 
 <p>We can pause a moving-mesh calculation with gas transfers still pending, change the number of MPI ranks and recover the same result. A harder test asks how accurately the mesh carries a magnetic wave as the cells change shape. These two tests give different answers.</p>
 
-<p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/docs/M3_PARALLEL_RESULTS.md">parallel tests</a>, a checkpoint written on two ranks resumed on four with 32 cells still waiting for their next update. All five comparisons reproduced the serial trajectory. On an 8³ mesh with eight ranks, sending the face measurements needed for flux calculations only to the ranks that use them reduced total received bytes by 1.60%. Every rank still reconstructs the full geometry.</p>
+<p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/docs/M3_PARALLEL_RESULTS.md">parallel tests</a>, a checkpoint written on two ranks resumed on four with 32 cells still waiting for their next update. All five comparisons reproduced the serial trajectory. On an 8³ mesh with eight ranks, sending the face measurements needed for flux calculations only to the ranks that use them reduced total received bytes by 1.60%. At that revision, every rank still reconstructed the full geometry.</p>
 
 <p id="mpi-december-16"><strong>Later on 16 December, after the graph snapshot.</strong> In a <a href="https://github.com/arm2arm/openmhd-rs-/blob/f126ec0e8c8f17d837804bdc09373ae2750d40a4/benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md">second comparison</a>, we divided the ordered cell list into sets of up to 512 entries. Each rank sent one record for all the cells it owned in a set. On the same 8³, eight-rank problem this reduced the number of records from 8,192 to 128 over 16 steps. The mesh measurements accounted for only part of the communication, so their 40.71% reduction translated into <strong>5.64% fewer bytes received overall</strong>, from 314.06 to 296.36 MB. Every step still matched the serial calculation. We need repeated runs on the same nodes before drawing conclusions about speed.</p>
+
+<p id="mpi-memory-december-16">How much of the mesh does each rank need to keep? We measured two lists on the same 8³ problem. A cell’s owner now keeps its oriented faces. After fitting the vector potential and exchanging the projection coefficients, each rank can also release neighbour lists it no longer needs for gas and magnetic updates.</p>
+
+<table class="bench-table post-table" id="mpi-lists">
+  <caption>Memory allocated across eight ranks at the first synchronized step</caption>
+  <thead><tr><th scope="col">List</th><th scope="col">Before → after</th><th scope="col">Saved</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="https://github.com/arm2arm/openmhd-rs-/blob/6f3227e51ad5dbd5d2d82fc6d405ff876c158b34/benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md">Cell faces</a></th><td>7.37 → 0.92 MB</td><td>87.5%</td></tr>
+    <tr><th scope="row"><a href="https://github.com/arm2arm/openmhd-rs-/blob/2ac1e4e41ebf0a99d44d394b8bb0146e544fb724/benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md">Operator neighbours</a></th><td>1.47 → 0.51 MB</td><td>65.4%</td></tr>
+  </tbody>
+</table>
+
+<p>All 16 steps matched the serial calculation. Sending two more measurements per cell increased the number of bytes received by the application by 0.31%, from 296.36 to 297.28 MB. Releasing the operator lists added no traffic. The percentages in the table apply only to those lists. Each rank still builds the full neighbour list during setup, so peak memory and speed across multiple nodes remain open questions.</p>
 
 <p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/tests/reference/m2c_oblique_wave/b01-errors-w92-20261216/README.md">deforming mesh test</a>, the constant gauge and mean magnetic field passed their checks in all three reference frames through window 92 of 128. Yet at that point the magnetic errors on the 8³ mesh were 68.84% of the standing wave amplitude and 68.71% of the travelling wave amplitude. Preserving a mean field leaves room for large errors in the wave itself.</p>
 
