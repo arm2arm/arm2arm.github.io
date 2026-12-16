@@ -57,6 +57,28 @@ HOME_OVERVIEW = frag('home_overview.html')
 HOME_RESEARCH = frag('home_research.html')
 BENCH_SECTIONS = frag('bench_sections.html')
 
+def openmhd_summary():
+    """Use the same public snapshot and final time bin as the interactive graph."""
+    from datetime import date
+
+    graph = os.path.join(BASE, 'openmhd-rs', 'knowledge-graph', 'index.html')
+    with open(graph, encoding='utf-8') as f:
+        data = re.findall(r'<script\b[^>]*\bid="kg-data"[^>]*>(.*?)</script>', f.read(), re.S)
+    if len(data) != 1:
+        sys.exit('Expected one OpenMHD-RS graph data block in ' + graph)
+    snapshot = json.loads(data[0])
+    if snapshot['public'] != snapshot['snapshot'] or len(snapshot['commits']) != snapshot['nCommits']:
+        sys.exit('OpenMHD-RS graph history differs from the public snapshot')
+    methods = sum(work['kind'] == 'named' for work in snapshot['works'])
+    core = [snapshot['roadmap']['M%d' % i] for i in range(6)]
+    return dict(cited=len(snapshot['works']) - methods, methods=methods,
+                components=len(snapshot['components']), commits=snapshot['nCommits'],
+                lines=sum(snapshot['loc'][-1]), accepted=sum(e[1] == 'accept' for e in snapshot['events']),
+                done=sum(m['done'] for m in core), total=sum(m['total'] for m in core),
+                date=date.fromisoformat(snapshot['snapshotTime'][:10]))
+
+OPENMHD = openmhd_summary()
+
 # Single source of truth for the browser-chrome + favicon colors; emitted
 # as JSON into both inline scripts (a 5th palette = add one entry here +
 # one CSS block in style.css).
@@ -101,8 +123,13 @@ PROJECTS = [
          desc='Compute and storage infrastructure for the German National Research Data Infrastructure (NFDI): scalable, reliable HPC services for scientific data — the substrate that DRP-Hub and the AIP data services run on.'),
     dict(num='08', title='OpenMHD-RS', lang='Rust · MPI · Rayon',
          href='openmhd-rs/knowledge-graph/',
-         desc='An independent Rust implementation of vector-potential ideal MHD on moving Voronoi meshes, after Springel, Mayer &amp; Pakmor (2026), validated gate by gate on REANA on the way to a magnetised 3D galaxy-merger simulation. The <b>interactive knowledge graph</b> connects 74 works to the code and tracks 37 components. The <b>development report</b> covers gas refinement, 3D magnetic tests and an isolated disk encounter.',
-         meta='interactive knowledge graph · 79 works · 2,657 commits · public snapshot 16 Dec 2026 · see also the <b>Blog</b> — its equations, plots and movies',
+         desc=('An independent Rust implementation of vector-potential ideal MHD on moving Voronoi meshes, '
+               'based on Springel, Mayer &amp; Pakmor (2026). The <b>interactive knowledge graph</b> connects '
+               '{cited} cited works and {methods} named methods to {components} project components. '
+               'The <b>development report</b> '
+               'covers gas refinement, 3D magnetic tests and an isolated disk encounter.').format_map(OPENMHD),
+         meta=('{commits:,} commits · public snapshot {date:%d %b %Y} · '
+               '{done} of {total} core checks complete').format_map(OPENMHD),
          details='openmhd_deepdive.html'),
 ]
 
@@ -474,7 +501,10 @@ def build_projects():
     for p in PROJECTS:
         rows.append(project_row(p))
         if p.get('details'):
-            rows.append('\n' + frag(p['details']))
+            details = frag(p['details'])
+            if p['details'] == 'openmhd_deepdive.html':
+                details = details.format_map(OPENMHD)
+            rows.append('\n' + details)
     body = '''<div class="pagehead"><div class="wrap">
   <h1>Projects</h1>
   <p class="meta"><span class="n">%d</span> active research &amp; infrastructure projects</p>
