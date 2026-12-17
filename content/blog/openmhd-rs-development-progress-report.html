@@ -1,4 +1,4 @@
-<p id="december-2026"><strong>16 December update</strong> · <a href="#december-16">Moving waves, MPI restarts and the 12 remaining core checks</a> · <a href="../openmhd-rs/knowledge-graph/">Knowledge graph</a></p>
+<p id="december-2026"><strong>17 December update</strong> · <a href="#mpi-setup">How much of the mesh does each MPI rank need?</a> · <a href="#december-16">Moving waves, MPI restarts and the 12 remaining core checks</a> · <a href="../openmhd-rs/knowledge-graph/">Knowledge graph</a></p>
 
 <p>In the movie below, watch the gas where two filaments meet. The cells move inward with the flow. When a dense cell still carries enough mass, the code can add a new site and redistribute gas across the new polygons. The run starts with 4,096 gas cells and ends with 4,918.</p>
 
@@ -35,18 +35,23 @@
 
 <p id="mpi-december-16"><strong>Later on 16 December, after the graph snapshot.</strong> In a <a href="https://github.com/arm2arm/openmhd-rs-/blob/f126ec0e8c8f17d837804bdc09373ae2750d40a4/benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md">second comparison</a>, we divided the ordered cell list into sets of up to 512 entries. Each rank sent one record for all the cells it owned in a set. On the same 8³, eight-rank problem this reduced the number of records from 8,192 to 128 over 16 steps. The mesh measurements accounted for only part of the communication, so their 40.71% reduction translated into <strong>5.64% fewer bytes received overall</strong>, from 314.06 to 296.36 MB. Every step still matched the serial calculation. We need repeated runs on the same nodes before drawing conclusions about speed.</p>
 
-<p id="mpi-memory-december-16">How much of the mesh does each rank need to keep? We measured two lists on the same 8³ problem. A cell’s owner now keeps its oriented faces. After fitting the vector potential and exchanging the projection coefficients, each rank can also release neighbour lists it no longer needs for gas and magnetic updates.</p>
+<p id="mpi-memory-december-16">How much of the mesh does each rank need to keep? We measured the same 8³ problem at three points in the calculation. A cell’s owner stores its oriented faces. The gas and magnetic updates need a second list of neighbouring cells. Building the magnetic field from the vector potential can require neighbours up to three cells away.</p>
 
 <table class="bench-table post-table" id="mpi-lists">
   <caption>Memory allocated across eight ranks at the first synchronized step</caption>
-  <thead><tr><th scope="col">List</th><th scope="col">Before → after</th><th scope="col">Saved</th></tr></thead>
+  <thead><tr><th scope="col">List and stage</th><th scope="col">Before → after</th><th scope="col">Saved</th></tr></thead>
   <tbody>
     <tr><th scope="row"><a href="https://github.com/arm2arm/openmhd-rs-/blob/6f3227e51ad5dbd5d2d82fc6d405ff876c158b34/benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md">Cell faces</a></th><td>7.37 → 0.92 MB</td><td>87.5%</td></tr>
-    <tr><th scope="row"><a href="https://github.com/arm2arm/openmhd-rs-/blob/2ac1e4e41ebf0a99d44d394b8bb0146e544fb724/benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md">Operator neighbours</a></th><td>1.47 → 0.51 MB</td><td>65.4%</td></tr>
+    <tr><th scope="row"><a href="https://github.com/arm2arm/openmhd-rs-/blob/2ac1e4e41ebf0a99d44d394b8bb0146e544fb724/benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md">Operator neighbours during transport</a></th><td>1.47 → 0.51 MB</td><td>65.4%</td></tr>
+    <tr><th scope="row"><a href="https://github.com/arm2arm/openmhd-rs-/blob/2a3d76f8561a27899e190d3a699e0a98c48c6634/benchmarks/m4/moving-bins/owners/scaling/compact/SPARSE_SETUP.md">Operator neighbours during setup</a></th><td>1.47 → 0.53 MB</td><td>64.2%</td></tr>
   </tbody>
 </table>
 
-<p>All 16 steps matched the serial calculation. Sending two more measurements per cell increased the number of bytes received by the application by 0.31%, from 296.36 to 297.28 MB. Releasing the operator lists added no traffic. The percentages in the table apply only to those lists. Each rank still builds the full neighbour list during setup, so peak memory and speed across multiple nodes remain open questions.</p>
+<p>All 16 steps matched the serial calculation. Sending two more measurements per cell increased the number of bytes received by the application by 0.31%, from 296.36 to 297.28 MB. Neither change to the operator lists added traffic. The last two rows measure the same lists at different stages. Their savings cannot be added or applied to total memory.</p>
+
+<p id="mpi-setup"><strong>17 December · Can we avoid building the full list in the first place?</strong> Yes, for this test. Each rank kept the rows it needed for transport and looked up more distant neighbours while fitting the field. The 0.53 MB includes 16,384 bytes to check that no neighbour went missing. The eight-rank 8³ run took 205 seconds, compared with 187 for the control. Each rank still holds a copy of the face measurements and the identities of the samples used in each fit. We need repeated runs on the same nodes to measure the effect on speed and peak memory.</p>
+
+<p><strong>Does a restart survive a change in rank count?</strong> In a separate 4³ test, we restarted on four ranks from a two-rank checkpoint with 32 cells still waiting for their next update. All 14 remaining steps matched the serial calculation. The final checkpoint matched byte for byte.</p>
 
 <p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/tests/reference/m2c_oblique_wave/b01-errors-w92-20261216/README.md">deforming mesh test</a>, the constant gauge and mean magnetic field passed their checks in all three reference frames through window 92 of 128. Yet at that point the magnetic errors on the 8³ mesh were 68.84% of the standing wave amplitude and 68.71% of the travelling wave amplitude. Preserving a mean field leaves room for large errors in the wave itself.</p>
 
