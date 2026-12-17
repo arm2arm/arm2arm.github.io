@@ -58,10 +58,10 @@
   {
    "slug": "openmhd-rs-development-progress-report",
    "date": "2026-12-11",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "title": "OpenMHD-RS Development Progress Report",
    "subtitle": "Moving gas cells, self-gravity and the tests behind a 3D simulation",
-   "summary": "Explore 79 works in the updated knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.",
+   "summary": "Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.",
    "tags": [
     "Computational Astrophysics",
     "Simulations",
