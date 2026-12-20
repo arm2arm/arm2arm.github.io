@@ -1,0 +1,91 @@
+<p>We stopped a simulation running on two parallel processes, restarted it on four and got a checkpoint identical to the serial run, byte for byte. Then we asked how much energy changed when the code split or merged a gas cell without advancing time. The answer was large enough to keep the gravity test open.</p>
+
+<p>That distinction matters for OpenMHD-RS, our Rust code for following gas and magnetic fields on a moving Voronoi mesh. By 20 December, we had checked off <strong>80 of 92 core and release items</strong>. Over the project’s first seven weeks, Codex processed an estimated <strong>15.44 billion tokens</strong>. Most of that volume came from reading familiar context again.</p>
+
+<nav class="toc" aria-label="Report sections">
+  <div class="toc-title">20 December 2026</div>
+  <ol>
+    <li><a href="#gravity">What happened when the mesh changed?</a></li>
+    <li><a href="#experiments">What changed on the experimental branches?</a></li>
+    <li><a href="#status">Which 12 core checks remain?</a></li>
+    <li><a href="#usage">How did we count the tokens?</a></li>
+  </ol>
+</nav>
+
+<h2 id="gravity">What happened when the mesh changed?</h2>
+
+<p>The <a href="https://github.com/arm2arm/openmhd-rs-/pull/310">new test on the main branch</a> starts with 64 gas cells and 64 gravitating particles in a periodic cube. The cube does not expand. Gas cells can take steps of two different lengths. Gravity operates on three time levels, with forces computed on an 8³ grid. This small problem lets us follow individual transfers between processes, called MPI ranks.</p>
+
+<p>After 16 blocks of time, three merges and eleven splits had taken the mesh from 64 to 72 gas cells. Running on four ranks from the start and switching from two to four ranks halfway through both reproduced the serial endpoint. In the four-rank run, <strong>500 of 1,228 transfers</strong> carried flux waiting for a later cell update. In the two-rank first half, none of the 228 transfers did. That left us without a test of pending flux moving across a two-rank boundary in this configuration.</p>
+
+<p>To find the source of the energy change, we measured the sum of mechanical and gravitational potential energy immediately before and after each mesh edit. During the edits, the cumulative change was <strong>+0.002616</strong> in code units. During the time integration it was <strong>−0.0000000662</strong>. The largest jump came from redistributing the gas mass over the gravity grid. Taking shorter gravity steps left that jump in place.</p>
+
+<p>All three independent estimates of magnetic divergence also exceeded the prescribed limit of 10⁻¹⁰, even at the initial sample. A reliable restart can reproduce these errors exactly. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/21351b815ee48be34ebe832fe1a7eb8f5095e152/benchmarks/m4/adaptation/DENSITY.md#measured-opening-transient">measurements and replay instructions</a> include the failed checks.</p>
+
+<h3 id="experiments">Two follow-up experiments</h3>
+
+<p>We tested two changes on separate development branches. The roadmap counts below refer to the merged code at <a href="https://github.com/arm2arm/openmhd-rs-/commit/21351b815ee48be34ebe832fe1a7eb8f5095e152">21351b8</a>.</p>
+
+<p><strong>Keeping mass in place during an edit.</strong> In <a href="https://github.com/arm2arm/openmhd-rs-/pull/311">the gravity experiment</a>, we assigned short gas steps to a quarter of the box and ran the same sequence of edits with two methods of distributing mass. The two-rank segment now moved 80 pending updates. Fitting the new cell weights to preserve mass at each gravity grid point reduced the cumulative energy change during edits from +0.002616 to <strong>−3.90 × 10⁻¹⁴</strong>. During integration the change was still −4.99 × 10⁻⁸. The two methods gave increasingly different accelerations on finer gravity grids. We still need an independent force reference. <a href="https://github.com/arm2arm/openmhd-rs-/blob/502228c1cb3b69ae09f88be31b33fc7959cd948d/benchmarks/m4/adaptation/LIVE.md#measurements-on-20-december-2026">See the 23 runs and their energy budgets</a>.</p>
+
+<p><strong>Measuring magnetic divergence.</strong> In <a href="https://github.com/arm2arm/openmhd-rs-/pull/312">a separate wave test</a>, we used a common, shorter time step so we could compare 8³, 16³ and 32³ gas grids at the same four times. From 16³ to 32³, all three peak divergence errors grew in every one of the twelve settings. Even on a fixed mesh with gravity switched off, the final least-squares error rose from 3.91 × 10⁻⁷ to 6.71 × 10⁻⁷ with mixed gas steps. We can now study this error without gravity or moving cells. <a href="https://github.com/arm2arm/openmhd-rs-/blob/b2e6415137762030caead075f708f51c8dda1bcc/benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/crossed/RESOLUTION.md#measurements-on-20-december-2026">See the measurements and the failed time-step checks</a>.</p>
+
+<h2 id="status">Which 12 core checks remain?</h2>
+
+<table class="bench-table post-table usage-table">
+  <caption>Core solver and release milestones on 20 December</caption>
+  <thead><tr><th scope="col">Milestone</th><th scope="col">Checked</th><th scope="col">Open</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">M0 · Numerical specification</th><td>7/7</td><td>0</td></tr>
+    <tr><th scope="row">M1 · Serial reference</th><td>9/9</td><td>0</td></tr>
+    <tr><th scope="row">M2 · Moving 3D MHD</th><td>34/39</td><td>5</td></tr>
+    <tr><th scope="row">M3 · MPI and Rayon</th><td>15/16</td><td>1</td></tr>
+    <tr><th scope="row">M4 · Adaptation, time steps and gravity</th><td>11/15</td><td>4</td></tr>
+    <tr><th scope="row">M5 · Release validation</th><td>4/6</td><td>2</td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">M0–M5</th><td>80/92</td><td>12</td></tr></tfoot>
+</table>
+
+<p>That is <strong>87.0%</strong> of the <a href="https://github.com/arm2arm/openmhd-rs-/blob/21351b815ee48be34ebe832fe1a7eb8f5095e152/docs/ROADMAP.md">core checklist at revision 21351b8</a>. Including cosmology (16/29) and the future disc programme (0/20) gives <strong>96/141, or 68.1%</strong>. Each item counts once. The time needed for the remaining items varies considerably.</p>
+
+<ul class="post-list">
+  <li><strong>Moving fields.</strong> Check the shared-face curl, the evolving gauge and mean field, transport across one box, full-period wave accuracy and convergence as cells repeatedly change neighbours.</li>
+  <li><strong>Parallel scaling.</strong> Distribute the remaining shared geometry and other globally gathered data, then measure performance across nodes.</li>
+  <li><strong>Gravity and adaptation.</strong> Sustain refinement and coarsening under gravity, test local steps and ownership changes at matched accuracy, close the gas and particle energy budget, and validate magnetic instability and collapse cases.</li>
+  <li><strong>Release.</strong> Complete the reproducible archive and check the release tag and notices against the files we distribute.</li>
+</ul>
+
+<p>The next tests will compare the gas forces with an independent reference and shorten the time steps on a fixed grid to isolate the magnetic error. A full 64³ gas plus 64³ dark matter calculation of cosmological collapse still needs validation.</p>
+
+<h2 id="usage">Where did 15.44 billion tokens go?</h2>
+
+<p>From 3 November through 12:21:45 UTC on 20 December 2026, the project recorded <strong>89,898 model responses</strong> across 283 development, worker and automated review threads. The model reused cached context for <strong>98.76% of input tokens</strong>. Counting only uncached input and output gives <strong>234,906,901 tokens</strong>.</p>
+
+<figure class="post-fig usage-chart" aria-labelledby="usage-title">
+  <strong id="usage-title">Tokens processed each week, in billions</strong>
+  <ol class="usage-series">
+    <li><span>3–9 Nov</span><span class="usage-track" aria-hidden="true"><span style="width:11.3260%"></span></span><span>0.51</span></li>
+    <li><span>10–16 Nov</span><span class="usage-track" aria-hidden="true"><span style="width:3.6457%"></span></span><span>0.16</span></li>
+    <li><span>17–23 Nov</span><span class="usage-track" aria-hidden="true"><span style="width:32.9876%"></span></span><span>1.48</span></li>
+    <li><span>24–30 Nov</span><span class="usage-track" aria-hidden="true"><span style="width:45.3180%"></span></span><span>2.04</span></li>
+    <li><span>1–7 Dec</span><span class="usage-track" aria-hidden="true"><span style="width:83.3179%"></span></span><span>3.75</span></li>
+    <li><span>8–14 Dec</span><span class="usage-track" aria-hidden="true"><span style="width:74.5359%"></span></span><span>3.35</span></li>
+    <li><span>15–20 Dec *</span><span class="usage-track" aria-hidden="true"><span style="width:91.8765%"></span></span><span>4.13</span></li>
+  </ol>
+  <figcaption>* The last interval ends partway through 20 December. Bars include cached input, uncached input and output. Labels show rounded totals. <a href="../openmhd-rs/figures/december-2026/usage-2026-12-20.csv" download>Download the daily totals (CSV)</a>.</figcaption>
+</figure>
+
+<table class="bench-table post-table usage-table">
+  <caption>Estimated project usage through the cutoff</caption>
+  <thead><tr><th scope="col">Category</th><th scope="col">Tokens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Cached input</th><td>15,200,434,792</td></tr>
+    <tr><th scope="row">Uncached input</th><td>190,548,363</td></tr>
+    <tr><th scope="row">Generated output</th><td>44,358,538</td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">Total processed</th><td>15,435,341,693</td></tr></tfoot>
+</table>
+
+<p>We matched local Codex records to the project’s Git repository, including its worktrees and archived sessions. We counted each response once and checked the sums against the session counters, correcting for seven reviews that inherited earlier totals. Repeated context counts each time the model processes it. Missing records and work in other clients can leave gaps. These figures measure model activity. Billing and cluster CPU time require separate records.</p>
+
+<p>The <a href="openmhd-rs-development-progress-report.html#gas-box">earlier report</a> shows the two-dimensional gas experiment, mesh refinement and the merger movies. The <a href="../openmhd-rs/knowledge-graph/">knowledge graph</a> connects the numerical methods to the papers behind them.</p>

@@ -1,0 +1,32 @@
+/* Weekly totals, in billions. Keep the labels visible at phone widths. */
+.usage-chart {
+  padding: 1.15em 0;
+  border-block: 1px solid var(--rule);
+}
+.usage-chart .usage-series {
+  margin: 1em 0;
+  padding: 0;
+  list-style: none;
+  font: 0.8rem/1.6 var(--mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.usage-series li {
+  display: grid;
+  grid-template-columns: 11ch 1fr 4ch;
+  gap: 0.75em;
+  align-items: center;
+  margin: 0.5em 0;
+}
+.usage-series li > :last-child { text-align: right; }
+.usage-track { background: var(--paper-2); }
+.usage-track span { display: block; height: 0.95em; background: var(--accent); }
+.usage-chart figcaption a { color: var(--accent); }
+.blog-prose .post-table.usage-table { display: table; }
+.usage-table td { font-variant-numeric: tabular-nums; }
+.usage-table tfoot td { color: var(--ink); font-weight: bold; }
+.usage-table td:last-child, .usage-table th:last-child { text-align: right; }
+@media (max-width: 640px) {
+  .blog-prose .post-table.usage-table :is(td, th) { min-width: 0; padding: 8px 4px; }
+  .usage-table thead th { letter-spacing: 0; }
+}

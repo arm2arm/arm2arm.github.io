@@ -58,7 +58,7 @@
   {
    "slug": "openmhd-rs-development-progress-report",
    "date": "2026-12-11",
-   "updated": "2026-12-17",
+   "updated": "2026-12-20",
    "title": "OpenMHD-RS Development Progress Report",
    "subtitle": "Moving gas cells, self-gravity and the tests behind a 3D simulation",
    "summary": "Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.",
@@ -66,6 +66,21 @@
     "Computational Astrophysics",
     "Simulations",
     "OpenMHD-RS"
+   ]
+  },
+  {
+   "slug": "openmhd-rs-usage-and-validation-2026-12-20",
+   "date": "2026-12-20",
+   "title": "OpenMHD-RS after 15.44 billion tokens",
+   "subtitle": "What the moving mesh can reproduce and where it still loses accuracy",
+   "summary": "Two runs finished with identical checkpoints, yet changing the gas cells shifted the gravitational energy. A look at the 12 remaining core checks and how much of the project's AI usage came from reusing context.",
+   "tags": [
+    "OpenMHD-RS",
+    "Computational Astrophysics",
+    "Artificial Intelligence"
+   ],
+   "css": [
+    "assets/openmhd-usage.css"
    ]
   }
  ]

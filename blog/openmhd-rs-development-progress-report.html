@@ -50,7 +50,7 @@
 <meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"], "dateModified": "2026-12-17"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"], "dateModified": "2026-12-20"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -131,13 +131,15 @@
 </script>
 <main id="main">
 <div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · Updated <time datetime="2026-12-17">17 December 2026</time> · 18 min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · Updated <time datetime="2026-12-20">20 December 2026</time> · 18 min read</p>
   <h1>OpenMHD-RS Development Progress Report</h1>
   <p class="meta">Dr. Arman Khalatyan · Computational Astrophysics · Simulations · OpenMHD-RS</p>
 </div></div>
 <section class="section">
   <div class="wrap">
     <article class="blog-prose">
+<p><strong>20 December 2026</strong> · <a href="openmhd-rs-usage-and-validation-2026-12-20.html">Read the latest solver results and the project’s token usage report</a>.</p>
+
 <p id="december-2026"><strong>17 December update</strong> · <a href="#mpi-motion">Timing the moving mesh</a> · <a href="#mpi-setup">How much of the mesh does each MPI rank need?</a> · <a href="#december-16">Moving waves, MPI restarts and the 12 remaining core checks</a> · <a href="../openmhd-rs/knowledge-graph/">Knowledge graph</a></p>
 
 <p>In the movie below, watch the gas where two filaments meet. The cells move inward with the flow. When a dense cell still carries enough mass, the code can add a new site and redistribute gas across the new polygons. The run starts with 4,096 gas cells and ends with 4,918.</p>
