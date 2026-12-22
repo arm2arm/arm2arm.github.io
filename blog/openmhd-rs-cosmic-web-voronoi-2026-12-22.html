@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="ocean">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1626">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' fill='%234FA3D1' font-family='Georgia'%3EA.%3C/text%3E%3C/svg%3E">
+<script>
+/* apply saved theme + accent before first paint — no flash.
+   Default (no saved choice): ocean + dark (blue). */
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+    var a = localStorage.getItem('accent');
+    if (a !== 'ocean' && a !== 'paper') { a = 'ocean'; }
+    var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"}[a + '-' + t];
+    var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"}[a + '-' + t];
+    var r = document.documentElement;
+    r.setAttribute('data-theme', t);
+    r.setAttribute('data-accent', a);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  } catch (e) {}
+})();
+</script>
+<title>One cosmic web, two Voronoi grids in OpenMHD-RS — Dr. Arman Khalatyan</title>
+<meta name="description" content="A single pass of mesh regularization halved the estimated density peak in a dark matter filament. Compare four views of the same snapshot and see how the latest gravity, magnetic field and MPI restart tests fared.">
+<link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Arman Khalatyan">
+<meta property="og:title" content="One cosmic web, two Voronoi grids in OpenMHD-RS — Dr. Arman Khalatyan">
+<meta property="og:description" content="A single pass of mesh regularization halved the estimated density peak in a dark matter filament. Compare four views of the same snapshot and see how the latest gravity, magnetic field and MPI restart tests fared.">
+<meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html">
+<meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One cosmic web, two Voronoi grids in OpenMHD-RS", "description": "A single pass of mesh regularization halved the estimated density peak in a dark matter filament. Compare four views of the same snapshot and see how the latest gravity, magnetic field and MPI restart tests fared.", "datePublished": "2026-12-22", "url": "https://arm2arm.github.io/blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["OpenMHD-RS", "Cosmology", "Numerical Methods"]}</script>
+<link rel="stylesheet" href="../assets/openmhd-voronoi.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">A. Khalatyan<span class="dot">.</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Home</a>
+      <a class="nav-link" href="../publications.html">Publications</a>
+      <a class="nav-link" href="../projects.html">Projects</a>
+      <a class="nav-link" href="../benchmarks.html">Benchmarks</a>
+      <a class="nav-link" href="../gallery.html">Gallery</a>
+      <a class="nav-link" href="../software.html">Software</a>
+      <a class="nav-link active" href="../blog/index.html" aria-current="page">Blog</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <span class="nav-tools">
+        <button type="button" class="accent-toggle" id="accent-toggle" aria-label="Switch to Paper palette" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</nav>
+<script>
+/* theme + accent toggles — persist per visitor */
+(function () {
+  var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"};
+  var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"};
+  function apply() {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') || 'light';
+    var a = r.getAttribute('data-accent') || 'ocean';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome[a + '-' + t]); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav[a + '-' + t] + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  }
+  var b1 = document.getElementById('theme-toggle');
+  if (b1) { b1.addEventListener('click', function () {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    apply();
+  }); }
+  var b2 = document.getElementById('accent-toggle');
+  if (b2) { b2.addEventListener('click', function () {
+    var r = document.documentElement;
+    var a = r.getAttribute('data-accent') === 'ocean' ? 'paper' : 'ocean';
+    r.setAttribute('data-accent', a);
+    try { localStorage.setItem('accent', a); } catch (e) {}
+    apply();
+  }); }
+})();
+</script>
+<main id="main">
+<div class="pagehead post-head"><div class="wrap">
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-22">22 December 2026</time> · 5 min read</p>
+  <h1>One cosmic web, two Voronoi grids in OpenMHD-RS</h1>
+  <p class="meta">Dr. Arman Khalatyan · OpenMHD-RS · Cosmology · Numerical Methods</p>
+</div></div>
+<section class="section">
+  <div class="wrap">
+    <article class="blog-prose">
+<p>In a 7 × 7 Mpc/h patch of our simulation, two filaments meet in a bright knot. With the original particle positions, its densest cell reaches <strong>4,857 times the mean density</strong>. After three passes of mesh regularization, the peak in the same patch is only <strong>1,383 times the mean</strong>. The simulation clock has not advanced by a single step.</p>
+
+<p>Both pictures come from checkpoint 36 of our OpenMHD-RS dark matter run. We changed the grid used to estimate density. The difference matters because we want a grid that follows gravitational collapse without smoothing away the structures we set out to study.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/voronoi-2026-12-22/particles.webp"><img src="../openmhd-rs/figures/voronoi-2026-12-22/particles.webp" alt="Blue particles fill underdense regions while orange filaments link bright knots across the periodic box." width="1494" height="1766" fetchpriority="high"></a>
+  <figcaption><strong>The cosmic web at redshift 4.278.</strong> Each dot is one of 220,967 particles in the central 5 Mpc/h slab. Colour measures local density in three dimensions. Blue marks underdense regions, cyan sits near the mean, and orange and yellow trace dense structures. All distances are comoving.</figcaption>
+</figure>
+
+<h2 id="box">From particles to cells</h2>
+
+<p>We followed 128³ equal-mass particles in a periodic cube 50 Mpc/h on a side. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/benchmarks/cosmology/treepm/box128/README.md">TreePM gravity solver</a> computes long-range forces on a 256³ Fourier mesh and short-range forces with an octree that includes quadrupole moments. This run uses one process with 24 Rayon workers and a fixed comoving softening of 7.8125 kpc/h.</p>
+
+<p>To make the map, we gave each particle the region of space closer to it than to any other particle. That region is its Voronoi cell. We divided the particle mass by its cell volume, then divided by the mean density of the whole box. We used <strong>all 2,097,152 particles</strong> before cutting the slab, so particles just outside it still shaped the cells along its edges.</p>
+
+<p>For a closer look at the geometry, we cut the three-dimensional cells with a single plane halfway through the box. Each polygon below is the intersection of one cell with that plane. Its colour still comes from the full cell volume. A small polygon can be a grazing cut through a large cell.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/voronoi-2026-12-22/four-panel.pdf"><img src="../openmhd-rs/figures/voronoi-2026-12-22/four-panel.webp" width="1804" height="2086" loading="lazy" alt="Original and regularized central cross-sections above matching views of a seven Mpc/h filament. The cells become rounder and the dense knot spreads out."></a>
+  <figcaption><strong>One snapshot, two grids.</strong> The outlined squares mark the 7 × 7 Mpc/h patch enlarged below each map. Both columns use the same logarithmic colour scale. <a href="../openmhd-rs/figures/voronoi-2026-12-22/four-panel.pdf">Zoom into the vector PDF</a> or <a href="../openmhd-rs/figures/voronoi-2026-12-22/four-panel.webp">open the full figure</a>.</figcaption>
+</figure>
+
+<h2 id="filament">How much does one pass change?</h2>
+
+<p>In one Lloyd iteration, we move every generating point to the geometric centre of its cell and rebuild the periodic grid. We did this on a copy of the snapshot, keeping the same mass per cell. Switch between the passes to follow the knot near <i>x</i> = 13.5 and <i>y</i> = 34.2 Mpc/h.</p>
+
+<fieldset class="voro-steps">
+  <legend>Lloyd iterations</legend>
+  <input type="radio" name="lloyd" id="pass-0" checked><label for="pass-0">Original</label>
+  <input type="radio" name="lloyd" id="pass-1"><label for="pass-1">One</label>
+  <input type="radio" name="lloyd" id="pass-2"><label for="pass-2">Two</label>
+  <input type="radio" name="lloyd" id="pass-3"><label for="pass-3">Three</label>
+  <figure class="voro-frame pass-0">
+    <img src="../openmhd-rs/figures/voronoi-2026-12-22/detail-0.webp" width="1078" height="1078" loading="lazy" alt="Original grid with thin, elongated cells around the central knot.">
+    <figcaption><strong>Original</strong> · Peak in this patch <b>4,857×</b> the mean · Median offset across the box <b>30.8%</b></figcaption>
+  </figure>
+  <figure class="voro-frame pass-1">
+    <img src="../openmhd-rs/figures/voronoi-2026-12-22/detail-1.webp" width="1078" height="1078" loading="lazy" alt="First pass with wider cells along the filament.">
+    <figcaption><strong>One pass</strong> · Peak in this patch <b>2,313×</b> the mean · Median offset across the box <b>17.9%</b></figcaption>
+  </figure>
+  <figure class="voro-frame pass-2">
+    <img src="../openmhd-rs/figures/voronoi-2026-12-22/detail-2.webp" width="1078" height="1078" loading="lazy" alt="Second pass showing more compact cells on either side of the knot.">
+    <figcaption><strong>Two passes</strong> · Peak in this patch <b>1,985×</b> the mean · Median offset across the box <b>13.2%</b></figcaption>
+  </figure>
+  <figure class="voro-frame pass-3">
+    <img src="../openmhd-rs/figures/voronoi-2026-12-22/detail-3.webp" width="1078" height="1078" loading="lazy" alt="Third pass with rounder cells and a broader core.">
+    <figcaption><strong>Three passes</strong> · Peak in this patch <b>1,383×</b> the mean · Median offset across the box <b>10.7%</b></figcaption>
+  </figure>
+</fieldset>
+
+<p>The offset measures how far a generating point sits from its cell’s centre, in units of the radius of a sphere with the same volume. Across the box, the median fell from 30.8% to 10.7%. The cells became more regular, but <strong>the first pass alone cut the peak in the highlighted patch by more than half</strong>. These are single-cell estimates. The dark matter orbits stayed exactly as the gravity solver computed them.</p>
+
+<p>That gives us a practical test for a future gas calculation. We want to see whether limiting the correction to the grid velocity keeps cells well shaped while preserving mass, momentum, energy and the structure of the filament. The pictures here show post-processing of collisionless dark matter. They cannot establish that a moving gas mesh passes those tests.</p>
+
+<h2 id="solver">What changed in the solver?</h2>
+
+<p>Since the <a href="openmhd-rs-usage-and-validation-2026-12-20.html">20 December review</a>, we have traced a magnetic failure to the smallest periodic grid and tested what happens when we restart a calculation on more processors.</p>
+
+<p><strong>A magnetic field can hide a numerical error.</strong> In a periodic cube with just two cells along each axis, opposing faces see the same neighbour. Their contributions to the discrete curl cancel. Our solver amplified the remaining roundoff into a large vector potential. Splitting a cell exposed it as an enormous magnetic field and drove the pressure negative. The <a href="https://github.com/arm2arm/openmhd-rs-/pull/365">new safeguard</a> rejects that unresolved update and leaves the checkpoint intact. It also invalidated two earlier apparent successes.</p>
+
+<p>With three cells along each axis, the opposing neighbours are distinct. In a separate <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/benchmarks/m4/adaptation/volume/work/TREEPM_KICKS.md">gas and particle test with individual gravity steps</a>, the mesh went from 27 cells to 28 and back to 27. Restarting after the split reproduced all 5,443 bytes of the final checkpoint. We still measured a change in energy when we included gravitational binding. A reproducible restart can faithfully reproduce an error.</p>
+
+<p><strong>Distributed restarts survived a change in process count.</strong> In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/benchmarks/m3/owner-demand/README.md">two-node MPI tests</a>, both the 4³ and 8³ cases reproduced their serial checkpoints byte for byte. Computing some geometry only when a process needed it reduced estimated working memory in the larger case and increased it in the smaller one. Neither timing pair showed a speedup. We need repeated measurements before drawing a scaling conclusion.</p>
+
+<h2 id="next">What will count as progress?</h2>
+
+<p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/docs/ROADMAP.md">roadmap snapshot reviewed on 22 December</a>, 80 of 92 core and release items were checked off. Twelve remain open. On the magnetic side, <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/benchmarks/m2/quintic-direction/README.md">all six measured divergence trends</a> still worsened with refinement in the latest fixed-blend experiment. On the gravity side, we need to follow repeated mesh changes and account for the binding energy at each one.</p>
+
+<p>At 00:50 UTC on 22 December, the dark matter run had verified checkpoint 37 of 60 at redshift 3.925 and had started the next interval. The target is redshift zero. Once we reach it, the <a href="https://github.com/arm2arm/openmhd-rs-/issues/66">cosmology comparison</a> will ask how much structure formed at each scale and how many haloes formed in each mass range, using matched initial conditions and the same measurements on a reference run.</p>
+
+<p><em><a href="../openmhd-rs/figures/voronoi-2026-12-22/measurements.json">Download the four sets of measurements and snapshot digest</a> · <a href="../openmhd-rs/knowledge-graph/">Explore the OpenMHD-RS knowledge graph</a></em></p>
+    </article>
+    <p class="post-foot"><a href="index.html">← All posts</a></p>
+  </div>
+</section></main>
+<footer class="footbar">
+  <div class="wrap">
+    <span class="cr">© 2026 Dr. Arman Khalatyan · Leibniz Institute for Astrophysics Potsdam</span>
+    <span class="fl">
+      <a href="https://github.com/arm2arm" target="_blank" rel="noopener">GitHub</a> · <a href="https://orcid.org/0000-0002-8913-0690" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/arm2arm" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

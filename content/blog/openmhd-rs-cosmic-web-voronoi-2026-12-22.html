@@ -1,0 +1,71 @@
+<p>In a 7 × 7 Mpc/h patch of our simulation, two filaments meet in a bright knot. With the original particle positions, its densest cell reaches <strong>4,857 times the mean density</strong>. After three passes of mesh regularization, the peak in the same patch is only <strong>1,383 times the mean</strong>. The simulation clock has not advanced by a single step.</p>
+
+<p>Both pictures come from checkpoint 36 of our OpenMHD-RS dark matter run. We changed the grid used to estimate density. The difference matters because we want a grid that follows gravitational collapse without smoothing away the structures we set out to study.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/voronoi-2026-12-22/particles.webp"><img src="../openmhd-rs/figures/voronoi-2026-12-22/particles.webp" alt="Blue particles fill underdense regions while orange filaments link bright knots across the periodic box." width="1494" height="1766" fetchpriority="high"></a>
+  <figcaption><strong>The cosmic web at redshift 4.278.</strong> Each dot is one of 220,967 particles in the central 5 Mpc/h slab. Colour measures local density in three dimensions. Blue marks underdense regions, cyan sits near the mean, and orange and yellow trace dense structures. All distances are comoving.</figcaption>
+</figure>
+
+<h2 id="box">From particles to cells</h2>
+
+<p>We followed 128³ equal-mass particles in a periodic cube 50 Mpc/h on a side. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/benchmarks/cosmology/treepm/box128/README.md">TreePM gravity solver</a> computes long-range forces on a 256³ Fourier mesh and short-range forces with an octree that includes quadrupole moments. This run uses one process with 24 Rayon workers and a fixed comoving softening of 7.8125 kpc/h.</p>
+
+<p>To make the map, we gave each particle the region of space closer to it than to any other particle. That region is its Voronoi cell. We divided the particle mass by its cell volume, then divided by the mean density of the whole box. We used <strong>all 2,097,152 particles</strong> before cutting the slab, so particles just outside it still shaped the cells along its edges.</p>
+
+<p>For a closer look at the geometry, we cut the three-dimensional cells with a single plane halfway through the box. Each polygon below is the intersection of one cell with that plane. Its colour still comes from the full cell volume. A small polygon can be a grazing cut through a large cell.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/voronoi-2026-12-22/four-panel.pdf"><img src="../openmhd-rs/figures/voronoi-2026-12-22/four-panel.webp" width="1804" height="2086" loading="lazy" alt="Original and regularized central cross-sections above matching views of a seven Mpc/h filament. The cells become rounder and the dense knot spreads out."></a>
+  <figcaption><strong>One snapshot, two grids.</strong> The outlined squares mark the 7 × 7 Mpc/h patch enlarged below each map. Both columns use the same logarithmic colour scale. <a href="../openmhd-rs/figures/voronoi-2026-12-22/four-panel.pdf">Zoom into the vector PDF</a> or <a href="../openmhd-rs/figures/voronoi-2026-12-22/four-panel.webp">open the full figure</a>.</figcaption>
+</figure>
+
+<h2 id="filament">How much does one pass change?</h2>
+
+<p>In one Lloyd iteration, we move every generating point to the geometric centre of its cell and rebuild the periodic grid. We did this on a copy of the snapshot, keeping the same mass per cell. Switch between the passes to follow the knot near <i>x</i> = 13.5 and <i>y</i> = 34.2 Mpc/h.</p>
+
+<fieldset class="voro-steps">
+  <legend>Lloyd iterations</legend>
+  <input type="radio" name="lloyd" id="pass-0" checked><label for="pass-0">Original</label>
+  <input type="radio" name="lloyd" id="pass-1"><label for="pass-1">One</label>
+  <input type="radio" name="lloyd" id="pass-2"><label for="pass-2">Two</label>
+  <input type="radio" name="lloyd" id="pass-3"><label for="pass-3">Three</label>
+  <figure class="voro-frame pass-0">
+    <img src="../openmhd-rs/figures/voronoi-2026-12-22/detail-0.webp" width="1078" height="1078" loading="lazy" alt="Original grid with thin, elongated cells around the central knot.">
+    <figcaption><strong>Original</strong> · Peak in this patch <b>4,857×</b> the mean · Median offset across the box <b>30.8%</b></figcaption>
+  </figure>
+  <figure class="voro-frame pass-1">
+    <img src="../openmhd-rs/figures/voronoi-2026-12-22/detail-1.webp" width="1078" height="1078" loading="lazy" alt="First pass with wider cells along the filament.">
+    <figcaption><strong>One pass</strong> · Peak in this patch <b>2,313×</b> the mean · Median offset across the box <b>17.9%</b></figcaption>
+  </figure>
+  <figure class="voro-frame pass-2">
+    <img src="../openmhd-rs/figures/voronoi-2026-12-22/detail-2.webp" width="1078" height="1078" loading="lazy" alt="Second pass showing more compact cells on either side of the knot.">
+    <figcaption><strong>Two passes</strong> · Peak in this patch <b>1,985×</b> the mean · Median offset across the box <b>13.2%</b></figcaption>
+  </figure>
+  <figure class="voro-frame pass-3">
+    <img src="../openmhd-rs/figures/voronoi-2026-12-22/detail-3.webp" width="1078" height="1078" loading="lazy" alt="Third pass with rounder cells and a broader core.">
+    <figcaption><strong>Three passes</strong> · Peak in this patch <b>1,383×</b> the mean · Median offset across the box <b>10.7%</b></figcaption>
+  </figure>
+</fieldset>
+
+<p>The offset measures how far a generating point sits from its cell’s centre, in units of the radius of a sphere with the same volume. Across the box, the median fell from 30.8% to 10.7%. The cells became more regular, but <strong>the first pass alone cut the peak in the highlighted patch by more than half</strong>. These are single-cell estimates. The dark matter orbits stayed exactly as the gravity solver computed them.</p>
+
+<p>That gives us a practical test for a future gas calculation. We want to see whether limiting the correction to the grid velocity keeps cells well shaped while preserving mass, momentum, energy and the structure of the filament. The pictures here show post-processing of collisionless dark matter. They cannot establish that a moving gas mesh passes those tests.</p>
+
+<h2 id="solver">What changed in the solver?</h2>
+
+<p>Since the <a href="openmhd-rs-usage-and-validation-2026-12-20.html">20 December review</a>, we have traced a magnetic failure to the smallest periodic grid and tested what happens when we restart a calculation on more processors.</p>
+
+<p><strong>A magnetic field can hide a numerical error.</strong> In a periodic cube with just two cells along each axis, opposing faces see the same neighbour. Their contributions to the discrete curl cancel. Our solver amplified the remaining roundoff into a large vector potential. Splitting a cell exposed it as an enormous magnetic field and drove the pressure negative. The <a href="https://github.com/arm2arm/openmhd-rs-/pull/365">new safeguard</a> rejects that unresolved update and leaves the checkpoint intact. It also invalidated two earlier apparent successes.</p>
+
+<p>With three cells along each axis, the opposing neighbours are distinct. In a separate <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/benchmarks/m4/adaptation/volume/work/TREEPM_KICKS.md">gas and particle test with individual gravity steps</a>, the mesh went from 27 cells to 28 and back to 27. Restarting after the split reproduced all 5,443 bytes of the final checkpoint. We still measured a change in energy when we included gravitational binding. A reproducible restart can faithfully reproduce an error.</p>
+
+<p><strong>Distributed restarts survived a change in process count.</strong> In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/benchmarks/m3/owner-demand/README.md">two-node MPI tests</a>, both the 4³ and 8³ cases reproduced their serial checkpoints byte for byte. Computing some geometry only when a process needed it reduced estimated working memory in the larger case and increased it in the smaller one. Neither timing pair showed a speedup. We need repeated measurements before drawing a scaling conclusion.</p>
+
+<h2 id="next">What will count as progress?</h2>
+
+<p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/docs/ROADMAP.md">roadmap snapshot reviewed on 22 December</a>, 80 of 92 core and release items were checked off. Twelve remain open. On the magnetic side, <a href="https://github.com/arm2arm/openmhd-rs-/blob/e4c99615ea9c59e18043a14cc6b7b68cc4f6b7fa/benchmarks/m2/quintic-direction/README.md">all six measured divergence trends</a> still worsened with refinement in the latest fixed-blend experiment. On the gravity side, we need to follow repeated mesh changes and account for the binding energy at each one.</p>
+
+<p>At 00:50 UTC on 22 December, the dark matter run had verified checkpoint 37 of 60 at redshift 3.925 and had started the next interval. The target is redshift zero. Once we reach it, the <a href="https://github.com/arm2arm/openmhd-rs-/issues/66">cosmology comparison</a> will ask how much structure formed at each scale and how many haloes formed in each mass range, using matched initial conditions and the same measurements on a reference run.</p>
+
+<p><em><a href="../openmhd-rs/figures/voronoi-2026-12-22/measurements.json">Download the four sets of measurements and snapshot digest</a> · <a href="../openmhd-rs/knowledge-graph/">Explore the OpenMHD-RS knowledge graph</a></em></p>

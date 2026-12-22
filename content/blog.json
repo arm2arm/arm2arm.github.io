@@ -58,7 +58,7 @@
   {
    "slug": "openmhd-rs-development-progress-report",
    "date": "2026-12-11",
-   "updated": "2026-12-20",
+   "updated": "2026-12-22",
    "title": "OpenMHD-RS Development Progress Report",
    "subtitle": "Moving gas cells, self-gravity and the tests behind a 3D simulation",
    "summary": "Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.",
@@ -81,6 +81,21 @@
    ],
    "css": [
     "assets/openmhd-usage.css"
+   ]
+  },
+  {
+   "slug": "openmhd-rs-cosmic-web-voronoi-2026-12-22",
+   "date": "2026-12-22",
+   "title": "One cosmic web, two Voronoi grids in OpenMHD-RS",
+   "subtitle": "What a more regular Voronoi mesh does to a dark matter filament",
+   "summary": "A single pass of mesh regularization halved the estimated density peak in a dark matter filament. Compare four views of the same snapshot and see how the latest gravity, magnetic field and MPI restart tests fared.",
+   "tags": [
+    "OpenMHD-RS",
+    "Cosmology",
+    "Numerical Methods"
+   ],
+   "css": [
+    "assets/openmhd-voronoi.css"
    ]
   }
  ]

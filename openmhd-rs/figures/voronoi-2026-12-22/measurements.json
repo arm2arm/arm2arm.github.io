@@ -1,0 +1,75 @@
+{
+  "checkpoint": 36,
+  "snapshot_sha256": "718c38281425386df3e66f913d811acc047a4f95938ef8fb7fe2ea68931f9894",
+  "redshift": 4.278031643091577,
+  "box_Mpc_h": 50,
+  "particles": 2097152,
+  "particle_slab_z_Mpc_h": [
+    22.5,
+    27.5
+  ],
+  "slab_count": 220967,
+  "section_z_Mpc_h": 25,
+  "detail_xy_Mpc_h": [
+    10.0,
+    17.0,
+    30.5,
+    37.5
+  ],
+  "density_units": "3D density divided by the box mean, equal mass per cell",
+  "offset_units": "Generator to centroid distance divided by the equal-volume sphere radius, full box",
+  "iterations": [
+    {
+      "passes": 0,
+      "volume": 124999.99999999996,
+      "median_offset_over_radius": 0.30798051075457605,
+      "p90_offset_over_radius": 0.7585540900045933,
+      "median_sphericity": 0.8255177224584362,
+      "median_shift_Mpc_h": 0.0,
+      "cells_in_plane": 20662,
+      "global_p99_rho": 944.9805065689906,
+      "global_peak_rho": 137015.41958908932,
+      "section_peak_rho": 4857.271800819861,
+      "detail_peak_rho": 4857.271800819861
+    },
+    {
+      "passes": 1,
+      "volume": 125000.0,
+      "median_offset_over_radius": 0.17908343293003204,
+      "p90_offset_over_radius": 0.4127128120053321,
+      "median_sphericity": 0.8503198098936888,
+      "median_shift_Mpc_h": 0.06277379369676497,
+      "cells_in_plane": 20625,
+      "global_p99_rho": 451.0307151295008,
+      "global_peak_rho": 38071.249828636,
+      "section_peak_rho": 2564.98323035916,
+      "detail_peak_rho": 2312.8474509667444
+    },
+    {
+      "passes": 2,
+      "volume": 125000.0,
+      "median_offset_over_radius": 0.1315250795448344,
+      "p90_offset_over_radius": 0.2956077399478047,
+      "median_sphericity": 0.8590141862186627,
+      "median_shift_Mpc_h": 0.09724513223853348,
+      "cells_in_plane": 20800,
+      "global_p99_rho": 278.58503320793943,
+      "global_peak_rho": 24468.234667221237,
+      "section_peak_rho": 1984.6865629149838,
+      "detail_peak_rho": 1984.6865629149838
+    },
+    {
+      "passes": 3,
+      "volume": 125000.00000000001,
+      "median_offset_over_radius": 0.10690665678687482,
+      "p90_offset_over_radius": 0.23707051292883105,
+      "median_sphericity": 0.8639147574534591,
+      "median_shift_Mpc_h": 0.12187180797000757,
+      "cells_in_plane": 20983,
+      "global_p99_rho": 187.80973405409557,
+      "global_peak_rho": 21098.87228434113,
+      "section_peak_rho": 1383.1478815826367,
+      "detail_peak_rho": 1383.1478815826367
+    }
+  ]
+}

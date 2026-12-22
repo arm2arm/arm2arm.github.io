@@ -4,8 +4,15 @@
   <link href="https://arm2arm.github.io/blog/"/>
   <link rel="self" href="https://arm2arm.github.io/blog/feed.xml"/>
   <id>https://arm2arm.github.io/blog/</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>Dr. Arman Khalatyan</name></author>
+  <entry>
+    <title>One cosmic web, two Voronoi grids in OpenMHD-RS</title>
+    <link href="https://arm2arm.github.io/blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html"/>
+    <id>https://arm2arm.github.io/blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>A single pass of mesh regularization halved the estimated density peak in a dark matter filament. Compare four views of the same snapshot and see how the latest gravity, magnetic field and MPI restart tests fared.</summary>
+  </entry>
   <entry>
     <title>OpenMHD-RS after 15.44 billion tokens</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-usage-and-validation-2026-12-20.html"/>
@@ -17,7 +24,7 @@
     <title>OpenMHD-RS Development Progress Report</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html</id>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary>Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.</summary>
   </entry>
   <entry>
