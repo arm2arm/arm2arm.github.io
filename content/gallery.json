@@ -2,6 +2,116 @@
  "head": "Simulations from <a href=\"https://github.com/arm2arm/openmhd-rs-\" target=\"_blank\" rel=\"noopener\">OpenMHD-RS</a> · Milky Way stars from <a href=\"https://doi.org/10.1051/0004-6361/202451427\" target=\"_blank\" rel=\"noopener\">SHBoost</a> · Click an image for full size",
  "figures": [
   {
+   "group": "Movies",
+   "src": "img/gallery/movie-merger.webp",
+   "w": 1100,
+   "h": 733,
+   "video": "openmhd-rs/movies/galaxy-merger.mp4",
+   "alt": "Gas and stars of two disk galaxies that pass each other, grow tails and fall back, with their star formation rate",
+   "caption": "<b>Two galaxies collide.</b> The first 1.37 billion years of a run that is still going. <a href=\"blog/openmhd-rs-galaxy-merger-2026-12-24.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-star-formation.webp",
+   "w": 1100,
+   "h": 733,
+   "video": "openmhd-rs/movies/galaxy-star-formation.mp4",
+   "alt": "Gas and stars of a disk galaxy from above and from the side, with its star formation rate",
+   "caption": "<b>A galaxy forms stars</b> for 670 million years. Blue dots are young stars. <a href=\"blog/openmhd-rs-first-star-forming-galaxy-2026-12-24.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-load-balance.webp",
+   "w": 1100,
+   "h": 715,
+   "video": "openmhd-rs/movies/load-balance-8.mp4",
+   "alt": "Particles of a box coloured by eight nodes while clumps form",
+   "caption": "<b>Eight nodes share a box</b> of dark matter as it clumps. <a href=\"blog/openmhd-rs-parallel-load-balancing-2026-12-24.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-gas-load-balance.webp",
+   "w": 1100,
+   "h": 715,
+   "video": "openmhd-rs/movies/gas-load-balance-8.mp4",
+   "alt": "Gas cells coloured by eight nodes while a cloud collapses",
+   "caption": "<b>Collapsing gas</b> divided between eight nodes by work. <a href=\"blog/openmhd-rs-parallel-load-balancing-2026-12-24.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-rotating-disk.webp",
+   "w": 1100,
+   "h": 660,
+   "video": "https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/rotating-voronoi-disk.mp4",
+   "alt": "A turquoise gas disk whose cells rotate with the gas",
+   "caption": "<b>A rotating gas disk.</b> Follow the gold cell as its shape changes. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-pulsing-disk.webp",
+   "w": 1100,
+   "h": 660,
+   "video": "https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/exponential-15k-voronoi-disk.mp4",
+   "alt": "A glowing gas disk with ripples that move outward",
+   "caption": "<b>Heat pulses</b> send ripples through a disk of 15,000 cells. Large file, 51 MB. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-graph-growth.webp",
+   "w": 1100,
+   "h": 619,
+   "video": "openmhd-rs/knowledge-graph/knowledge_graph_evolution.mp4",
+   "alt": "A graph of publications that grows with the project",
+   "caption": "<b>The project grows:</b> its papers and parts, from the first commit on. <a href=\"openmhd-rs/knowledge-graph/index.html\">Explore</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-planar-gas.webp",
+   "w": 1100,
+   "h": 499,
+   "video": "openmhd-rs/movies/planar-gas-64.mp4",
+   "alt": "Dark matter and gas form filaments in a square, with new mesh cells in the knots",
+   "caption": "<b>Gas and dark matter in 2D</b> from redshift 49 to today. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-gas-disk-pair.webp",
+   "w": 1100,
+   "h": 528,
+   "video": "openmhd-rs/movies/isolated-pair.mp4",
+   "alt": "Two gas disks in dark matter halos pass, return and merge",
+   "caption": "<b>Two gas disks merge</b> over 10 billion years. An earlier model without star formation. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-particle-merger.webp",
+   "w": 1100,
+   "h": 425,
+   "video": "openmhd-rs/movies/merger-particles-density-voronoi.mp4",
+   "alt": "Two groups of 100 particles merge, as points, density and Voronoi cells",
+   "caption": "<b>A tiny merger</b> of 200 particles, as points, density and mesh. <a href=\"blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-mesh-motion.webp",
+   "w": 1000,
+   "h": 570,
+   "video": "openmhd-rs/movies/mesh-motion.mp4",
+   "alt": "Two small meshes of Voronoi cells, one moving rigidly and one deforming",
+   "caption": "<b>Two ways to move a mesh:</b> with a uniform flow, and deforming around gas at rest. <a href=\"blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-moving-mesh-3d.webp",
+   "w": 736,
+   "h": 736,
+   "video": "openmhd-rs/movies/moving-mesh-3d.mp4",
+   "alt": "A cube of transparent cells that deform, with one orange cell inside",
+   "caption": "<b>One 3D cell</b> changes shape as its neighbours move. <a href=\"blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html\">Read more</a>"
+  },
+  {
    "group": "Cosmic structure",
    "src": "img/gallery/dark-matter-128.webp",
    "w": 1100,
@@ -58,16 +168,6 @@
    "wide": true
   },
   {
-   "group": "Cosmic structure",
-   "src": "img/gallery/planar-gas.webp",
-   "w": 1100,
-   "h": 499,
-   "full": "openmhd-rs/figures/december-2026/gas.webp",
-   "alt": "Dark matter particles, gas density with cell edges and an enlarged knot of small cells",
-   "caption": "<b>Gas and dark matter in 2D.</b> New cells appear where the gas gets dense. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>",
-   "wide": true
-  },
-  {
    "group": "Galaxies",
    "src": "img/gallery/merger-stills.webp",
    "w": 1100,
@@ -99,39 +199,13 @@
   },
   {
    "group": "Galaxies",
-   "src": "img/gallery/passage.webp",
-   "w": 1100,
-   "h": 528,
-   "full": "openmhd-rs/figures/december-2026/passage.webp",
-   "alt": "Halo particles, two gas disks joined by a bridge, and the mesh around one core",
-   "caption": "<b>A close passage</b> of two gas disks in their dark matter halos. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>"
-  },
-  {
-   "group": "Galaxies",
    "src": "img/gallery/remnant.webp",
    "w": 1100,
    "h": 528,
    "full": "openmhd-rs/figures/december-2026/remnant.webp",
    "alt": "A round halo, one swirling gas disk and the fine mesh around its core",
-   "caption": "<b>After the merger.</b> One gas disk is left after 10 billion years. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>"
-  },
-  {
-   "group": "Rotating gas disks",
-   "src": "img/gallery/disk-rotating.webp",
-   "w": 1100,
-   "h": 660,
-   "full": "img/openmhd-disk/rotating.webp",
-   "alt": "A turquoise gas disk drawn as Voronoi cells, with trails of three moving cells",
-   "caption": "<b>A rotating gas disk.</b> The cells travel with the gas. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>"
-  },
-  {
-   "group": "Rotating gas disks",
-   "src": "img/gallery/disk-pulses.webp",
-   "w": 1100,
-   "h": 660,
-   "full": "img/openmhd-disk/exponential-15k.webp",
-   "alt": "A glowing gas disk with 15,000 cells and an enlarged view of the mesh",
-   "caption": "<b>Heat pulses</b> in a disk of 15,000 cells send ripples outward. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>"
+   "caption": "<b>After a merger of two gas disks,</b> one is left after 10 billion years. <a href=\"blog/openmhd-rs-development-progress-report.html\">Read more</a>",
+   "wide": true
   },
   {
    "group": "Magnetic fields",
@@ -198,24 +272,6 @@
    "alt": "A folded line through a cube, cut into eight coloured pieces, and the particles of the box in the same colours",
    "caption": "<b>One curve through the box,</b> cut into eight pieces of equal work. Each colour is one node. <a href=\"blog/openmhd-rs-parallel-load-balancing-2026-12-24.html\">Read more</a>",
    "wide": true
-  },
-  {
-   "group": "Mesh and computing",
-   "src": "img/gallery/balance-particles.webp",
-   "w": 1100,
-   "h": 715,
-   "full": "openmhd-rs/movies/load-balance-8.poster.webp",
-   "alt": "Particles of a box coloured by eight nodes, with one small box per node and two bar charts",
-   "caption": "<b>Eight nodes share a box</b> of dark matter. Each colour is the part of one node. <a href=\"blog/openmhd-rs-parallel-load-balancing-2026-12-24.html\">Read more</a>"
-  },
-  {
-   "group": "Mesh and computing",
-   "src": "img/gallery/balance-gas.webp",
-   "w": 1100,
-   "h": 715,
-   "full": "openmhd-rs/movies/gas-load-balance-8.poster.webp",
-   "alt": "Gas cells of a box coloured by eight nodes, with bar charts before and after balancing",
-   "caption": "<b>Dividing collapsing gas</b> between eight nodes by work, not by number of cells. <a href=\"blog/openmhd-rs-parallel-load-balancing-2026-12-24.html\">Read more</a>"
   },
   {
    "group": "Mesh and computing",

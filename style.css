@@ -357,6 +357,7 @@ img { max-width: 100%; height: auto; display: block; }
 .gallery-group:first-child { margin-top: 0; }
 .gallery.pairs { align-items: start; row-gap: 44px; }
 .gallery.pairs img { height: auto; }
+.gallery video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #000; }
 .gallery.pairs .wide { grid-column: 1 / -1; }
 @media (max-width: 759px) { .gallery.pairs { display: grid; gap: 36px; } }
 @media (min-width: 900px) { .gallery.pairs:not(.single) { grid-template-columns: 1fr 1fr; } }

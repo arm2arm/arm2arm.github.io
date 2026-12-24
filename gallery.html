@@ -40,12 +40,12 @@
 })();
 </script>
 <title>Gallery — Dr. Arman Khalatyan</title>
-<meta name="description" content="Figure gallery (25): Four maps of dark matter from redshift 15 to 1, with filaments and knots growing sharper · Orange filaments and bright knots of dark matter against sparse blue particles · Two density maps of the same box with an enlarged filament below each · +22 more">
+<meta name="description" content="Figure gallery (31): Gas and stars of two disk galaxies that pass each other, grow tails and fall back, with their star formation rate · Gas and stars of a disk galaxy from above and from the side, with its star formation rate · Particles of a box coloured by eight nodes while clumps form · +28 more">
 <link rel="canonical" href="https://arm2arm.github.io/gallery.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dr. Arman Khalatyan">
 <meta property="og:title" content="Gallery — Dr. Arman Khalatyan">
-<meta property="og:description" content="Figure gallery (25): Four maps of dark matter from redshift 15 to 1, with filaments and knots growing sharper · Orange filaments and bright knots of dark matter against sparse blue particles · Two density maps of the same box with an enlarged filament below each · +22 more">
+<meta property="og:description" content="Figure gallery (31): Gas and stars of two disk galaxies that pass each other, grow tails and fall back, with their star formation rate · Gas and stars of a disk galaxy from above and from the side, with its star formation rate · Particles of a box coloured by eight nodes while clumps form · +28 more">
 <meta property="og:url" content="https://arm2arm.github.io/gallery.html">
 <meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
 <meta name="twitter:card" content="summary">
@@ -131,14 +131,65 @@
 <main id="main">
 <div class="pagehead"><div class="wrap">
   <h1>Gallery</h1>
-  <p class="meta">Simulations from <a href="https://github.com/arm2arm/openmhd-rs-" target="_blank" rel="noopener">OpenMHD-RS</a> · Milky Way stars from <a href="https://doi.org/10.1051/0004-6361/202451427" target="_blank" rel="noopener">SHBoost</a> · Click an image for full size&nbsp;·&nbsp; 25 figures</p>
+  <p class="meta">Simulations from <a href="https://github.com/arm2arm/openmhd-rs-" target="_blank" rel="noopener">OpenMHD-RS</a> · Milky Way stars from <a href="https://doi.org/10.1051/0004-6361/202451427" target="_blank" rel="noopener">SHBoost</a> · Click an image for full size&nbsp;·&nbsp; 12 movies and 19 images</p>
 </div></div>
 <section class="section">
   <div class="wrap">
+    <h2 class="gallery-group">Movies</h2>
+    <div class="gallery pairs">
+      <figure class="wide">
+        <video controls loop muted playsinline preload="none" width="1100" height="733" poster="img/gallery/movie-merger.webp" aria-label="Gas and stars of two disk galaxies that pass each other, grow tails and fall back, with their star formation rate"><source src="openmhd-rs/movies/galaxy-merger.mp4" type="video/mp4"></video>
+        <figcaption><b>Two galaxies collide.</b> The first 1.37 billion years of a run that is still going. <a href="blog/openmhd-rs-galaxy-merger-2026-12-24.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1100" height="733" poster="img/gallery/movie-star-formation.webp" aria-label="Gas and stars of a disk galaxy from above and from the side, with its star formation rate"><source src="openmhd-rs/movies/galaxy-star-formation.mp4" type="video/mp4"></video>
+        <figcaption><b>A galaxy forms stars</b> for 670 million years. Blue dots are young stars. <a href="blog/openmhd-rs-first-star-forming-galaxy-2026-12-24.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1100" height="715" poster="img/gallery/movie-load-balance.webp" aria-label="Particles of a box coloured by eight nodes while clumps form"><source src="openmhd-rs/movies/load-balance-8.mp4" type="video/mp4"></video>
+        <figcaption><b>Eight nodes share a box</b> of dark matter as it clumps. <a href="blog/openmhd-rs-parallel-load-balancing-2026-12-24.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1100" height="715" poster="img/gallery/movie-gas-load-balance.webp" aria-label="Gas cells coloured by eight nodes while a cloud collapses"><source src="openmhd-rs/movies/gas-load-balance-8.mp4" type="video/mp4"></video>
+        <figcaption><b>Collapsing gas</b> divided between eight nodes by work. <a href="blog/openmhd-rs-parallel-load-balancing-2026-12-24.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1100" height="660" poster="img/gallery/movie-rotating-disk.webp" aria-label="A turquoise gas disk whose cells rotate with the gas"><source src="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/rotating-voronoi-disk.mp4" type="video/mp4"></video>
+        <figcaption><b>A rotating gas disk.</b> Follow the gold cell as its shape changes. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1100" height="660" poster="img/gallery/movie-pulsing-disk.webp" aria-label="A glowing gas disk with ripples that move outward"><source src="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/rotating_voronoi_disk/exponential-15k-voronoi-disk.mp4" type="video/mp4"></video>
+        <figcaption><b>Heat pulses</b> send ripples through a disk of 15,000 cells. Large file, 51 MB. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1100" height="619" poster="img/gallery/movie-graph-growth.webp" aria-label="A graph of publications that grows with the project"><source src="openmhd-rs/knowledge-graph/knowledge_graph_evolution.mp4" type="video/mp4"></video>
+        <figcaption><b>The project grows:</b> its papers and parts, from the first commit on. <a href="openmhd-rs/knowledge-graph/index.html">Explore</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1100" height="499" poster="img/gallery/movie-planar-gas.webp" aria-label="Dark matter and gas form filaments in a square, with new mesh cells in the knots"><source src="openmhd-rs/movies/planar-gas-64.mp4" type="video/mp4"></video>
+        <figcaption><b>Gas and dark matter in 2D</b> from redshift 49 to today. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1100" height="528" poster="img/gallery/movie-gas-disk-pair.webp" aria-label="Two gas disks in dark matter halos pass, return and merge"><source src="openmhd-rs/movies/isolated-pair.mp4" type="video/mp4"></video>
+        <figcaption><b>Two gas disks merge</b> over 10 billion years. An earlier model without star formation. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <video controls loop muted playsinline preload="none" width="1100" height="425" poster="img/gallery/movie-particle-merger.webp" aria-label="Two groups of 100 particles merge, as points, density and Voronoi cells"><source src="openmhd-rs/movies/merger-particles-density-voronoi.mp4" type="video/mp4"></video>
+        <figcaption><b>A tiny merger</b> of 200 particles, as points, density and mesh. <a href="blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="1000" height="570" poster="img/gallery/movie-mesh-motion.webp" aria-label="Two small meshes of Voronoi cells, one moving rigidly and one deforming"><source src="openmhd-rs/movies/mesh-motion.mp4" type="video/mp4"></video>
+        <figcaption><b>Two ways to move a mesh:</b> with a uniform flow, and deforming around gas at rest. <a href="blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <video controls loop muted playsinline preload="none" width="736" height="736" poster="img/gallery/movie-moving-mesh-3d.webp" aria-label="A cube of transparent cells that deform, with one orange cell inside"><source src="openmhd-rs/movies/moving-mesh-3d.mp4" type="video/mp4"></video>
+        <figcaption><b>One 3D cell</b> changes shape as its neighbours move. <a href="blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html">Read more</a></figcaption>
+      </figure>
+    </div>
     <h2 class="gallery-group">Cosmic structure</h2>
     <div class="gallery pairs">
       <figure class="wide">
-        <a class="fig-link" href="openmhd-rs/figures/gallery/dark-matter-128.webp"><img src="img/gallery/dark-matter-128.webp" width="1100" height="275" alt="Four maps of dark matter from redshift 15 to 1, with filaments and knots growing sharper" fetchpriority="high"></a>
+        <a class="fig-link" href="openmhd-rs/figures/gallery/dark-matter-128.webp"><img src="img/gallery/dark-matter-128.webp" width="1100" height="275" alt="Four maps of dark matter from redshift 15 to 1, with filaments and knots growing sharper" loading="lazy" fetchpriority="low"></a>
         <figcaption><b>128³ dark matter particles</b> collapse into the cosmic web, from redshift 15 to 1. <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/paper/final/main.pdf">Paper</a></figcaption>
       </figure>
       <figure>
@@ -161,10 +212,6 @@
         <a class="fig-link" href="openmhd-rs/figures/gas-box-2026-12-24/evolution.webp"><img src="img/gallery/gas-box.webp" width="1100" height="1005" alt="Nine maps of dark matter, gas and gas temperature at redshift 5, 2 and 0" loading="lazy" fetchpriority="low"></a>
         <figcaption><b>Gas joins the dark matter.</b> A first coarse 3D box on a moving mesh, from redshift 5 to today. <a href="blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html">Read more</a></figcaption>
       </figure>
-      <figure class="wide">
-        <a class="fig-link" href="openmhd-rs/figures/december-2026/gas.webp"><img src="img/gallery/planar-gas.webp" width="1100" height="499" alt="Dark matter particles, gas density with cell edges and an enlarged knot of small cells" loading="lazy" fetchpriority="low"></a>
-        <figcaption><b>Gas and dark matter in 2D.</b> New cells appear where the gas gets dense. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
-      </figure>
     </div>
     <h2 class="gallery-group">Galaxies</h2>
     <div class="gallery pairs">
@@ -180,24 +227,9 @@
         <a class="fig-link" href="openmhd-rs/figures/gallery/star-forming-galaxy.webp"><img src="img/gallery/star-forming-galaxy.webp" width="1100" height="275" alt="A disk galaxy seen from above and from the side, in gas and in stars" loading="lazy" fetchpriority="low"></a>
         <figcaption><b>A star-forming galaxy</b> after one billion years, in gas and stars. <a href="blog/openmhd-rs-first-star-forming-galaxy-2026-12-24.html">Read more</a></figcaption>
       </figure>
-      <figure>
-        <a class="fig-link" href="openmhd-rs/figures/december-2026/passage.webp"><img src="img/gallery/passage.webp" width="1100" height="528" alt="Halo particles, two gas disks joined by a bridge, and the mesh around one core" loading="lazy" fetchpriority="low"></a>
-        <figcaption><b>A close passage</b> of two gas disks in their dark matter halos. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
-      </figure>
-      <figure>
+      <figure class="wide">
         <a class="fig-link" href="openmhd-rs/figures/december-2026/remnant.webp"><img src="img/gallery/remnant.webp" width="1100" height="528" alt="A round halo, one swirling gas disk and the fine mesh around its core" loading="lazy" fetchpriority="low"></a>
-        <figcaption><b>After the merger.</b> One gas disk is left after 10 billion years. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
-      </figure>
-    </div>
-    <h2 class="gallery-group">Rotating gas disks</h2>
-    <div class="gallery pairs">
-      <figure>
-        <a class="fig-link" href="img/openmhd-disk/rotating.webp"><img src="img/gallery/disk-rotating.webp" width="1100" height="660" alt="A turquoise gas disk drawn as Voronoi cells, with trails of three moving cells" loading="lazy" fetchpriority="low"></a>
-        <figcaption><b>A rotating gas disk.</b> The cells travel with the gas. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
-      </figure>
-      <figure>
-        <a class="fig-link" href="img/openmhd-disk/exponential-15k.webp"><img src="img/gallery/disk-pulses.webp" width="1100" height="660" alt="A glowing gas disk with 15,000 cells and an enlarged view of the mesh" loading="lazy" fetchpriority="low"></a>
-        <figcaption><b>Heat pulses</b> in a disk of 15,000 cells send ripples outward. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+        <figcaption><b>After a merger of two gas disks,</b> one is left after 10 billion years. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
       </figure>
     </div>
     <h2 class="gallery-group">Magnetic fields</h2>
@@ -232,14 +264,6 @@
       <figure class="wide">
         <a class="fig-link" href="openmhd-rs/figures/load-balance-curve.webp"><img src="img/gallery/balance-curve.webp" width="1100" height="899" alt="A folded line through a cube, cut into eight coloured pieces, and the particles of the box in the same colours" loading="lazy" fetchpriority="low"></a>
         <figcaption><b>One curve through the box,</b> cut into eight pieces of equal work. Each colour is one node. <a href="blog/openmhd-rs-parallel-load-balancing-2026-12-24.html">Read more</a></figcaption>
-      </figure>
-      <figure>
-        <a class="fig-link" href="openmhd-rs/movies/load-balance-8.poster.webp"><img src="img/gallery/balance-particles.webp" width="1100" height="715" alt="Particles of a box coloured by eight nodes, with one small box per node and two bar charts" loading="lazy" fetchpriority="low"></a>
-        <figcaption><b>Eight nodes share a box</b> of dark matter. Each colour is the part of one node. <a href="blog/openmhd-rs-parallel-load-balancing-2026-12-24.html">Read more</a></figcaption>
-      </figure>
-      <figure>
-        <a class="fig-link" href="openmhd-rs/movies/gas-load-balance-8.poster.webp"><img src="img/gallery/balance-gas.webp" width="1100" height="715" alt="Gas cells of a box coloured by eight nodes, with bar charts before and after balancing" loading="lazy" fetchpriority="low"></a>
-        <figcaption><b>Dividing collapsing gas</b> between eight nodes by work, not by number of cells. <a href="blog/openmhd-rs-parallel-load-balancing-2026-12-24.html">Read more</a></figcaption>
       </figure>
       <figure class="wide">
         <a class="fig-link" href="openmhd-rs/knowledge-graph/knowledge_graph.png"><img src="img/gallery/knowledge-graph.webp" width="1400" height="1333" alt="A circular graph of publications grouped by research area around OpenMHD-RS" loading="lazy" fetchpriority="low"></a>
