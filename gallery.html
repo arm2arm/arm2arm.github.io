@@ -40,12 +40,12 @@
 })();
 </script>
 <title>Gallery — Dr. Arman Khalatyan</title>
-<meta name="description" content="Figure gallery (1): Color-magnitude diagram of 217 million SHBoost-labeled Gaia DR3 XP stars">
+<meta name="description" content="Figure gallery (23): Four maps of dark matter from redshift 15 to 1, with filaments and knots growing sharper · Orange filaments and bright knots of dark matter against sparse blue particles · Two density maps of the same box with an enlarged filament below each · +20 more">
 <link rel="canonical" href="https://arm2arm.github.io/gallery.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dr. Arman Khalatyan">
 <meta property="og:title" content="Gallery — Dr. Arman Khalatyan">
-<meta property="og:description" content="Figure gallery (1): Color-magnitude diagram of 217 million SHBoost-labeled Gaia DR3 XP stars">
+<meta property="og:description" content="Figure gallery (23): Four maps of dark matter from redshift 15 to 1, with filaments and knots growing sharper · Orange filaments and bright knots of dark matter against sparse blue particles · Two density maps of the same box with an enlarged filament below each · +20 more">
 <meta property="og:url" content="https://arm2arm.github.io/gallery.html">
 <meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
 <meta name="twitter:card" content="summary">
@@ -131,13 +131,117 @@
 <main id="main">
 <div class="pagehead"><div class="wrap">
   <h1>Gallery</h1>
-  <p class="meta">SHBoost · <a href="https://doi.org/10.1051/0004-6361/202451427" target="_blank" rel="noopener">Khalatyan et al. 2024</a> · AIP press release</p>
+  <p class="meta">Simulations from <a href="https://github.com/arm2arm/openmhd-rs-" target="_blank" rel="noopener">OpenMHD-RS</a> · Milky Way stars from <a href="https://doi.org/10.1051/0004-6361/202451427" target="_blank" rel="noopener">SHBoost</a> · Click an image for full size&nbsp;·&nbsp; 23 figures</p>
 </div></div>
 <section class="section">
   <div class="wrap">
+    <h2 class="gallery-group">Cosmic structure</h2>
+    <div class="gallery pairs">
+      <figure class="wide">
+        <a class="fig-link" href="openmhd-rs/figures/gallery/dark-matter-128.webp"><img src="img/gallery/dark-matter-128.webp" width="1100" height="275" alt="Four maps of dark matter from redshift 15 to 1, with filaments and knots growing sharper" fetchpriority="high"></a>
+        <figcaption><b>128³ dark matter particles</b> collapse into the cosmic web, from redshift 15 to 1. <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/paper/final/main.pdf">Paper</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/voronoi-2026-12-22/particles.webp"><img src="img/gallery/cosmic-web.webp" width="931" height="1100" alt="Orange filaments and bright knots of dark matter against sparse blue particles" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>The cosmic web</b> at redshift 4.3. Colour shows the density around 220,967 particles. <a href="blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/voronoi-2026-12-22/four-panel.webp"><img src="img/gallery/two-grids.webp" width="951" height="1100" alt="Two density maps of the same box with an enlarged filament below each" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>One snapshot, two grids.</b> The original Voronoi mesh and the same mesh after smoothing. <a href="blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/voronoi-2026-12-22/detail-0.webp"><img src="img/gallery/filament-before.webp" width="1078" height="1078" alt="Irregular Voronoi cells coloured from blue to orange along a dense filament" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A filament in Voronoi cells.</b> Small orange cells are the densest. <a href="blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/voronoi-2026-12-22/detail-3.webp"><img src="img/gallery/filament-after.webp" width="1078" height="1078" alt="The same filament with rounder and more even Voronoi cells" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>The same filament</b> after three smoothing passes make the cells rounder. <a href="blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html">Read more</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <a class="fig-link" href="openmhd-rs/figures/gas-box-2026-12-24/evolution.webp"><img src="img/gallery/gas-box.webp" width="1100" height="1005" alt="Nine maps of dark matter, gas and gas temperature at redshift 5, 2 and 0" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>Gas joins the dark matter.</b> A first coarse 3D box on a moving mesh, from redshift 5 to today. <a href="blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html">Read more</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <a class="fig-link" href="openmhd-rs/figures/december-2026/gas.webp"><img src="img/gallery/planar-gas.webp" width="1100" height="499" alt="Dark matter particles, gas density with cell edges and an enlarged knot of small cells" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>Gas and dark matter in 2D.</b> New cells appear where the gas gets dense. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+    </div>
+    <h2 class="gallery-group">Galaxies</h2>
+    <div class="gallery pairs">
+      <figure class="wide">
+        <a class="fig-link" href="openmhd-rs/figures/gallery/star-forming-encounter.webp"><img src="img/gallery/star-forming-encounter.webp" width="1100" height="444" alt="Gas and stars of two disk galaxies before, during and after their first passage, with long tidal tails" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>Two galaxies meet.</b> Gas above and stars below, with young stars in blue. The run is still going. <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/paper/final/main.pdf">Paper</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <a class="fig-link" href="openmhd-rs/figures/gallery/star-forming-galaxy.webp"><img src="img/gallery/star-forming-galaxy.webp" width="1100" height="275" alt="A disk galaxy seen from above and from the side, in gas and in stars" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A star-forming galaxy</b> after one billion years, in gas and stars. <a href="blog/openmhd-rs-first-star-forming-galaxy-2026-12-24.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/december-2026/passage.webp"><img src="img/gallery/passage.webp" width="1100" height="528" alt="Halo particles, two gas disks joined by a bridge, and the mesh around one core" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A close passage</b> of two gas disks in their dark matter halos. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/december-2026/remnant.webp"><img src="img/gallery/remnant.webp" width="1100" height="528" alt="A round halo, one swirling gas disk and the fine mesh around its core" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>After the merger.</b> One gas disk is left after 10 billion years. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+    </div>
+    <h2 class="gallery-group">Rotating gas disks</h2>
+    <div class="gallery pairs">
+      <figure>
+        <a class="fig-link" href="img/openmhd-disk/rotating.webp"><img src="img/gallery/disk-rotating.webp" width="1100" height="660" alt="A turquoise gas disk drawn as Voronoi cells, with trails of three moving cells" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A rotating gas disk.</b> The cells travel with the gas. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="img/openmhd-disk/exponential-15k.webp"><img src="img/gallery/disk-pulses.webp" width="1100" height="660" alt="A glowing gas disk with 15,000 cells and an enlarged view of the mesh" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>Heat pulses</b> in a disk of 15,000 cells send ripples outward. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+    </div>
+    <h2 class="gallery-group">Magnetic fields</h2>
+    <div class="gallery pairs">
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/overview/orszag_tang.webp"><img src="img/gallery/orszag-tang.webp" width="1100" height="514" alt="Two matching density maps with crossing shock waves" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>Orszag–Tang vortex.</b> OpenMHD-RS beside the established code Athena++. <a href="blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/galaxy/m2c_spatial/04013e0b2e/field.webp"><img src="img/gallery/helix.webp" width="1100" height="475" alt="Three cubes with diagonal magnetic stripes: simulated, exact and the small difference" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A magnetic helix</b> on a deforming 3D mesh, the exact solution, and the small difference. <a href="blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/december-2026/vortex.webp"><img src="img/gallery/vortex-3d.webp" width="1100" height="758" alt="Rows of swirling density, momentum and magnetic field maps with small differences on the right" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A magnetized 3D vortex</b> on fixed and moving meshes. The right side shows the errors. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/figures/december-2026/blast.webp"><img src="img/gallery/blast.webp" width="1100" height="758" alt="Rows of maps of a blast wave stretched along the magnetic field" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A magnetized blast wave.</b> The field stretches the explosion along one direction. <a href="blog/openmhd-rs-development-progress-report.html">Read more</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <a class="fig-link" href="openmhd-rs/figures/m2c_moving/f01-low-diss-n32.webp"><img src="img/gallery/transport.webp" width="1100" height="481" alt="Three cubes with the simulated field, the exact field and the error" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A magnetic field carried once through the box</b> on a deforming mesh, with 0.4% error. <a href="blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html">Read more</a></figcaption>
+      </figure>
+    </div>
+    <h2 class="gallery-group">Mesh and computing</h2>
+    <div class="gallery pairs">
+      <figure class="wide">
+        <a class="fig-link" href="openmhd-rs/figures/mesh_motion_3d_preview/moving_mesh_3d.webp"><img src="img/gallery/moving-mesh.webp" width="1100" height="454" alt="Three cubes of transparent cells that deform, with one orange cell inside" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>A 3D mesh in motion.</b> The orange cell changes shape as its neighbours move. <a href="blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/movies/load-balance-8.poster.webp"><img src="img/gallery/balance-particles.webp" width="1100" height="715" alt="Particles of a box coloured by eight nodes, with one small box per node and two bar charts" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>Eight nodes share a box</b> of dark matter. Each colour is the part of one node. <a href="blog/openmhd-rs-parallel-load-balancing-2026-12-24.html">Read more</a></figcaption>
+      </figure>
+      <figure>
+        <a class="fig-link" href="openmhd-rs/movies/gas-load-balance-8.poster.webp"><img src="img/gallery/balance-gas.webp" width="1100" height="715" alt="Gas cells of a box coloured by eight nodes, with bar charts before and after balancing" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>Dividing collapsing gas</b> between eight nodes by work, not by number of cells. <a href="blog/openmhd-rs-parallel-load-balancing-2026-12-24.html">Read more</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <a class="fig-link" href="openmhd-rs/knowledge-graph/knowledge_graph.png"><img src="img/gallery/knowledge-graph.webp" width="1400" height="1333" alt="A circular graph of publications grouped by research area around OpenMHD-RS" loading="lazy" fetchpriority="low"></a>
+        <figcaption><b>What OpenMHD-RS is built on.</b> The papers behind the code, by topic. <a href="openmhd-rs/knowledge-graph/index.html">Explore</a></figcaption>
+      </figure>
+    </div>
+    <h2 class="gallery-group">Milky Way</h2>
     <div class="gallery single">
       <figure>
-        <img src="img/cmd_shboost2024.jpg" width="300" height="300" alt="Color-magnitude diagram of 217 million SHBoost-labeled Gaia DR3 XP stars" fetchpriority="high">
+        <img src="img/cmd_shboost2024.jpg" width="300" height="300" alt="Color-magnitude diagram of 217 million SHBoost-labeled Gaia DR3 XP stars" loading="lazy" fetchpriority="low">
         <figcaption>Color–magnitude diagram of the 217M-star SHBoost sample (Gaia DR3 XP) — spectroscopic labels transferred by machine learning in four hours on a single GPU. From the AIP press release <a href="https://www.aip.de/en/news/milky-way-gaia-machine-learning/" target="_blank" rel="noopener">“A sharper view of the Milky Way”</a>.</figcaption>
       </figure>
     </div>
