@@ -127,7 +127,7 @@ PROJECTS = [
                'based on Springel, Mayer &amp; Pakmor (2026). The <b>interactive knowledge graph</b> connects '
                '{cited} cited works and {methods} named methods to {components} project components. '
                'The <b>development report</b> '
-               'covers gas refinement, 3D magnetic tests and an isolated disk encounter.').format_map(OPENMHD),
+               'covers the earlier work on gas refinement, 3D magnetic tests and a flat disk encounter.').format_map(OPENMHD),
          meta=('{commits:,} commits · public snapshot {date:%d %b %Y} · '
                '{done} of {total} core checks complete').format_map(OPENMHD),
          details='openmhd_deepdive.html'),
