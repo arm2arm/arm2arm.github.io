@@ -21,6 +21,13 @@
     <summary>Watch 32,768 dark matter particles clump together while the code keeps dividing them between 2, 4 and 8 nodes. The busiest of eight nodes ends with only 5% more work than the mean.</summary>
   </entry>
   <entry>
+    <title>Gas Joins the Dark Matter: A First 3D Cosmic Box on a Moving Mesh</title>
+    <link href="https://arm2arm.github.io/blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html"/>
+    <id>https://arm2arm.github.io/blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>OpenMHD-RS now evolves gas on a moving Voronoi mesh together with dark matter in an expanding 3D box. The first coarse box reaches today within all limits set beforehand, with clusters heated to more than 10 million kelvin.</summary>
+  </entry>
+  <entry>
     <title>One cosmic web, two Voronoi grids in OpenMHD-RS</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-cosmic-web-voronoi-2026-12-22.html</id>
