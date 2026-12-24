@@ -103,7 +103,7 @@
    "date": "2026-12-24",
    "title": "A first star-forming galaxy in OpenMHD-RS",
    "subtitle": "Preview: a spiral gas disk, its star formation history, and an energy error we are fixing",
-   "summary": "A Milky Way-like disk galaxy grows spiral arms and turns a billion solar masses of gas into stars in 640 million years. This is a preview: the run also exposed an energy error, so it will be repeated.",
+   "summary": "A Milky Way-like disk galaxy grows spiral arms and forms stars. This is a preview with a correction: a program error made star formation fall too far, so the runs are being repeated.",
    "tags": [
     "OpenMHD-RS",
     "Galaxies",

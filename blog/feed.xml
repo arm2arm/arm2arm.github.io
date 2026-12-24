@@ -11,7 +11,7 @@
     <link href="https://arm2arm.github.io/blog/openmhd-rs-first-star-forming-galaxy-2026-12-24.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-first-star-forming-galaxy-2026-12-24.html</id>
     <updated>2026-12-24T00:00:00Z</updated>
-    <summary>A Milky Way-like disk galaxy grows spiral arms and turns a billion solar masses of gas into stars in 640 million years. This is a preview: the run also exposed an energy error, so it will be repeated.</summary>
+    <summary>A Milky Way-like disk galaxy grows spiral arms and forms stars. This is a preview with a correction: a program error made star formation fall too far, so the runs are being repeated.</summary>
   </entry>
   <entry>
     <title>How OpenMHD-RS shares the work between nodes</title>
