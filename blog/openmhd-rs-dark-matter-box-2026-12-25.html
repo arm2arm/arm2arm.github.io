@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="ocean">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1626">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' fill='%234FA3D1' font-family='Georgia'%3EA.%3C/text%3E%3C/svg%3E">
+<script>
+/* apply saved theme + accent before first paint — no flash.
+   Default (no saved choice): ocean + dark (blue). */
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+    var a = localStorage.getItem('accent');
+    if (a !== 'ocean' && a !== 'paper') { a = 'ocean'; }
+    var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"}[a + '-' + t];
+    var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"}[a + '-' + t];
+    var r = document.documentElement;
+    r.setAttribute('data-theme', t);
+    r.setAttribute('data-accent', a);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  } catch (e) {}
+})();
+</script>
+<title>Two Million Dark Matter Particles Reach Today — Dr. Arman Khalatyan</title>
+<meta name="description" content="OpenMHD-RS follows 128³ dark matter particles to the present in 10 hours on one 48-core computer. The clustering agrees with an older solver to 0.14%, and the number of halos today is 4% above theory.">
+<link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-dark-matter-box-2026-12-25.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Arman Khalatyan">
+<meta property="og:title" content="Two Million Dark Matter Particles Reach Today — Dr. Arman Khalatyan">
+<meta property="og:description" content="OpenMHD-RS follows 128³ dark matter particles to the present in 10 hours on one 48-core computer. The clustering agrees with an older solver to 0.14%, and the number of halos today is 4% above theory.">
+<meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-dark-matter-box-2026-12-25.html">
+<meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Two Million Dark Matter Particles Reach Today", "description": "OpenMHD-RS follows 128³ dark matter particles to the present in 10 hours on one 48-core computer. The clustering agrees with an older solver to 0.14%, and the number of halos today is 4% above theory.", "datePublished": "2026-12-25", "url": "https://arm2arm.github.io/blog/openmhd-rs-dark-matter-box-2026-12-25.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["OpenMHD-RS", "Astrophysics", "Cosmology", "Simulations"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">A. Khalatyan<span class="dot">.</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Home</a>
+      <a class="nav-link" href="../publications.html">Publications</a>
+      <a class="nav-link" href="../projects.html">Projects</a>
+      <a class="nav-link" href="../benchmarks.html">Benchmarks</a>
+      <a class="nav-link" href="../gallery.html">Gallery</a>
+      <a class="nav-link" href="../software.html">Software</a>
+      <a class="nav-link active" href="../blog/index.html" aria-current="page">Blog</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <span class="nav-tools">
+        <button type="button" class="accent-toggle" id="accent-toggle" aria-label="Switch to Paper palette" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</nav>
+<script>
+/* theme + accent toggles — persist per visitor */
+(function () {
+  var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"};
+  var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"};
+  function apply() {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') || 'light';
+    var a = r.getAttribute('data-accent') || 'ocean';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome[a + '-' + t]); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav[a + '-' + t] + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  }
+  var b1 = document.getElementById('theme-toggle');
+  if (b1) { b1.addEventListener('click', function () {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    apply();
+  }); }
+  var b2 = document.getElementById('accent-toggle');
+  if (b2) { b2.addEventListener('click', function () {
+    var r = document.documentElement;
+    var a = r.getAttribute('data-accent') === 'ocean' ? 'paper' : 'ocean';
+    r.setAttribute('data-accent', a);
+    try { localStorage.setItem('accent', a); } catch (e) {}
+    apply();
+  }); }
+})();
+</script>
+<main id="main">
+<div class="pagehead post-head"><div class="wrap">
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-25">25 December 2026</time> · 3 min read</p>
+  <h1>Two Million Dark Matter Particles Reach Today</h1>
+  <p class="meta">Dr. Arman Khalatyan · OpenMHD-RS · Astrophysics · Cosmology · Simulations</p>
+</div></div>
+<section class="section">
+  <div class="wrap">
+    <article class="blog-prose">
+<p>OpenMHD-RS has followed 2,097,152 dark matter particles from redshift 63, about 30 million years after the Big Bang, to today. The run took 10.2 hours on one computer with 48 cores and passed every check we set before measuring it.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/dark-matter-128-2026-12-25/maps.webp"><img src="../openmhd-rs/figures/dark-matter-128-2026-12-25/maps.webp" width="2040" height="1445" fetchpriority="high" alt="Six maps of dark matter from redshift 15 to today. A faint pattern sharpens into thin filaments, which drain into bright knots and leave dark voids."></a>
+  <figcaption><strong>Dark matter at six times.</strong> Each map is 50 Mpc/h wide and shows a slab 12.5 Mpc/h thick. All six share one colour scale. The fine grid in the early maps and in the voids is the regular starting pattern of the particles.</figcaption>
+</figure>
+
+<h2 id="shows">What the maps show</h2>
+
+<p>The box is about 240 million light-years wide today. It starts almost uniform. Gravity first draws the matter into thin filaments, which then drain into dense knots called halos, the places where galaxies form. Between them, the voids empty out.</p>
+
+<h2 id="clustering">How strongly matter clusters</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/dark-matter-128-2026-12-25/clustering.webp"><img src="../openmhd-rs/figures/dark-matter-128-2026-12-25/clustering.webp" width="1815" height="726" loading="lazy" alt="Left: matter clusters more at every scale from redshift 7 to today, far above linear theory on small scales. Right: the difference to the older solver stays within 0.15 percent at redshift 1 and 0.41."></a>
+  <figcaption><strong>Clustering on each scale.</strong> Left: the power spectrum, with large scales on the left and small scales on the right. Dashed lines show linear theory, which holds only while the structures are weak. Right: the difference to our older solver, with the limit in grey.</figcaption>
+</figure>
+
+<p>We ran the same start with two solvers. The older one is much slower and has reached redshift 0.41 so far. At that time the two agree to <strong>within 0.14%</strong> on every scale we compared.</p>
+
+<h2 id="halos">Counting the halos</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/dark-matter-128-2026-12-25/halos.webp"><img src="../openmhd-rs/figures/dark-matter-128-2026-12-25/halos.webp" width="1815" height="726" loading="lazy" alt="Left: the number of halos of each mass at redshift 3, 1 and 0 lies close to the Sheth and Tormen curves. Right: the largest waves follow linear theory at first and end 25 percent below it today."></a>
+  <figcaption><strong>Halos and the largest waves.</strong> Left: the number of halos of each mass, with counting errors, against the theory of Sheth and Tormen. Right: how the largest waves in the box grow, against linear theory.</figcaption>
+</figure>
+
+<p>Today the box holds 2,854 halos with at least 32 particles, 4% more than the theory predicts. At redshift 3 there are 14% more. The largest halo has about 2.6 × 10¹⁴ solar masses, the mass of a galaxy cluster.</p>
+
+<p>The largest waves follow linear theory early on, but end <strong>25% below it today</strong>. The older solver shows the same shortfall as far as it has run. A likely reason is the small box: it holds only 16 such waves, and by today they influence each other. We have not confirmed this yet.</p>
+
+<h2 id="checks">How we tested it</h2>
+
+<table class="bench-table post-table">
+  <thead><tr><th>Check</th><th>Result</th><th>Limit</th></tr></thead>
+  <tbody>
+    <tr><td>Growth of the largest waves to redshift 7, against linear theory</td><td>1.5%</td><td>3%</td></tr>
+    <tr><td>Clustering against the older solver at redshift 1</td><td>0.05%</td><td>1%</td></tr>
+    <tr><td>Clustering against the older solver at redshift 0.41</td><td>0.14%</td><td>1%</td></tr>
+    <tr><td>Change of the net momentum, relative to the sum of all momenta</td><td>10⁻¹⁶</td><td>10⁻¹²</td></tr>
+    <tr><td>All particles present in all 60 snapshots</td><td>yes</td><td>exact</td></tr>
+  </tbody>
+</table>
+
+<p>The momentum limit first applied to the net momentum itself. The starting particles already exceed it, so while the run was still at an early stage, and before we measured any snapshot, we changed the check to the change since the start.</p>
+
+<h2 id="missing">What is missing</h2>
+
+<ul>
+  <li><strong>An independent code.</strong> Both solvers are ours. The next test is the same box in a code such as GADGET-4.</li>
+  <li><strong>Resolution and box size.</strong> We ran one box with one resolution. Small halos have few particles, and there are few large ones.</li>
+  <li><strong>Gas.</strong> This box has dark matter only. Gas and dark matter together have reached today with <a href="openmhd-rs-gas-and-dark-matter-box-2026-12-24.html">64³ cells</a>, and a box with 128³ is running.</li>
+</ul>
+
+<p>The code, the limits and the numbers are in <a href="https://github.com/arm2arm/openmhd-rs-/pull/403">pull request 403</a>.</p>
+    </article>
+    <p class="post-foot"><a href="index.html">← All posts</a></p>
+  </div>
+</section></main>
+<footer class="footbar">
+  <div class="wrap">
+    <span class="cr">© 2026 Dr. Arman Khalatyan · Leibniz Institute for Astrophysics Potsdam</span>
+    <span class="fl">
+      <a href="https://github.com/arm2arm" target="_blank" rel="noopener">GitHub</a> · <a href="https://orcid.org/0000-0002-8913-0690" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/arm2arm" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

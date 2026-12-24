@@ -113,12 +113,32 @@
   },
   {
    "group": "Cosmic structure",
-   "src": "img/gallery/dark-matter-128.webp",
+   "src": "img/gallery/dark-matter-128-maps.webp",
    "w": 1100,
-   "h": 275,
-   "full": "openmhd-rs/figures/gallery/dark-matter-128.webp",
-   "alt": "Four maps of dark matter from redshift 15 to 1, with filaments and knots growing sharper",
-   "caption": "<b>128³ dark matter particles</b> collapse into the cosmic web, from redshift 15 to 1. <a href=\"https://github.com/arm2arm/openmhd-rs-/blob/main/paper/final/main.pdf\">Paper</a>",
+   "h": 779,
+   "full": "openmhd-rs/figures/dark-matter-128-2026-12-25/maps.webp",
+   "alt": "Six maps of dark matter from redshift 15 to today. A faint pattern sharpens into thin filaments, which drain into bright knots and leave dark voids.",
+   "caption": "<b>Dark matter to today.</b> 128³ particles form filaments, halos and voids, from redshift 15 to now. <a href=\"blog/openmhd-rs-dark-matter-box-2026-12-25.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Cosmic structure",
+   "src": "img/gallery/dark-matter-128-clustering.webp",
+   "w": 1100,
+   "h": 440,
+   "full": "openmhd-rs/figures/dark-matter-128-2026-12-25/clustering.webp",
+   "alt": "Left: matter clusters more at every scale from redshift 7 to today, far above linear theory on small scales. Right: the difference to the older solver stays within 0.15 percent at redshift 1 and 0.41.",
+   "caption": "<b>Clustering on every scale,</b> and how closely two solvers agree. <a href=\"blog/openmhd-rs-dark-matter-box-2026-12-25.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Cosmic structure",
+   "src": "img/gallery/dark-matter-128-halos.webp",
+   "w": 1100,
+   "h": 440,
+   "full": "openmhd-rs/figures/dark-matter-128-2026-12-25/halos.webp",
+   "alt": "Left: the number of halos of each mass at redshift 3, 1 and 0 lies close to the Sheth and Tormen curves. Right: the largest waves follow linear theory at first and end 25 percent below it today.",
+   "caption": "<b>Counting halos:</b> how many of each mass, and how the largest waves grow. <a href=\"blog/openmhd-rs-dark-matter-box-2026-12-25.html\">Read more</a>",
    "wide": true
   },
   {

@@ -147,6 +147,19 @@
     "Galaxies",
     "Simulations"
    ]
+  },
+  {
+   "slug": "openmhd-rs-dark-matter-box-2026-12-25",
+   "date": "2026-12-25",
+   "title": "Two Million Dark Matter Particles Reach Today",
+   "subtitle": "The cosmic web in a 128³ box, from redshift 63 to now",
+   "summary": "OpenMHD-RS follows 128³ dark matter particles to the present in 10 hours on one 48-core computer. The clustering agrees with an older solver to 0.14%, and the number of halos today is 4% above theory.",
+   "tags": [
+    "OpenMHD-RS",
+    "Astrophysics",
+    "Cosmology",
+    "Simulations"
+   ]
   }
  ]
 }
