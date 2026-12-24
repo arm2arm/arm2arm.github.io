@@ -532,6 +532,7 @@ def build_bench():
 
 def build_gallery():
     figs = GALLERY['figures']
+    movies = sum('video' in f for f in figs)
     groups = []     # [name, figures] in order; figures without 'group' share one
     for i, f in enumerate(figs):
         lazy = '' if i == 0 else ' loading="lazy" fetchpriority="low"'
@@ -540,7 +541,10 @@ def build_gallery():
         h = f.get('h', f.get('height', ''))
         alt = H.escape(f.get('alt', ''), quote=True)
         img = '<img src="%s" width="%s" height="%s" alt="%s"%s%s>' % (f['src'], w, h, alt, fetch, lazy)
-        if f.get('full'):       # optional: the image links to its full size
+        if f.get('video'):      # optional: a movie, with src as its still
+            img = ('<video controls loop muted playsinline preload="none" width="%s" height="%s" poster="%s" aria-label="%s">'
+                   '<source src="%s" type="video/mp4"></video>' % (w, h, f['src'], alt, f['video']))
+        elif f.get('full'):     # optional: the image links to its full size
             img = '<a class="fig-link" href="%s">%s</a>' % (f['full'], img)
         if not groups or groups[-1][0] != f.get('group'):
             groups.append((f.get('group'), []))
@@ -564,7 +568,8 @@ def build_gallery():
 %s
   </div>
 </section>''' % (GALLERY['head'],
-                ('&nbsp;·&nbsp; %d figures' % len(figs)) if len(figs) > 1 else '',
+                '&nbsp;·&nbsp; ' + ' and '.join(filter(None, (
+                    movies and '%d movies' % movies, '%d images' % (len(figs) - movies)))) if len(figs) > 1 else '',
                 '\n'.join(blocks))
     alts = ' · '.join(H.escape(f.get('alt', '')) for f in figs[:3])
     more = (' · +%d more' % (len(figs) - 3)) if len(figs) > 3 else ''

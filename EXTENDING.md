@@ -48,7 +48,8 @@ raw-HTML fragments are the exception — they may contain markup
    are accepted too, but `w`/`h` is the convention.
    Optional: `"group"` puts consecutive figures with the same value under a
    heading in two columns, and `"full"` links the image to a larger version,
-   and `"wide": true` lets it span both columns.
+   and `"wide": true` lets it span both columns. `"video"` shows an MP4
+   with `src` as its still.
 3. Rebuild + deploy. The gallery auto-flows: 1 figure = centered, 2–3 per row
    on desktop as it grows; the first figure is `fetchpriority="high"` (LCP),
    the rest lazy. If the page context (currently SHBoost 2024) no longer fits,
