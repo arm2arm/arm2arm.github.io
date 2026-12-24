@@ -162,9 +162,9 @@
    "src": "img/gallery/gas-box.webp",
    "w": 1100,
    "h": 1005,
-   "full": "openmhd-rs/figures/gas-box-2026-12-24/evolution.webp",
+   "full": "openmhd-rs/figures/gas-box-2026-12-24/evolution-64.webp",
    "alt": "Nine maps of dark matter, gas and gas temperature at redshift 5, 2 and 0",
-   "caption": "<b>Gas joins the dark matter.</b> A first coarse 3D box on a moving mesh, from redshift 5 to today. <a href=\"blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html\">Read more</a>",
+   "caption": "<b>Gas joins the dark matter.</b> A 3D box with 64³ moving cells, from redshift 5 to today. <a href=\"blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html\">Read more</a>",
    "wide": true
   },
   {

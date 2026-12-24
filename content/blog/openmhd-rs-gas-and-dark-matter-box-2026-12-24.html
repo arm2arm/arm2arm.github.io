@@ -1,52 +1,61 @@
-<p>OpenMHD-RS can now follow gas and dark matter together in an expanding piece of the universe, in three dimensions. The gas lives on a Voronoi mesh whose cells move with the flow. This first box is small and coarse, but it runs from redshift 63 to today and passes every check we set before the start.</p>
+<p>OpenMHD-RS can now follow gas and dark matter together in an expanding piece of the universe, in three dimensions. The gas lives on a Voronoi mesh whose cells move with the flow. We ran the same box twice, with 32³ and with 64³ gas cells. Both runs go from redshift 63 to today and pass every check we set before the start.</p>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/evolution.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/evolution.webp" width="1768" height="1615" fetchpriority="high" alt="Nine maps of dark matter density, gas density and gas temperature at redshift 5, 2 and 0. Filaments and clusters form in the same places in gas and dark matter, and the largest clusters heat to more than ten million kelvin."></a>
-  <figcaption><strong>The box at redshift 5, 2 and today.</strong> Top to bottom: dark matter, gas, and gas temperature. Each map is an average through a slab 12.5 Mpc/h thick around the largest cluster. The patches in the gas are the actual moving cells. The dark matter particles are smoothed for display.</figcaption>
+  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/evolution-64.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/evolution-64.webp" width="1768" height="1615" fetchpriority="high" alt="Nine maps of dark matter density, gas density and gas temperature at redshift 5, 2 and 0. Thin filaments and many small clumps form in the same places in gas and dark matter, and the largest clusters heat to more than ten million kelvin."></a>
+  <figcaption><strong>The box at redshift 5, 2 and today, with 64³ cells.</strong> Top to bottom: dark matter, gas, and gas temperature. Each map is an average through a slab 12.5 Mpc/h thick around the largest cluster. The patches in the gas are the actual moving cells. The dark matter particles are smoothed for display.</figcaption>
 </figure>
 
 <h2 id="shows">What the maps show</h2>
 
-<p>The box is 50 Mpc/h wide, about 240 million light-years today. It holds 32,768 gas cells and 32,768 dark matter particles. Gravity pulls both into the same filaments and clusters. Gas that falls into the largest clusters is stopped by shocks, which heat it to <strong>more than 10 million kelvin</strong>.</p>
+<p>The box is 50 Mpc/h wide, about 240 million light-years today. The finer run holds 262,144 gas cells and as many dark matter particles. Gravity pulls both into the same filaments and clusters. Gas that falls into the largest clusters is stopped by shocks, which heat it to <strong>more than 10 million kelvin</strong>.</p>
 
-<p>The largest cluster has about 1.8 × 10¹⁴ solar masses. Its gas has a mean temperature of 14.5 million kelvin, and it holds 94% of the gas expected from the cosmic average.</p>
+<p>The largest cluster has about 2.0 × 10¹⁴ solar masses. Its gas has a mean temperature of 16 million kelvin, and it holds 89% of the gas expected from the cosmic average.</p>
+
+<h2 id="resolution">What more cells change</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/resolution.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/resolution.webp" width="1768" height="1598" loading="lazy" alt="Four maps of the box today: gas density on top and temperature below, with 32 cubed cells on the left and 64 cubed on the right. The large structures match. The finer box shows thinner filaments and more small clumps."></a>
+  <figcaption><strong>The same slab today with 32³ and 64³ cells.</strong></figcaption>
+</figure>
+
+<p>The large structures stay in place, while filaments become thinner and small clumps appear. The numbers still change, though. From 32³ to 64³ cells the mean gas temperature rises by 40%, from 1.7 to 2.4 million kelvin, and the largest cluster gains 15% in mass. <strong>The temperatures have not converged.</strong></p>
 
 <h2 id="compare">Gas against dark matter</h2>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/gas-and-dark-matter.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/gas-and-dark-matter.webp" width="1768" height="731" loading="lazy" alt="Left: the ratio of gas to dark matter power falls from 0.99 on large scales to 0.84 on small scales, while all matter stays within about 2 percent of a box without gas. Right: density of gas and dark matter around the largest cluster, nearly equal outside the unresolved centre."></a>
-  <figcaption><strong>Clustering and the largest cluster today.</strong> Left: how strongly matter clusters on each scale, as ratios. Right: density around the cluster, each component divided by its own cosmic mean. In the grey region gravity is softened and the result cannot be trusted.</figcaption>
+  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/gas-and-dark-matter-64.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/gas-and-dark-matter-64.webp" width="1768" height="765" loading="lazy" alt="Left: the ratio of gas to dark matter power falls from 0.99 on large scales to 0.83 on small scales with 64 cubed cells, and falls earlier with 32 cubed. All matter stays close to the box without gas. Right: density of gas and dark matter around the largest cluster, nearly equal outside the unresolved centre."></a>
+  <figcaption><strong>Clustering and the largest cluster today.</strong> Solid lines have 64³ cells, dashed lines 32³. Left: how strongly matter clusters on each scale, as ratios. Right: density around the cluster, each component divided by its own cosmic mean. In the grey regions gravity is softened and the result cannot be trusted: the dark one for 64³, the light one for 32³.</figcaption>
 </figure>
 
-<p>On large scales the gas follows the dark matter to about 1%. On the smallest scales shown its power is 16% lower, as expected when pressure resists collapse. A second run without gas gives the same total clustering to about 2%.</p>
+<p>On the largest scales the gas follows the dark matter to about 1%. On small scales its power is up to 17% lower, as expected when pressure resists collapse. A run without gas gives the same total clustering to within 1% on large scales. On the smallest scales the box with gas clusters up to 4% more.</p>
 
 <h2 id="checks">How we tested it</h2>
 
 <p>We wrote down all limits before the first run. The code first had to reproduce known solutions, such as a wave that collapses under its own gravity. The first version failed: cold gas came out 14% too cold, and we allowed 10%. A second version failed too, with 13%. The third passed, at 0.2%. We did not change the limit.</p>
 
-<p>The box itself then had five limits:</p>
+<p>The boxes themselves then had five limits:</p>
 
 <table class="bench-table post-table">
-  <thead><tr><th>Check at redshift 0</th><th>Result</th><th>Limit</th></tr></thead>
+  <thead><tr><th>Check at redshift 0</th><th>32³</th><th>64³</th><th>Limit</th></tr></thead>
   <tbody>
-    <tr><td>Energy left unexplained, relative to the kinetic energy</td><td>0.11%</td><td>2%</td></tr>
-    <tr><td>Net momentum, relative to the sum of all momenta</td><td>5 × 10⁻¹⁴</td><td>10⁻⁶</td></tr>
-    <tr><td>Change of the gas mass</td><td>0</td><td>10⁻¹⁰</td></tr>
-    <tr><td>Clustering of all matter against the box without gas, large scales</td><td>1.0%</td><td>2%</td></tr>
-    <tr><td>Clustering of gas against dark matter, largest scales</td><td>2.6%</td><td>5%</td></tr>
+    <tr><td>Energy left unexplained, relative to the kinetic energy</td><td>0.11%</td><td>0.04%</td><td>2%</td></tr>
+    <tr><td>Net momentum, relative to the sum of all momenta</td><td>5&nbsp;×&nbsp;10⁻¹⁴</td><td>5&nbsp;×&nbsp;10⁻¹⁴</td><td>10⁻⁶</td></tr>
+    <tr><td>Change of the gas mass</td><td>0</td><td>2&nbsp;×&nbsp;10⁻¹²</td><td>10⁻¹⁰</td></tr>
+    <tr><td>Clustering of all matter against the box without gas, large scales</td><td>1.0%</td><td>1.0%</td><td>2%</td></tr>
+    <tr><td>Clustering of gas against dark matter, largest scales</td><td>2.6%</td><td>1.3%</td><td>5%</td></tr>
   </tbody>
 </table>
 
 <h2 id="missing">What is missing</h2>
 
 <ul>
-  <li><strong>Resolution.</strong> One coarse box cannot show that the result has converged.</li>
+  <li><strong>Resolution.</strong> The gas temperatures still change with the number of cells.</li>
   <li><strong>Physics.</strong> The gas does not cool, and there are no stars, supernovae or magnetic fields in this box. The temperature of thin, cool gas is therefore not realistic.</li>
-  <li><strong>Even cells.</strong> Cells do not split or merge here yet, and by today their masses range from 0.03 to 20 times the average.</li>
+  <li><strong>Even cells.</strong> Cells do not split or merge here yet, and by today their masses range from 0.03 to 32 times the average.</li>
 </ul>
 
 <h2 id="next">Next</h2>
 
-<p>A box with eight times as many cells and particles is running. If it passes the same checks, 128³ of each follow. After that come cooling and star formation, which already work in our <a href="openmhd-rs-first-star-forming-galaxy-2026-12-24.html">single galaxy</a>.</p>
+<p>A box with 128³ gas cells and as many dark matter particles is running. After that come cooling and star formation, which already work in our <a href="openmhd-rs-first-star-forming-galaxy-2026-12-24.html">single galaxy</a>.</p>
 
-<p>The code, the limits and the numbers are in <a href="https://github.com/arm2arm/openmhd-rs-/pull/406">pull request 406</a>, which is still under review.</p>
+<p>The code, the limits and the numbers are in <a href="https://github.com/arm2arm/openmhd-rs-/pull/406">pull request 406</a>, together with a <a href="https://github.com/arm2arm/openmhd-rs-/blob/opus/gas-dm-box/benchmarks/cosmology/gas-box/README.md">page of results</a>.</p>

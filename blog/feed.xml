@@ -25,7 +25,7 @@
     <link href="https://arm2arm.github.io/blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html</id>
     <updated>2026-12-24T00:00:00Z</updated>
-    <summary>OpenMHD-RS now evolves gas on a moving Voronoi mesh together with dark matter in an expanding 3D box. The first coarse box reaches today within all limits set beforehand, with clusters heated to more than 10 million kelvin.</summary>
+    <summary>OpenMHD-RS now evolves gas on a moving Voronoi mesh together with dark matter in an expanding 3D box. Boxes with 32³ and 64³ gas cells reach today within all limits set beforehand, with clusters heated to more than 10 million kelvin.</summary>
   </entry>
   <entry>
     <title>Two Galaxies Collide in OpenMHD-RS</title>
