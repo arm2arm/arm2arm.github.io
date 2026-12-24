@@ -532,32 +532,40 @@ def build_bench():
 
 def build_gallery():
     figs = GALLERY['figures']
-    items = []
+    groups = []     # [name, figures] in order; figures without 'group' share one
     for i, f in enumerate(figs):
         lazy = '' if i == 0 else ' loading="lazy" fetchpriority="low"'
         fetch = ' fetchpriority="high"' if i == 0 else ''
         w = f.get('w', f.get('width', ''))
         h = f.get('h', f.get('height', ''))
         alt = H.escape(f.get('alt', ''), quote=True)
-        items.append('''      <figure>
-        <img src="%s" width="%s" height="%s" alt="%s"%s%s>
+        img = '<img src="%s" width="%s" height="%s" alt="%s"%s%s>' % (f['src'], w, h, alt, fetch, lazy)
+        if f.get('full'):       # optional: the image links to its full size
+            img = '<a class="fig-link" href="%s">%s</a>' % (f['full'], img)
+        if not groups or groups[-1][0] != f.get('group'):
+            groups.append((f.get('group'), []))
+        groups[-1][1].append('''      <figure%s>
+        %s
         <figcaption>%s</figcaption>
-      </figure>''' % (f['src'], w, h, alt, fetch, lazy, f['caption']))
-    # single figure: centered; multiple: auto-flow grid (CSS handles count)
-    cls = 'gallery single' if len(figs) == 1 else 'gallery'
+      </figure>''' % (' class="wide"' if f.get('wide') else '', img, f['caption']))
+    # single figure: centered; groups: two columns under a heading;
+    # one ungrouped list: auto-flow grid (CSS handles count)
+    blocks = []
+    for name, items in groups:
+        cls = 'gallery single' if len(items) == 1 else 'gallery pairs' if name else 'gallery'
+        head = '    <h2 class="gallery-group">%s</h2>\n' % H.escape(name) if name else ''
+        blocks.append('%s    <div class="%s">\n%s\n    </div>' % (head, cls, '\n'.join(items)))
     body = '''<div class="pagehead"><div class="wrap">
   <h1>Gallery</h1>
   <p class="meta">%s%s</p>
 </div></div>
 <section class="section">
   <div class="wrap">
-    <div class="%s">
 %s
-    </div>
   </div>
 </section>''' % (GALLERY['head'],
                 ('&nbsp;·&nbsp; %d figures' % len(figs)) if len(figs) > 1 else '',
-                cls, '\n'.join(items))
+                '\n'.join(blocks))
     alts = ' · '.join(H.escape(f.get('alt', '')) for f in figs[:3])
     more = (' · +%d more' % (len(figs) - 3)) if len(figs) > 3 else ''
     desc = 'Figure gallery (%d): %s%s' % (len(figs), alts, more)
