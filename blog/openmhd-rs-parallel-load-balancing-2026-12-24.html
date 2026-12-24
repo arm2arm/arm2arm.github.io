@@ -131,7 +131,7 @@
 </script>
 <main id="main">
 <div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-24">24 December 2026</time> · 4 min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-24">24 December 2026</time> · 5 min read</p>
   <h1>How OpenMHD-RS shares the work between nodes</h1>
   <p class="meta">Dr. Arman Khalatyan · OpenMHD-RS · Parallel Computing · Simulations</p>
 </div></div>
@@ -157,6 +157,24 @@
 </ol>
 
 <p style="margin-top:1.4em">Watch the two sets of bars at the end of the movie. The busiest of the eight nodes does <strong>5% more work than the mean</strong>, but the fullest node holds <strong>24% more particles than the mean</strong>. The particle counts drift apart because the code balances work, not particles.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/load-balance-curve.webp"><img src="../openmhd-rs/figures/load-balance-curve.webp" width="1900" height="1552" loading="lazy" alt="Top: a folded line through a cube, cut into eight coloured pieces, and the particles of the box in the same colours at redshift 9 and today. Below: the particles of each of the eight nodes in its own cube."></a>
+  <figcaption><strong>The curve and its eight pieces.</strong> One colour is one node in every panel. Left: the Peano–Hilbert curve, drawn coarsely, with today’s cuts. Middle and right: who computes each particle at redshift 9 and today. Below, the nodes one by one. The figure calls them processes.</figcaption>
+</figure>
+
+<h2 id="gain">Why the cuts follow the work</h2>
+
+<p>The same curve could be cut in simpler ways. We saved the work of every particle and compared two of them with ours, for eight nodes:</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/load-balance-work.webp"><img src="../openmhd-rs/figures/load-balance-work.webp" width="1818" height="718" loading="lazy" alt="Three bar charts of the work of eight nodes today. The busiest has 1.93 times the mean work with equal volumes, 1.57 with equal numbers of particles and 1.05 with equal measured work. A line chart shows the first two growing with time while the third stays near 1."></a>
+  <figcaption><strong>Work of each node, compared with the mean.</strong> Bars: today. Right: the busiest node from redshift 9 (scale factor 0.1) to today (1).</figcaption>
+</figure>
+
+<p>With pieces of equal volume, the busiest node would have <strong>1.93 times the mean work</strong> today, and all others would wait for it. Equal numbers of particles still give 1.57. Cutting by measured work keeps it at <strong>1.05</strong>. The gap grows with time, because gravity keeps making the box less even.</p>
+
+<p>The solver measured the 1.05 itself. We calculated the other two afterwards from the saved work, which covers at least 92% of the total.</p>
 
 <h2 id="fewer">The same box on two and four nodes</h2>
 
