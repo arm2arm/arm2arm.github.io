@@ -181,6 +181,16 @@
   },
   {
    "group": "Mesh and computing",
+   "src": "img/gallery/balance-curve.webp",
+   "w": 1100,
+   "h": 899,
+   "full": "openmhd-rs/figures/load-balance-curve.webp",
+   "alt": "A folded line through a cube, cut into eight coloured pieces, and the particles of the box in the same colours",
+   "caption": "<b>One curve through the box,</b> cut into eight pieces of equal work. Each colour is one node. <a href=\"blog/openmhd-rs-parallel-load-balancing-2026-12-24.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Mesh and computing",
    "src": "img/gallery/balance-particles.webp",
    "w": 1100,
    "h": 715,
