@@ -1,0 +1,47 @@
+<p>OpenMHD-RS can now follow a whole disk galaxy in three dimensions, with gas that cools, forms stars and is stirred by supernovae. This is the first look, taken while the runs are still going. It is a preview, not a finished result: the runs also showed us an energy error, described <a href="#error">below</a>, and we will repeat them with the fix.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1440" height="960" poster="../openmhd-rs/movies/galaxy-star-formation.poster.webp" aria-label="Gas and stars of a disk galaxy over 640 million years, with its star formation rate" aria-describedby="movie-caption">
+    <source src="../openmhd-rs/movies/galaxy-star-formation.mp4" type="video/mp4">
+  </video>
+  <figcaption id="movie-caption"><strong>640 million years of one galaxy.</strong> Gas is on the left and stars are in the middle, seen from above and from the side. Blue dots are stars younger than 20 million years. The curve shows how fast stars form. <a href="../openmhd-rs/movies/galaxy-star-formation.mp4">Open the movie</a></figcaption>
+</figure>
+
+<h2 id="history">How fast stars form</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/galaxy-star-formation-rate.webp"><img src="../openmhd-rs/figures/galaxy-star-formation-rate.webp" width="1750" height="728" loading="lazy" alt="Two plots against time. Star formation starts near 10 solar masses per year, dips to 5, peaks again, then settles near 0.7. New stars reach 1.03 billion solar masses after 640 million years."></a>
+  <figcaption><strong>Star formation rate and total mass of new stars.</strong> The blue run starts with 20,000 gas cells in the disk. The orange run has four times as many and has only reached 65 million years.</figcaption>
+</figure>
+
+<p>The galaxy starts with a burst, because we place it in an idealised state and it needs time to settle. From about 200 million years on, it forms a steady <strong>0.6 to 0.8 solar masses of stars per year</strong>. After 640 million years, 1.03 billion solar masses of gas have become stars.</p>
+
+<p>The two runs agree closely between 10 and 40 million years. Then the finer one forms stars faster: 8.6 against 6.2 solar masses per year at 60 million years. The rate therefore still depends on the resolution.</p>
+
+<h2 id="finer">The finer run so far</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/galaxy-80000-cells.webp"><img src="../openmhd-rs/figures/galaxy-80000-cells.webp" width="1440" height="960" loading="lazy" alt="Gas and stars of the finer galaxy from above and from the side, with many young stars across the inner disk"></a>
+  <figcaption><strong>80,000 starting gas cells, 60 million years.</strong> This run is still in its early burst, so young stars fill the inner disk.</figcaption>
+</figure>
+
+<h2 id="model">What is in the model</h2>
+
+<ul>
+  <li><strong>Matter.</strong> A dark halo of 10¹² solar masses, a disk of old stars, a small bulge, and 8 billion solar masses of gas in the disk. The coarser run has 255,000 particles for the dark matter and old stars.</li>
+  <li><strong>Gas.</strong> Moving Voronoi cells that split and merge to keep a similar mass. Gas and particles feel each other's gravity.</li>
+  <li><strong>Star formation.</strong> Gas denser than 0.13 hydrogen atoms per cm³ forms stars, following the two-phase model of Springel and Hernquist (2003).</li>
+  <li><strong>Supernovae.</strong> They heat the dense gas and give it extra pressure, below the scale that the cells can resolve. They do not yet blow winds out of the galaxy.</li>
+</ul>
+
+<p>There is no magnetic field in these runs, no ultraviolet background, and metals do not yet help the gas to cool.</p>
+
+<h2 id="error">The error we found</h2>
+
+<p>Energy should only change through cooling, supernovae and star formation. In the coarser run, about <strong>3% of the total energy</strong> appears from nowhere over 640 million years. Most of it came from a safety limit that threw away part of the work gravity does on cold gas. Splitting and merging cells added some more.</p>
+
+<p>A corrected version keeps account of that work and pays it back later. In a short test it cuts the error to about a third. The numbers on this page come from the version before the fix, so they may change.</p>
+
+<h2 id="next">Next</h2>
+
+<p>We will repeat both runs with the fix. If they pass their checks, two such galaxies go on a collision course, to see how a merger changes the star formation.</p>
