@@ -139,9 +139,9 @@
   {
    "slug": "openmhd-rs-galaxy-merger-2026-12-24",
    "date": "2026-12-24",
-   "title": "Two Galaxies Collide in OpenMHD-RS",
-   "subtitle": "Gas, stars and supernova feedback in a 3D encounter that is still running",
-   "summary": "Two disk galaxies passed within 15 kpc of each other, grew long tidal tails and formed stars up to 42% faster than they would alone. Now they are falling back together. A preview at 1.37 billion years.",
+   "title": "Two Galaxies Merge in OpenMHD-RS",
+   "subtitle": "Gas, stars and supernova feedback in a 3D merger",
+   "summary": "Two disk galaxies pass each other three times, grow long tidal tails and merge. As their centres meet, stars form 2.7 times faster than in two galaxies alone. A preview at 1.8 billion years.",
    "tags": [
     "OpenMHD-RS",
     "Galaxies",
