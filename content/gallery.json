@@ -69,12 +69,22 @@
   },
   {
    "group": "Galaxies",
-   "src": "img/gallery/star-forming-encounter.webp",
+   "src": "img/gallery/merger-stills.webp",
    "w": 1100,
-   "h": 444,
-   "full": "openmhd-rs/figures/gallery/star-forming-encounter.webp",
-   "alt": "Gas and stars of two disk galaxies before, during and after their first passage, with long tidal tails",
-   "caption": "<b>Two galaxies meet.</b> Gas above and stars below, with young stars in blue. The run is still going. <a href=\"https://github.com/arm2arm/openmhd-rs-/blob/main/paper/final/main.pdf\">Paper</a>",
+   "h": 402,
+   "full": "openmhd-rs/figures/galaxy-merger-stills.webp",
+   "alt": "Gas and stars of two disk galaxies at six times: the start, the closest pass at 0.28 billion years, moving apart with long tails, farthest apart at 0.85, falling back at 1.10, and the latest state at 1.36 billion years.",
+   "caption": "<b>Two galaxies collide.</b> Gas above and stars below, from the start to 1.36 billion years. The run is still going. <a href=\"blog/openmhd-rs-galaxy-merger-2026-12-24.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Galaxies",
+   "src": "img/gallery/merger-curves.webp",
+   "w": 1100,
+   "h": 330,
+   "full": "openmhd-rs/figures/galaxy-merger-curves.webp",
+   "alt": "Three charts against time. The distance falls from 120 to 15 kpc, rises to 100 and is back at 61. After the pass the pair forms stars up to 42 percent faster than two galaxies alone, and at the same rate again from about 1 billion years. It has formed 8.8 billion solar masses of stars against 8.0.",
+   "caption": "<b>The collision in numbers:</b> distance, star formation and new stars, against two galaxies alone. <a href=\"blog/openmhd-rs-galaxy-merger-2026-12-24.html\">Read more</a>",
    "wide": true
   },
   {

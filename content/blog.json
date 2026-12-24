@@ -135,6 +135,18 @@
     "Numerical Methods",
     "Rust"
    ]
+  },
+  {
+   "slug": "openmhd-rs-galaxy-merger-2026-12-24",
+   "date": "2026-12-24",
+   "title": "Two Galaxies Collide in OpenMHD-RS",
+   "subtitle": "Gas, stars and supernova feedback in a 3D encounter that is still running",
+   "summary": "Two disk galaxies passed within 15 kpc of each other, grew long tidal tails and formed stars up to 42% faster than they would alone. Now they are falling back together. A preview at 1.37 billion years.",
+   "tags": [
+    "OpenMHD-RS",
+    "Galaxies",
+    "Simulations"
+   ]
   }
  ]
 }
