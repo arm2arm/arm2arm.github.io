@@ -4,8 +4,15 @@
   <link href="https://arm2arm.github.io/blog/"/>
   <link rel="self" href="https://arm2arm.github.io/blog/feed.xml"/>
   <id>https://arm2arm.github.io/blog/</id>
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Dr. Arman Khalatyan</name></author>
+  <entry>
+    <title>Two Million Dark Matter Particles Reach Today</title>
+    <link href="https://arm2arm.github.io/blog/openmhd-rs-dark-matter-box-2026-12-25.html"/>
+    <id>https://arm2arm.github.io/blog/openmhd-rs-dark-matter-box-2026-12-25.html</id>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>OpenMHD-RS follows 128³ dark matter particles to the present in 10 hours on one 48-core computer. The clustering agrees with an older solver to 0.14%, and the number of halos today is 4% above theory.</summary>
+  </entry>
   <entry>
     <title>A first star-forming galaxy in OpenMHD-RS</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-first-star-forming-galaxy-2026-12-24.html"/>

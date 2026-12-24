@@ -1,0 +1,55 @@
+<p>OpenMHD-RS has followed 2,097,152 dark matter particles from redshift 63, about 30 million years after the Big Bang, to today. The run took 10.2 hours on one computer with 48 cores and passed every check we set before measuring it.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/dark-matter-128-2026-12-25/maps.webp"><img src="../openmhd-rs/figures/dark-matter-128-2026-12-25/maps.webp" width="2040" height="1445" fetchpriority="high" alt="Six maps of dark matter from redshift 15 to today. A faint pattern sharpens into thin filaments, which drain into bright knots and leave dark voids."></a>
+  <figcaption><strong>Dark matter at six times.</strong> Each map is 50 Mpc/h wide and shows a slab 12.5 Mpc/h thick. All six share one colour scale. The fine grid in the early maps and in the voids is the regular starting pattern of the particles.</figcaption>
+</figure>
+
+<h2 id="shows">What the maps show</h2>
+
+<p>The box is about 240 million light-years wide today. It starts almost uniform. Gravity first draws the matter into thin filaments, which then drain into dense knots called halos, the places where galaxies form. Between them, the voids empty out.</p>
+
+<h2 id="clustering">How strongly matter clusters</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/dark-matter-128-2026-12-25/clustering.webp"><img src="../openmhd-rs/figures/dark-matter-128-2026-12-25/clustering.webp" width="1815" height="726" loading="lazy" alt="Left: matter clusters more at every scale from redshift 7 to today, far above linear theory on small scales. Right: the difference to the older solver stays within 0.15 percent at redshift 1 and 0.41."></a>
+  <figcaption><strong>Clustering on each scale.</strong> Left: the power spectrum, with large scales on the left and small scales on the right. Dashed lines show linear theory, which holds only while the structures are weak. Right: the difference to our older solver, with the limit in grey.</figcaption>
+</figure>
+
+<p>We ran the same start with two solvers. The older one is much slower and has reached redshift 0.41 so far. At that time the two agree to <strong>within 0.14%</strong> on every scale we compared.</p>
+
+<h2 id="halos">Counting the halos</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/dark-matter-128-2026-12-25/halos.webp"><img src="../openmhd-rs/figures/dark-matter-128-2026-12-25/halos.webp" width="1815" height="726" loading="lazy" alt="Left: the number of halos of each mass at redshift 3, 1 and 0 lies close to the Sheth and Tormen curves. Right: the largest waves follow linear theory at first and end 25 percent below it today."></a>
+  <figcaption><strong>Halos and the largest waves.</strong> Left: the number of halos of each mass, with counting errors, against the theory of Sheth and Tormen. Right: how the largest waves in the box grow, against linear theory.</figcaption>
+</figure>
+
+<p>Today the box holds 2,854 halos with at least 32 particles, 4% more than the theory predicts. At redshift 3 there are 14% more. The largest halo has about 2.6 × 10¹⁴ solar masses, the mass of a galaxy cluster.</p>
+
+<p>The largest waves follow linear theory early on, but end <strong>25% below it today</strong>. The older solver shows the same shortfall as far as it has run. A likely reason is the small box: it holds only 16 such waves, and by today they influence each other. We have not confirmed this yet.</p>
+
+<h2 id="checks">How we tested it</h2>
+
+<table class="bench-table post-table">
+  <thead><tr><th>Check</th><th>Result</th><th>Limit</th></tr></thead>
+  <tbody>
+    <tr><td>Growth of the largest waves to redshift 7, against linear theory</td><td>1.5%</td><td>3%</td></tr>
+    <tr><td>Clustering against the older solver at redshift 1</td><td>0.05%</td><td>1%</td></tr>
+    <tr><td>Clustering against the older solver at redshift 0.41</td><td>0.14%</td><td>1%</td></tr>
+    <tr><td>Change of the net momentum, relative to the sum of all momenta</td><td>10⁻¹⁶</td><td>10⁻¹²</td></tr>
+    <tr><td>All particles present in all 60 snapshots</td><td>yes</td><td>exact</td></tr>
+  </tbody>
+</table>
+
+<p>The momentum limit first applied to the net momentum itself. The starting particles already exceed it, so while the run was still at an early stage, and before we measured any snapshot, we changed the check to the change since the start.</p>
+
+<h2 id="missing">What is missing</h2>
+
+<ul>
+  <li><strong>An independent code.</strong> Both solvers are ours. The next test is the same box in a code such as GADGET-4.</li>
+  <li><strong>Resolution and box size.</strong> We ran one box with one resolution. Small halos have few particles, and there are few large ones.</li>
+  <li><strong>Gas.</strong> This box has dark matter only. Gas and dark matter together have reached today with <a href="openmhd-rs-gas-and-dark-matter-box-2026-12-24.html">64³ cells</a>, and a box with 128³ is running.</li>
+</ul>
+
+<p>The code, the limits and the numbers are in <a href="https://github.com/arm2arm/openmhd-rs-/pull/403">pull request 403</a>.</p>
