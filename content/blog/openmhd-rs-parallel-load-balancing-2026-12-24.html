@@ -1,0 +1,57 @@
+<p>Gravity pulls matter into clumps, and clumps are expensive to compute. If every computer in a cluster gets an equal slice of space, a few of them end up with most of the work while the rest wait. Here is how OpenMHD-RS shares a box of dark matter between 2, 4 and 8 nodes, and keeps sharing it fairly as the structure grows.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/load-balance-8.poster.webp" aria-label="32 cubed particles shared by eight nodes while structure forms" aria-describedby="eight-caption">
+    <source src="../openmhd-rs/movies/load-balance-8.mp4" type="video/mp4">
+  </video>
+  <figcaption id="eight-caption"><strong>Eight nodes.</strong> Each colour marks the particles that one node computes. The small boxes show the nodes one by one. The bars compare them with the mean, drawn as a white line. <a href="../openmhd-rs/movies/load-balance-8.mp4">Open the movie</a></figcaption>
+</figure>
+
+<h2 id="how">How the box is divided</h2>
+
+<ol>
+  <li><strong>Draw one line through the box.</strong> A Peano–Hilbert curve visits every small cell of the box once. Cells that are close on the curve are also close in space.</li>
+  <li><strong>Measure the work.</strong> Each particle remembers how much work its last force calculation took. A particle in a dense clump has many near neighbours and costs more.</li>
+  <li><strong>Cut the line into pieces of equal work.</strong> Each node gets one piece, which is why every colour forms a connected stretch of the curve.</li>
+  <li><strong>Move the particles.</strong> Those that now belong to another node are sent there directly. The code repeats this as the particles move.</li>
+</ol>
+
+<p style="margin-top:1.4em">Watch the two sets of bars at the end of the movie. The busiest of the eight nodes does <strong>5% more work than the mean</strong>, but the fullest node holds <strong>24% more particles than the mean</strong>. The particle counts drift apart because the code balances work, not particles.</p>
+
+<h2 id="fewer">The same box on two and four nodes</h2>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/load-balance-2.poster.webp" aria-label="The same particles shared by two nodes" aria-describedby="two-caption">
+    <source src="../openmhd-rs/movies/load-balance-2.mp4" type="video/mp4">
+  </video>
+  <figcaption id="two-caption"><strong>Two nodes.</strong> At the end the busier node does 2% more work than the mean. <a href="../openmhd-rs/movies/load-balance-2.mp4">Open the movie</a></figcaption>
+</figure>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/load-balance-4.poster.webp" aria-label="The same particles shared by four nodes" aria-describedby="four-caption">
+    <source src="../openmhd-rs/movies/load-balance-4.mp4" type="video/mp4">
+  </video>
+  <figcaption id="four-caption"><strong>Four nodes.</strong> At the end the busiest node does 4% more work than the mean. <a href="../openmhd-rs/movies/load-balance-4.mp4">Open the movie</a></figcaption>
+</figure>
+
+<p>These movies are a small demonstration. They follow 32³ = 32,768 particles from redshift 9 to today in a box 50 Mpc/h on a side. The gravity and load-balancing code is the one we use on the cluster, but here it ran on a laptop, with one thread standing in for each node. All three runs gave the same particle positions in every saved frame. Dividing the work differently does not change the answer.</p>
+
+<h2 id="cluster">What it gains on a real cluster</h2>
+
+<p>Fast particles in dense regions need shorter time steps, so one step contains many smaller ones, and all processes wait for the slowest after each. On 23 December we started to balance each kind of small step separately. We then ran the old and new versions one after the other on the same nodes, with 48 MPI processes per node.</p>
+
+<table class="bench-table post-table">
+  <caption>One full step before and after the change</caption>
+  <thead><tr><th scope="col">Particles</th><th scope="col">Nodes</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Speed-up</th><th scope="col">Mean wait</th></tr></thead>
+  <tbody>
+    <tr><td>128³</td><td>1</td><td>15.8 s</td><td>14.7 s</td><td>1.08×</td><td>2.0 → 0.7 s</td></tr>
+    <tr><td>256³</td><td>1</td><td>226.5 s</td><td>195.6 s</td><td>1.16×</td><td>44.7 → 15.4 s</td></tr>
+    <tr><td>256³</td><td>2</td><td>134.8 s</td><td>108.0 s</td><td>1.25×</td><td>36.9 → 10.4 s</td></tr>
+  </tbody>
+</table>
+
+<p>Old and new versions wrote identical final files. Each case ran once, so small differences in time should not be over-read. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/b53c235ef49854a2784035d3bded0ba2b9a4f996/benchmarks/cosmology/treepm/distributed/README.md">benchmark page</a> has the raw numbers and the method.</p>
+
+<h2 id="next">What is still missing</h2>
+
+<p>This is the dark matter part of OpenMHD-RS. The magnetised gas lives on a moving Voronoi mesh, and there every process still keeps a copy of the whole mesh geometry. Dividing that geometry is the next step before large runs with gas.</p>

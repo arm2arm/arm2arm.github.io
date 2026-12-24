@@ -97,6 +97,18 @@
    "css": [
     "assets/openmhd-voronoi.css"
    ]
+  },
+  {
+   "slug": "openmhd-rs-parallel-load-balancing-2026-12-24",
+   "date": "2026-12-24",
+   "title": "How OpenMHD-RS shares the work between nodes",
+   "subtitle": "Load balancing in a box of dark matter, one colour per node",
+   "summary": "Watch 32,768 dark matter particles clump together while the code keeps dividing them between 2, 4 and 8 nodes. The busiest of eight nodes ends with only 5% more work than the mean.",
+   "tags": [
+    "OpenMHD-RS",
+    "Parallel Computing",
+    "Simulations"
+   ]
   }
  ]
 }
