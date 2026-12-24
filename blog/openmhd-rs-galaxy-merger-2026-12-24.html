@@ -40,17 +40,17 @@
 })();
 </script>
 <title>Two Galaxies Merge in OpenMHD-RS — Dr. Arman Khalatyan</title>
-<meta name="description" content="Two disk galaxies pass each other three times, grow long tidal tails and merge. As their centres meet, stars form 2.7 times faster than in two galaxies alone. A preview at 1.8 billion years.">
+<meta name="description" content="Two disk galaxies pass each other three times, grow long tidal tails and merge. In the new centre, stars form up to 8.8 times faster than in two galaxies alone. A preview at 2.0 billion years.">
 <link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-galaxy-merger-2026-12-24.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Dr. Arman Khalatyan">
 <meta property="og:title" content="Two Galaxies Merge in OpenMHD-RS — Dr. Arman Khalatyan">
-<meta property="og:description" content="Two disk galaxies pass each other three times, grow long tidal tails and merge. As their centres meet, stars form 2.7 times faster than in two galaxies alone. A preview at 1.8 billion years.">
+<meta property="og:description" content="Two disk galaxies pass each other three times, grow long tidal tails and merge. In the new centre, stars form up to 8.8 times faster than in two galaxies alone. A preview at 2.0 billion years.">
 <meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-galaxy-merger-2026-12-24.html">
 <meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Two Galaxies Merge in OpenMHD-RS", "description": "Two disk galaxies pass each other three times, grow long tidal tails and merge. As their centres meet, stars form 2.7 times faster than in two galaxies alone. A preview at 1.8 billion years.", "datePublished": "2026-12-24", "url": "https://arm2arm.github.io/blog/openmhd-rs-galaxy-merger-2026-12-24.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["OpenMHD-RS", "Galaxies", "Simulations"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Two Galaxies Merge in OpenMHD-RS", "description": "Two disk galaxies pass each other three times, grow long tidal tails and merge. In the new centre, stars form up to 8.8 times faster than in two galaxies alone. A preview at 2.0 billion years.", "datePublished": "2026-12-24", "url": "https://arm2arm.github.io/blog/openmhd-rs-galaxy-merger-2026-12-24.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["OpenMHD-RS", "Galaxies", "Simulations"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@
 <section class="section">
   <div class="wrap">
     <article class="blog-prose">
-<p>Two disk galaxies have merged in OpenMHD-RS. They passed each other three times, pulled out long tails, and formed new stars in a burst as their centres came together. This is a preview at 1.8 of 2.5 billion years. The simulation is still running.</p>
+<p>Two disk galaxies have merged in OpenMHD-RS. They passed each other three times, pulled out long tails, and set off a burst of new stars in the centre once they became one. This is a preview at 2.0 of 2.5 billion years. The simulation is still running.</p>
 
 <figure class="post-fig">
   <video controls loop muted playsinline preload="none" width="1440" height="960" poster="../openmhd-rs/movies/galaxy-merger.poster.webp" aria-label="Gas and stars of two colliding galaxies with their star formation rate" aria-describedby="movie-caption">
@@ -148,8 +148,13 @@
 </figure>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/galaxy-merger-final.webp"><img src="../openmhd-rs/figures/galaxy-merger-final.webp" width="2210" height="807" loading="lazy" alt="Gas and stars at six times from 1.50 to 1.79 billion years. The two galaxies approach, pass through each other at 1.55, separate to 18 kpc at 1.64, pass again at 1.74 and form one object at 1.79 billion years."></a>
+  <a class="fig-link" href="../openmhd-rs/figures/galaxy-merger-passes.webp"><img src="../openmhd-rs/figures/galaxy-merger-passes.webp" width="2210" height="807" loading="lazy" alt="Gas and stars at six times from 1.50 to 1.79 billion years. The two galaxies approach, pass through each other at 1.55, separate to 18 kpc at 1.64, pass again at 1.74 and form one object at 1.79 billion years."></a>
   <figcaption><strong>The merger.</strong> Gas is above and stars are below. Blue dots are stars younger than 20 million years. Each picture is 80 kpc wide, about 260,000 light-years.</figcaption>
+</figure>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/galaxy-merger-burst.webp"><img src="../openmhd-rs/figures/galaxy-merger-burst.webp" width="2210" height="807" loading="lazy" alt="Gas and stars at six times from 1.74 to 1.99 billion years. The centres merge at 1.79, gas gathers in a small bright core, and by 1.99 billion years it winds into a compact spiral disk."></a>
+  <figcaption><strong>After the merger.</strong> The same view, closer in: each picture is 50 kpc wide, about 160,000 light-years. Gas gathers in a small core, where most of the new stars form.</figcaption>
 </figure>
 
 <h2 id="orbit">Three passes</h2>
@@ -163,27 +168,31 @@
 
 <p>The pass costs them energy of motion, so they cannot escape. They were farthest apart, at 100 kpc, after 0.85 billion years. Then they fell back.</p>
 
-<p>The second pass, after 1.55 billion years, was much closer: about 3 kpc. This time they separated to only 18 kpc. The third pass followed after 1.74 billion years. Since then the two centres have stayed within 5 kpc of each other.</p>
+<p>The second pass, after 1.55 billion years, was much closer: about 3 kpc. This time they separated to only 18 kpc. The third pass followed after 1.74 billion years. At about <strong>1.78 billion years</strong> the two centres became one.</p>
 
 <h2 id="stars">A burst of new stars</h2>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/galaxy-merger-curves-2.webp"><img src="../openmhd-rs/figures/galaxy-merger-curves-2.webp" width="2210" height="663" loading="lazy" alt="Three charts against time. The distance falls from 120 to 15 kpc, rises to 100, falls to 3 at 1.55 billion years and reaches nearly zero at 1.78. Star formation is up to 42 percent above that of two galaxies alone after the first pass, dips to half of it after the second and then jumps to 2.7 times. The pair has formed 9.7 billion solar masses of stars against 8.9."></a>
-  <figcaption><strong>Distance, star formation and new stars.</strong> The dotted lines mark the first two passes. For comparison, blue shows the same galaxy run alone and counted twice.</figcaption>
+  <a class="fig-link" href="../openmhd-rs/figures/galaxy-merger-curves-3.webp"><img src="../openmhd-rs/figures/galaxy-merger-curves-3.webp" width="2210" height="1258" loading="lazy" alt="Four charts against time. The distance falls from 120 to 15 kpc, rises to 100 and reaches zero at 1.78 billion years. Star formation falls from 12 to about 1 solar mass per year, then jumps to 13.8 after the merger. The pair has formed 11.8 billion solar masses of stars against 9.3 for two galaxies alone. The share of young stars within 2 kpc of a centre rises to 95 percent in the burst."></a>
+  <figcaption><strong>The merger in numbers.</strong> The dotted lines mark the first two passes and the merger. For comparison, blue shows the same galaxy run alone and counted twice. Green is a finer run with four times as many cells, which has only just started.</figcaption>
 </figure>
 
 <p>After the first pass the pair forms stars up to <strong>42% faster</strong> than two single galaxies would. The extra lasts until about 1 billion years.</p>
 
-<p>After the second pass the rate first drops to half that of two single galaxies. Then, as the centres merge, it jumps to 4.7 solar masses per year, <strong>2.7 times</strong> the rate of two galaxies alone. It still changes quickly.</p>
+<p>After the second pass the rate first drops to half that of two single galaxies. The real burst follows once the centres have merged. Star formation climbs to <strong>13.8 solar masses per year</strong> after 1.88 billion years, <strong>8.8 times</strong> the rate of two galaxies alone. It has since fallen to 8.5.</p>
 
-<p>So far the pair has turned 9.7 billion solar masses of gas into stars, against 8.9 billion for two galaxies alone.</p>
+<p>The collision drives gas into the middle. At the peak, about 95% of the youngest stars form within 2 kpc of the centre.</p>
+
+<p>So far the pair has turned 11.8 billion solar masses of gas into stars, against 9.3 billion for two galaxies alone. Most of the difference comes from this burst.</p>
+
+<p><strong>These numbers are preliminary.</strong> The burst happens in a small, dense centre, where our resolution is weakest. An earlier version of this post, written while the centres were merging, gave a peak of 4.7 solar masses per year. The burst had only begun.</p>
 
 <h2 id="model">What is in the model</h2>
 
 <ul>
   <li><strong>Two copies of one galaxy.</strong> Each has a dark halo, a disk of old stars, a small bulge and 8 billion solar masses of gas in the disk. The second disk is tilted.</li>
   <li><strong>Gas, stars and supernovae.</strong> The model is that of our <a href="openmhd-rs-first-star-forming-galaxy-2026-12-24.html">single star-forming galaxy</a>.</li>
-  <li><strong>Resolution.</strong> Each disk starts with 20,000 gas cells. That is coarse, and it makes the disks thicken too fast. A run with four times as many cells has started. It could change the size and the time of the burst.</li>
+  <li><strong>Resolution.</strong> Each disk starts with 20,000 gas cells. That is coarse, and it makes the disks thicken too fast. A run with four times as many cells has started and forms stars about 5% faster so far. It could change the size and the time of the burst.</li>
   <li><strong>Not included.</strong> There are no magnetic fields, no winds out of the galaxies, and metals do not help the gas to cool.</li>
 </ul>
 
