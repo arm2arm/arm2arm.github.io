@@ -22,6 +22,15 @@
   },
   {
    "group": "Movies",
+   "src": "img/gallery/movie-gas-dust-disc.webp",
+   "w": 1100,
+   "h": 960,
+   "video": "openmhd-rs/movies/gas-dust-disc.mp4",
+   "alt": "Gas and dust in a piece of a cooling disc, from above and from the side, with curves of the thickness of both layers and the stress",
+   "caption": "<b>Gas and dust in a cooling disc.</b> Its own gravity makes spiral waves, and the dust gathers in them. 16 orbits around a young star. <a href=\"blog/openmhd-rs-gas-and-dust-disc-2026-12-25.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-star-formation.webp",
    "w": 1100,
    "h": 733,
