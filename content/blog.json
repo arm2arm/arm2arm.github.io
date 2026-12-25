@@ -160,6 +160,18 @@
     "Cosmology",
     "Simulations"
    ]
+  },
+  {
+   "slug": "openmhd-rs-galaxy-black-hole-2026-12-25",
+   "date": "2026-12-25",
+   "title": "A Black Hole Heats the Centre of a Galaxy",
+   "subtitle": "Preview: the same disk galaxy with and without a black hole",
+   "summary": "A black hole of 10 million solar masses heats the gas around it, opens a gap in the disk and drives hot gas out above and below. After 60 million years the galaxy has made 11% fewer new stars. One test of the model still fails.",
+   "tags": [
+    "OpenMHD-RS",
+    "Galaxies",
+    "Simulations"
+   ]
   }
  ]
 }
