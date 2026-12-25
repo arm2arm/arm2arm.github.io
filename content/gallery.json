@@ -13,6 +13,15 @@
   },
   {
    "group": "Movies",
+   "src": "img/gallery/movie-black-hole.webp",
+   "w": 1100,
+   "h": 825,
+   "video": "openmhd-rs/movies/galaxy-black-hole.mp4",
+   "alt": "Gas and central temperature of a disk galaxy from above and edge-on, without and with a black hole, with curves of star formation and black hole mass",
+   "caption": "<b>With and without a black hole.</b> Its heat opens a gap and drives hot gas out of the disk. A 60-million-year preview. <a href=\"blog/openmhd-rs-galaxy-black-hole-2026-12-25.html\">Read more</a>"
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-star-formation.webp",
    "w": 1100,
    "h": 733,

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="ocean">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1626">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' fill='%234FA3D1' font-family='Georgia'%3EA.%3C/text%3E%3C/svg%3E">
+<script>
+/* apply saved theme + accent before first paint — no flash.
+   Default (no saved choice): ocean + dark (blue). */
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+    var a = localStorage.getItem('accent');
+    if (a !== 'ocean' && a !== 'paper') { a = 'ocean'; }
+    var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"}[a + '-' + t];
+    var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"}[a + '-' + t];
+    var r = document.documentElement;
+    r.setAttribute('data-theme', t);
+    r.setAttribute('data-accent', a);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  } catch (e) {}
+})();
+</script>
+<title>A Black Hole Heats the Centre of a Galaxy — Dr. Arman Khalatyan</title>
+<meta name="description" content="A black hole of 10 million solar masses heats the gas around it, opens a gap in the disk and drives hot gas out above and below. After 60 million years the galaxy has made 11% fewer new stars. One test of the model still fails.">
+<link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-galaxy-black-hole-2026-12-25.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Arman Khalatyan">
+<meta property="og:title" content="A Black Hole Heats the Centre of a Galaxy — Dr. Arman Khalatyan">
+<meta property="og:description" content="A black hole of 10 million solar masses heats the gas around it, opens a gap in the disk and drives hot gas out above and below. After 60 million years the galaxy has made 11% fewer new stars. One test of the model still fails.">
+<meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-galaxy-black-hole-2026-12-25.html">
+<meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A Black Hole Heats the Centre of a Galaxy", "description": "A black hole of 10 million solar masses heats the gas around it, opens a gap in the disk and drives hot gas out above and below. After 60 million years the galaxy has made 11% fewer new stars. One test of the model still fails.", "datePublished": "2026-12-25", "url": "https://arm2arm.github.io/blog/openmhd-rs-galaxy-black-hole-2026-12-25.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["OpenMHD-RS", "Galaxies", "Simulations"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">A. Khalatyan<span class="dot">.</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Home</a>
+      <a class="nav-link" href="../publications.html">Publications</a>
+      <a class="nav-link" href="../projects.html">Projects</a>
+      <a class="nav-link" href="../benchmarks.html">Benchmarks</a>
+      <a class="nav-link" href="../gallery.html">Gallery</a>
+      <a class="nav-link" href="../software.html">Software</a>
+      <a class="nav-link active" href="../blog/index.html" aria-current="page">Blog</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <span class="nav-tools">
+        <button type="button" class="accent-toggle" id="accent-toggle" aria-label="Switch to Paper palette" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</nav>
+<script>
+/* theme + accent toggles — persist per visitor */
+(function () {
+  var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"};
+  var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"};
+  function apply() {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') || 'light';
+    var a = r.getAttribute('data-accent') || 'ocean';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome[a + '-' + t]); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav[a + '-' + t] + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  }
+  var b1 = document.getElementById('theme-toggle');
+  if (b1) { b1.addEventListener('click', function () {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    apply();
+  }); }
+  var b2 = document.getElementById('accent-toggle');
+  if (b2) { b2.addEventListener('click', function () {
+    var r = document.documentElement;
+    var a = r.getAttribute('data-accent') === 'ocean' ? 'paper' : 'ocean';
+    r.setAttribute('data-accent', a);
+    try { localStorage.setItem('accent', a); } catch (e) {}
+    apply();
+  }); }
+})();
+</script>
+<main id="main">
+<div class="pagehead post-head"><div class="wrap">
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-25">25 December 2026</time> · 3 min read</p>
+  <h1>A Black Hole Heats the Centre of a Galaxy</h1>
+  <p class="meta">Dr. Arman Khalatyan · OpenMHD-RS · Galaxies · Simulations</p>
+</div></div>
+<section class="section">
+  <div class="wrap">
+    <article class="blog-prose">
+<p>OpenMHD-RS can now place a black hole in a galaxy. It swallows gas, and part of the energy this releases heats the gas around it. Here is a first look at what that does to a disk galaxy, next to the same galaxy without a black hole.</p>
+
+<p><strong>This is a preview.</strong> One test of the black hole model <a href="#tests">still fails</a>, so the numbers on this page may change.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1280" height="960" poster="../openmhd-rs/movies/galaxy-black-hole.poster.webp" aria-label="Gas and central temperature of a disk galaxy over 60 million years, without and with a black hole" aria-describedby="movie-caption">
+    <source src="../openmhd-rs/movies/galaxy-black-hole.mp4" type="video/mp4">
+  </video>
+  <figcaption id="movie-caption"><strong>60 million years of the same galaxy, without and with a black hole.</strong> The left half shows the gas of the disk, the right half the temperature in its centre. Each is seen from above and edge-on. The curves show how fast stars form and how the black hole grows. <a href="../openmhd-rs/movies/galaxy-black-hole.mp4">Open the movie</a></figcaption>
+</figure>
+
+<h2 id="changes">What the black hole changes</h2>
+
+<ul>
+  <li><strong>A hot centre.</strong> Gas around the black hole reaches more than 10 million kelvin, and a gap opens in the middle of the disk.</li>
+  <li><strong>Hot gas leaves the disk.</strong> Seen edge-on, it breaks out above and below the centre. After 60 million years, about 90 million solar masses of gas lie more than 1.5 kpc from the plane of the disk. Without the black hole it is about 17 million. Both are rough values, measured from the maps.</li>
+  <li><strong>Fewer new stars.</strong> The galaxy forms 5.2 solar masses of stars per year at the end, against 5.8 without the black hole. In total it has made 11% fewer new stars.</li>
+  <li><strong>Little growth.</strong> The black hole starts with 10 million solar masses and gains 1.1%, most of it in the first half million years. After that, its own heat keeps the gas away.</li>
+</ul>
+
+<p style="margin-top:1.4em">Both galaxies start from the same stars and gas, about 20,000 gas cells in the disk. The heated region is only a few cells wide, so its size and shape are not reliable yet. It is also a single pair, and too short to show what a black hole does over billions of years.</p>
+
+<h2 id="model">How the model works</h2>
+
+<ul>
+  <li><strong>Growth.</strong> The black hole swallows gas at the Bondi–Hoyle rate, which rises with the density of the gas and falls with its temperature and speed. The rate cannot exceed the Eddington limit.</li>
+  <li><strong>Heat.</strong> A tenth of the energy of the swallowed mass is released, and 5% of that heats the 40 nearest gas cells.</li>
+  <li><strong>Mergers.</strong> Two black holes become one when they are close and slow enough.</li>
+</ul>
+
+<p style="margin-top:1.4em">The recipe follows <a href="https://arxiv.org/abs/0712.3289">Khalatyan et al. (2008)</a> and <a href="https://arxiv.org/abs/astro-ph/0411108">Springel, Di Matteo and Hernquist (2005)</a>. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/galaxy/BLACK_HOLES.md">plan of the project</a> lists all equations and where we differ.</p>
+
+<h2 id="tests">The test that still fails</h2>
+
+<p>The quick tests pass, among them growth at the right rate and the balance of mass, momentum and energy. A harder one does not. A steady source of heat in uniform gas should blow a bubble whose radius grows with time to the power of 0.6. On a mesh of 32³ cells we measure 0.554, outside the limit of 0.57 to 0.63 that we set beforehand. The edge of the bubble lies about half a cell too far out.</p>
+
+<p>The coarse mesh may be the reason. The same test on 64³ cells is running now and will show whether that is true. Longer galaxy runs with a black hole wait for it.</p>
+
+<h2 id="next">Next: bars</h2>
+
+<p>Many disk galaxies, like the Milky Way, have a bar of stars in the middle. We are preparing pairs of galaxies that should form one, with and without a black hole, and will follow them for 3 billion years to see whether the black hole changes the bar.</p>
+    </article>
+    <p class="post-foot"><a href="index.html">← All posts</a></p>
+  </div>
+</section></main>
+<footer class="footbar">
+  <div class="wrap">
+    <span class="cr">© 2026 Dr. Arman Khalatyan · Leibniz Institute for Astrophysics Potsdam</span>
+    <span class="fl">
+      <a href="https://github.com/arm2arm" target="_blank" rel="noopener">GitHub</a> · <a href="https://orcid.org/0000-0002-8913-0690" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/arm2arm" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

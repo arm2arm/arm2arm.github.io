@@ -1,0 +1,41 @@
+<p>OpenMHD-RS can now place a black hole in a galaxy. It swallows gas, and part of the energy this releases heats the gas around it. Here is a first look at what that does to a disk galaxy, next to the same galaxy without a black hole.</p>
+
+<p><strong>This is a preview.</strong> One test of the black hole model <a href="#tests">still fails</a>, so the numbers on this page may change.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1280" height="960" poster="../openmhd-rs/movies/galaxy-black-hole.poster.webp" aria-label="Gas and central temperature of a disk galaxy over 60 million years, without and with a black hole" aria-describedby="movie-caption">
+    <source src="../openmhd-rs/movies/galaxy-black-hole.mp4" type="video/mp4">
+  </video>
+  <figcaption id="movie-caption"><strong>60 million years of the same galaxy, without and with a black hole.</strong> The left half shows the gas of the disk, the right half the temperature in its centre. Each is seen from above and edge-on. The curves show how fast stars form and how the black hole grows. <a href="../openmhd-rs/movies/galaxy-black-hole.mp4">Open the movie</a></figcaption>
+</figure>
+
+<h2 id="changes">What the black hole changes</h2>
+
+<ul>
+  <li><strong>A hot centre.</strong> Gas around the black hole reaches more than 10 million kelvin, and a gap opens in the middle of the disk.</li>
+  <li><strong>Hot gas leaves the disk.</strong> Seen edge-on, it breaks out above and below the centre. After 60 million years, about 90 million solar masses of gas lie more than 1.5 kpc from the plane of the disk. Without the black hole it is about 17 million. Both are rough values, measured from the maps.</li>
+  <li><strong>Fewer new stars.</strong> The galaxy forms 5.2 solar masses of stars per year at the end, against 5.8 without the black hole. In total it has made 11% fewer new stars.</li>
+  <li><strong>Little growth.</strong> The black hole starts with 10 million solar masses and gains 1.1%, most of it in the first half million years. After that, its own heat keeps the gas away.</li>
+</ul>
+
+<p style="margin-top:1.4em">Both galaxies start from the same stars and gas, about 20,000 gas cells in the disk. The heated region is only a few cells wide, so its size and shape are not reliable yet. It is also a single pair, and too short to show what a black hole does over billions of years.</p>
+
+<h2 id="model">How the model works</h2>
+
+<ul>
+  <li><strong>Growth.</strong> The black hole swallows gas at the Bondi–Hoyle rate, which rises with the density of the gas and falls with its temperature and speed. The rate cannot exceed the Eddington limit.</li>
+  <li><strong>Heat.</strong> A tenth of the energy of the swallowed mass is released, and 5% of that heats the 40 nearest gas cells.</li>
+  <li><strong>Mergers.</strong> Two black holes become one when they are close and slow enough.</li>
+</ul>
+
+<p style="margin-top:1.4em">The recipe follows <a href="https://arxiv.org/abs/0712.3289">Khalatyan et al. (2008)</a> and <a href="https://arxiv.org/abs/astro-ph/0411108">Springel, Di Matteo and Hernquist (2005)</a>. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/galaxy/BLACK_HOLES.md">plan of the project</a> lists all equations and where we differ.</p>
+
+<h2 id="tests">The test that still fails</h2>
+
+<p>The quick tests pass, among them growth at the right rate and the balance of mass, momentum and energy. A harder one does not. A steady source of heat in uniform gas should blow a bubble whose radius grows with time to the power of 0.6. On a mesh of 32³ cells we measure 0.554, outside the limit of 0.57 to 0.63 that we set beforehand. The edge of the bubble lies about half a cell too far out.</p>
+
+<p>The coarse mesh may be the reason. The same test on 64³ cells is running now and will show whether that is true. Longer galaxy runs with a black hole wait for it.</p>
+
+<h2 id="next">Next: bars</h2>
+
+<p>Many disk galaxies, like the Milky Way, have a bar of stars in the middle. We are preparing pairs of galaxies that should form one, with and without a black hole, and will follow them for 3 billion years to see whether the black hole changes the bar.</p>
