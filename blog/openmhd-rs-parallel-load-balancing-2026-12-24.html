@@ -141,10 +141,10 @@
 <p>Gravity pulls matter into clumps, and clumps are expensive to compute. If every computer in a cluster gets an equal slice of space, a few of them end up with most of the work while the rest wait. Here is how OpenMHD-RS shares a box of dark matter between 2, 4 and 8 nodes, and keeps sharing it fairly as the structure grows. A second set of movies shows the same idea for collapsing gas.</p>
 
 <figure class="post-fig">
-  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/load-balance-8.poster.webp" aria-label="32 cubed particles shared by eight nodes while structure forms" aria-describedby="eight-caption">
-    <source src="../openmhd-rs/movies/load-balance-8.mp4" type="video/mp4">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/load-balance-8-hd.poster.webp" aria-label="32 cubed particles shared by eight nodes while structure forms" aria-describedby="eight-caption">
+    <source src="../openmhd-rs/movies/load-balance-8-hd.mp4" type="video/mp4">
   </video>
-  <figcaption id="eight-caption"><strong>Eight nodes.</strong> Each colour marks the particles that one node computes. The small boxes show the nodes one by one. The bars compare them with the mean, drawn as a white line. <a href="../openmhd-rs/movies/load-balance-8.mp4">Open the movie</a></figcaption>
+  <figcaption id="eight-caption"><strong>Eight nodes.</strong> Each colour marks the particles that one node computes. The small boxes show the nodes one by one. The bars compare them with the mean, drawn as a white line. <a href="../openmhd-rs/movies/load-balance-8-hd.mp4">Open the movie</a></figcaption>
 </figure>
 
 <h2 id="how">How the box is divided</h2>
@@ -179,17 +179,17 @@
 <h2 id="fewer">The same box on two and four nodes</h2>
 
 <figure class="post-fig">
-  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/load-balance-2.poster.webp" aria-label="The same particles shared by two nodes" aria-describedby="two-caption">
-    <source src="../openmhd-rs/movies/load-balance-2.mp4" type="video/mp4">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/load-balance-2-hd.poster.webp" aria-label="The same particles shared by two nodes" aria-describedby="two-caption">
+    <source src="../openmhd-rs/movies/load-balance-2-hd.mp4" type="video/mp4">
   </video>
-  <figcaption id="two-caption"><strong>Two nodes.</strong> At the end the busier node does 2% more work than the mean. <a href="../openmhd-rs/movies/load-balance-2.mp4">Open the movie</a></figcaption>
+  <figcaption id="two-caption"><strong>Two nodes.</strong> At the end the busier node does 2% more work than the mean. <a href="../openmhd-rs/movies/load-balance-2-hd.mp4">Open the movie</a></figcaption>
 </figure>
 
 <figure class="post-fig">
-  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/load-balance-4.poster.webp" aria-label="The same particles shared by four nodes" aria-describedby="four-caption">
-    <source src="../openmhd-rs/movies/load-balance-4.mp4" type="video/mp4">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/load-balance-4-hd.poster.webp" aria-label="The same particles shared by four nodes" aria-describedby="four-caption">
+    <source src="../openmhd-rs/movies/load-balance-4-hd.mp4" type="video/mp4">
   </video>
-  <figcaption id="four-caption"><strong>Four nodes.</strong> At the end the busiest node does 4% more work than the mean. <a href="../openmhd-rs/movies/load-balance-4.mp4">Open the movie</a></figcaption>
+  <figcaption id="four-caption"><strong>Four nodes.</strong> At the end the busiest node does 4% more work than the mean. <a href="../openmhd-rs/movies/load-balance-4-hd.mp4">Open the movie</a></figcaption>
 </figure>
 
 <p>The dark matter movies are a small demonstration. They follow 32³ = 32,768 particles from redshift 9 to today in a box 50 Mpc/h on a side. The gravity and load-balancing code is the one we use on the cluster, but here it ran on a laptop, with one thread standing in for each node. All three runs gave the same particle positions in every saved frame. Dividing the work differently does not change the answer.</p>
@@ -199,26 +199,26 @@
 <p>Gas adds a second reason for uneven work. It lives on moving Voronoi cells, and the code splits cells where the gas gets dense. Small cells also need shorter time steps, so a few cells in a clump can cost as much as a large empty region.</p>
 
 <figure class="post-fig">
-  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/gas-load-balance-8.poster.webp" aria-label="Collapsing gas cells divided between eight nodes" aria-describedby="gas-eight-caption">
-    <source src="../openmhd-rs/movies/gas-load-balance-8.mp4" type="video/mp4">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/gas-load-balance-8-hd.poster.webp" aria-label="Collapsing gas cells divided between eight nodes" aria-describedby="gas-eight-caption">
+    <source src="../openmhd-rs/movies/gas-load-balance-8-hd.mp4" type="video/mp4">
   </video>
-  <figcaption id="gas-eight-caption"><strong>Gas on eight nodes.</strong> Each dot is one cell, and larger cells have larger dots. The left bars show the work if every node got the same number of cells. The right bars show it after balancing. <a href="../openmhd-rs/movies/gas-load-balance-8.mp4">Open the movie</a></figcaption>
+  <figcaption id="gas-eight-caption"><strong>Gas on eight nodes.</strong> Each dot is one cell, and larger cells have larger dots. The left bars show the work if every node got the same number of cells. The right bars show it after balancing. <a href="../openmhd-rs/movies/gas-load-balance-8-hd.mp4">Open the movie</a></figcaption>
 </figure>
 
 <p>The run starts with 16³ = 4,096 cells and ends with 5,744, when the densest gas is 28 times denser than the mean. With equal cell counts, the busiest of eight nodes would then have <strong>1.82 times the mean work</strong>. Cutting the curve by work instead brings that down to 1.00.</p>
 
 <figure class="post-fig">
-  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/gas-load-balance-2.poster.webp" aria-label="Collapsing gas cells divided between two nodes" aria-describedby="gas-two-caption">
-    <source src="../openmhd-rs/movies/gas-load-balance-2.mp4" type="video/mp4">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/gas-load-balance-2-hd.poster.webp" aria-label="Collapsing gas cells divided between two nodes" aria-describedby="gas-two-caption">
+    <source src="../openmhd-rs/movies/gas-load-balance-2-hd.mp4" type="video/mp4">
   </video>
-  <figcaption id="gas-two-caption"><strong>Gas on two nodes.</strong> With equal cell counts, the busier node would have 1.20 times the mean work at the end. <a href="../openmhd-rs/movies/gas-load-balance-2.mp4">Open the movie</a></figcaption>
+  <figcaption id="gas-two-caption"><strong>Gas on two nodes.</strong> With equal cell counts, the busier node would have 1.20 times the mean work at the end. <a href="../openmhd-rs/movies/gas-load-balance-2-hd.mp4">Open the movie</a></figcaption>
 </figure>
 
 <figure class="post-fig">
-  <video controls loop muted playsinline preload="none" width="1600" height="1040" poster="../openmhd-rs/movies/gas-load-balance-4.poster.webp" aria-label="Collapsing gas cells divided between four nodes" aria-describedby="gas-four-caption">
-    <source src="../openmhd-rs/movies/gas-load-balance-4.mp4" type="video/mp4">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/gas-load-balance-4-hd.poster.webp" aria-label="Collapsing gas cells divided between four nodes" aria-describedby="gas-four-caption">
+    <source src="../openmhd-rs/movies/gas-load-balance-4-hd.mp4" type="video/mp4">
   </video>
-  <figcaption id="gas-four-caption"><strong>Gas on four nodes.</strong> With equal cell counts, the busiest node would have 1.40 times the mean work at the end. <a href="../openmhd-rs/movies/gas-load-balance-4.mp4">Open the movie</a></figcaption>
+  <figcaption id="gas-four-caption"><strong>Gas on four nodes.</strong> With equal cell counts, the busiest node would have 1.40 times the mean work at the end. <a href="../openmhd-rs/movies/gas-load-balance-4-hd.mp4">Open the movie</a></figcaption>
 </figure>
 
 <p>These three movies show how the cells would be divided, not a measured speed-up. The gas, with a weak magnetic field, was simulated once on a laptop with all cells taking the same steps. Afterwards the code divided the saved cells between 2, 4 and 8 nodes. The work of a cell is an estimate: the number of small steps it would need if each cell kept its own time step.</p>
