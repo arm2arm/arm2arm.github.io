@@ -1,0 +1,60 @@
+<p>Many disk galaxies, like the Milky Way, have a bar of stars in the middle. Does a black hole in the centre change it? We followed three pairs of galaxies for 3 billion years. In each pair both galaxies start from the same stars and gas, but only one has a black hole.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1600" height="1540" poster="../openmhd-rs/movies/bar-black-hole.poster.webp" aria-label="A barred galaxy without a black hole in the upper row and with one in the lower row, with the types of the star orbits below" aria-describedby="movie-caption">
+    <source src="../openmhd-rs/movies/bar-black-hole.mp4" type="video/mp4">
+  </video>
+  <figcaption id="movie-caption"><strong>3 billion years in 20 seconds.</strong> Upper row: no black hole. Lower row: with one, marked by a circle. The view turns with the bar, so it stays horizontal. Below are the paths of real stars and the share of stars on each type of orbit. This is one of the three pairs. <a href="../openmhd-rs/movies/bar-black-hole.mp4">Open the movie</a></figcaption>
+</figure>
+
+<h2 id="result">With a black hole, the bar is stronger and slower</h2>
+
+<table class="bench-table post-table">
+  <thead><tr><th>Mean of three galaxies</th><th>Without</th><th>With black hole</th><th>Influence?</th></tr></thead>
+  <tbody>
+    <tr><td>Strength of the bar after 3 billion years</td><td>0.33</td><td>0.43</td><td>yes</td></tr>
+    <tr><td>Rotation of the bar, km/s per kpc</td><td>28</td><td>23</td><td>yes</td></tr>
+    <tr><td>Time when the bar forms, billion years</td><td>0.27</td><td>0.22</td><td>not seen</td></tr>
+    <tr><td>Stars on orbits along the bar (x1)</td><td>9.3%</td><td>15.7%</td><td>yes</td></tr>
+    <tr><td>Stars on box orbits through the centre</td><td>12.4%</td><td>9.0%</td><td>yes</td></tr>
+    <tr><td>Stars on irregular orbits</td><td>27.6%</td><td>28.2%</td><td>not seen</td></tr>
+  </tbody>
+</table>
+
+<p>Three equal galaxies without a black hole already differ a little, because their stars start at different random places. So we fixed a rule before the first run with a black hole. We speak of an influence only if <strong>all three pairs change in the same direction</strong> and the mean change is larger than this natural scatter.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/bar-black-hole-curves.webp"><img src="../openmhd-rs/figures/bar-black-hole-curves.webp" width="1875" height="634" loading="lazy" alt="Three charts. The bars with a black hole are stronger and turn more slowly in all three pairs. The third chart compares the shares of the orbit types."></a>
+  <figcaption><strong>All six galaxies.</strong> Blue is without and orange with a black hole. In the right chart, the bars show the mean of three galaxies and the dots the single ones.</figcaption>
+</figure>
+
+<p>For the first 1.7 billion years, the bars of both kinds are about equally strong. Then those without a black hole weaken, while the others keep their strength.</p>
+
+<h2 id="orbits">Which orbits do the stars follow?</h2>
+
+<p>A star in a bar does not circle the centre like a planet. We freeze the pull of the whole galaxy, let it turn with the bar, and follow 20,000 stars through it for 3 billion years. The rhythm of each path tells its type.</p>
+
+<p>With a black hole, <strong>15.7% of the disk stars run along the bar instead of 9.3%</strong>. Fewer pass straight through the centre. The shares are means over the last billion years. These types appear in the movie:</p>
+
+<ul>
+  <li><strong>x1:</strong> along the bar. These orbits build it.</li>
+  <li><strong>Box:</strong> through the centre, back and forth.</li>
+  <li><strong>x2 and x4:</strong> across the bar, and against its rotation. Almost no star follows them here.</li>
+  <li><strong>Corotation, 4:1 and outer Lindblad:</strong> in step with the turning bar.</li>
+  <li><strong>Disk:</strong> ordinary round orbits, inside or outside the radius where stars turn as fast as the bar.</li>
+  <li><strong>Irregular:</strong> no fixed frequency. The program does not find all of them, so this share is a lower limit.</li>
+</ul>
+
+<h2 id="why">Why would a black hole matter?</h2>
+
+<p>Its own pull is far too weak. It starts with 10 million solar masses, only 0.02% of the mass of the disk. The influence must come through the gas: the black hole swallows a little gas, heats the rest around it and opens a hollow in the middle of the galaxy. These galaxies also form 37% fewer new stars. We have not yet shown how this makes the bar stronger and slower.</p>
+
+<h2 id="care">Treat this with care</h2>
+
+<ul>
+  <li><strong>Coarse galaxies.</strong> Each disk has 80,000 star particles. A finer pair is running, and it may change the numbers.</li>
+  <li><strong>One case.</strong> We tried one mass of the black hole, one galaxy and one recipe for the heat.</li>
+  <li><strong>No magnetic field.</strong> The runs also have no winds that blow gas out of the galaxy.</li>
+</ul>
+
+<p style="margin-top:1.4em">How the black hole grows and heats the gas is explained in the <a href="openmhd-rs-galaxy-black-hole-2026-12-25.html">first post on black holes</a>. The rule, the orbit types and their tests are in the <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/galaxy/bar/PROTOCOL.md">protocol</a>, and section 7 of the <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/paper/final/main.pdf">paper draft</a> has the equations.</p>

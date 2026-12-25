@@ -3,6 +3,16 @@
  "figures": [
   {
    "group": "Movies",
+   "src": "img/gallery/movie-bar-black-hole.webp",
+   "w": 1100,
+   "h": 1059,
+   "video": "openmhd-rs/movies/bar-black-hole.mp4",
+   "alt": "A barred galaxy without a black hole above and with one below, with the types of the star orbits",
+   "caption": "<b>A bar with and without a black hole.</b> 3 billion years, seen in a frame that turns with the bar, and the types of the orbits. <a href=\"blog/openmhd-rs-bar-black-hole-2026-12-25.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-merger-full.webp",
    "w": 1100,
    "h": 733,
@@ -223,6 +233,16 @@
    "full": "openmhd-rs/figures/gas-box-2026-12-24/evolution-64.webp",
    "alt": "Nine maps of dark matter, gas and gas temperature at redshift 5, 2 and 0",
    "caption": "<b>Gas joins the dark matter.</b> A 3D box with 64³ moving cells, from redshift 5 to today. <a href=\"blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Galaxies",
+   "src": "img/gallery/bar-black-hole-curves.webp",
+   "w": 1100,
+   "h": 372,
+   "full": "openmhd-rs/figures/bar-black-hole-curves.webp",
+   "alt": "Strength and rotation of six bars against time, and the shares of the orbit types without and with a black hole",
+   "caption": "<b>Six bars compared.</b> With a black hole they are stronger, turn more slowly and hold more stars on orbits along the bar. <a href=\"blog/openmhd-rs-bar-black-hole-2026-12-25.html\">Read more</a>",
    "wide": true
   },
   {
