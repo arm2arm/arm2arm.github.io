@@ -162,11 +162,26 @@
    ]
   },
   {
+   "slug": "openmhd-rs-gas-and-dust-disc-2026-12-25",
+   "date": "2026-12-25",
+   "title": "Gas and Dust in a Disc That Stirs Itself",
+   "subtitle": "The physics, the equations and the first simulations of a cooling disc around a young star",
+   "summary": "A piece of a heavy disc around a young star cools, breaks up into spiral waves and heats itself again, while dust gathers in the waves. With a movie, the equations, tests with known answers, and the balance check that failed at first and passes over a longer time.",
+   "tags": [
+    "OpenMHD-RS",
+    "Planet Formation",
+    "Simulations"
+   ],
+   "css": [
+    "assets/katex/katex.min.css"
+   ]
+  },
+  {
    "slug": "openmhd-rs-galaxy-black-hole-2026-12-25",
    "date": "2026-12-25",
    "title": "A Black Hole Heats the Centre of a Galaxy",
    "subtitle": "Preview: the same disk galaxy with and without a black hole",
-   "summary": "A black hole of 10 million solar masses heats the gas around it, opens a gap in the disk and drives hot gas out above and below. After 60 million years the galaxy has made 11% fewer new stars. One test of the model still fails.",
+   "summary": "A black hole of 10 million solar masses heats the gas around it, opens a gap in the disk and drives hot gas out above and below. After 60 million years the galaxy has made 11% fewer new stars. The harder test of the model passes on a finer mesh.",
    "tags": [
     "OpenMHD-RS",
     "Galaxies",
