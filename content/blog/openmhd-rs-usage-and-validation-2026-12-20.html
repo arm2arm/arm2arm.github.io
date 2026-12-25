@@ -1,6 +1,6 @@
 <p>We stopped a simulation running on two parallel processes, restarted it on four and got a checkpoint identical to the serial run, byte for byte. Then we asked how much energy changed when the code split or merged a gas cell without advancing time. The answer was large enough to keep the gravity test open.</p>
 
-<p>That distinction matters for OpenMHD-RS, our Rust code for following gas and magnetic fields on a moving Voronoi mesh. By 20 December, we had checked off <strong>80 of 92 core and release items</strong>. Over the project’s first seven weeks, Codex processed an estimated <strong>15.44 billion tokens</strong>. Most of that volume came from reading familiar context again.</p>
+<p>That distinction matters for OpenMHD-RS, our Rust code for following gas and magnetic fields on a moving Voronoi mesh. By 20 December, we had checked off <strong>80 of 92 core and release items</strong>. From 3 November through 24 December, Codex and Claude processed <strong>18.68 billion tokens</strong> for the project. Most of that volume came from reading familiar context again.</p>
 
 <nav class="toc" aria-label="Report sections">
   <div class="toc-title">20 December 2026</div>
@@ -57,35 +57,40 @@
 
 <p>The next tests will compare the gas forces with an independent reference and shorten the time steps on a fixed grid to isolate the magnetic error. A full 64³ gas plus 64³ dark matter calculation of cosmological collapse still needs validation.</p>
 
-<h2 id="usage">Where did 15.44 billion tokens go?</h2>
+<h2 id="usage">Where did 18.68 billion tokens go?</h2>
 
-<p>From 3 November through 12:21:45 UTC on 20 December 2026, the project recorded <strong>89,898 model responses</strong> across 283 development, worker and automated review threads. The model reused cached context for <strong>98.76% of input tokens</strong>. Counting only uncached input and output gives <strong>234,906,901 tokens</strong>.</p>
+<p><em>Updated on 25 December 2026.</em> The first version of this post counted 15.44 billion tokens through 20 December. That was Codex alone. This count runs from 3 November through 24 December and adds Claude Code, which has done most of the work since 22 December. Together they processed <strong>18,681,793,879 tokens</strong> in 107,214 model responses.</p>
+
+<table class="bench-table post-table usage-table usage-agents">
+  <caption>Tokens processed for the project, 3 November to 24 December 2026</caption>
+  <thead><tr><th scope="col">Category</th><th scope="col">Codex</th><th scope="col">Claude</th><th scope="col">Both</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Cached input</th><td>16,709,832,712</td><td>1,659,440,490</td><td>18,369,273,202</td></tr>
+    <tr><th scope="row">Uncached input</th><td>222,376,534</td><td>34,868,082</td><td>257,244,616</td></tr>
+    <tr><th scope="row">Generated output</th><td>47,082,172</td><td>8,193,889</td><td>55,276,061</td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">Total</th><td>16,979,291,418</td><td>1,702,502,461</td><td>18,681,793,879</td></tr></tfoot>
+</table>
+
+<p>The models read <strong>98.62% of their input</strong> from a cache. An agent sends its context again with every step, so one long working session counts the same text many times. Without cached input, <strong>312,520,677 tokens</strong> remain. The models wrote 55 million of them.</p>
 
 <figure class="post-fig usage-chart" aria-labelledby="usage-title">
   <strong id="usage-title">Tokens processed each week, in billions</strong>
-  <ol class="usage-series">
-    <li><span>3–9 Nov</span><span class="usage-track" aria-hidden="true"><span style="width:11.3260%"></span></span><span>0.51</span></li>
-    <li><span>10–16 Nov</span><span class="usage-track" aria-hidden="true"><span style="width:3.6457%"></span></span><span>0.16</span></li>
-    <li><span>17–23 Nov</span><span class="usage-track" aria-hidden="true"><span style="width:32.9876%"></span></span><span>1.48</span></li>
-    <li><span>24–30 Nov</span><span class="usage-track" aria-hidden="true"><span style="width:45.3180%"></span></span><span>2.04</span></li>
-    <li><span>1–7 Dec</span><span class="usage-track" aria-hidden="true"><span style="width:83.3179%"></span></span><span>3.75</span></li>
-    <li><span>8–14 Dec</span><span class="usage-track" aria-hidden="true"><span style="width:74.5359%"></span></span><span>3.35</span></li>
-    <li><span>15–20 Dec *</span><span class="usage-track" aria-hidden="true"><span style="width:91.8765%"></span></span><span>4.13</span></li>
+  <ol class="usage-series usage-two">
+    <li class="usage-head"><span></span><span></span><span><i class="codex"></i>Codex</span><span><i class="claude"></i>Claude</span></li>
+    <li><span>3–9 Nov</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:8.973%"></span></span><span>0.51</span><span>†</span></li>
+    <li><span>10–16 Nov</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:2.888%"></span></span><span>0.16</span><span>†</span></li>
+    <li><span>17–23 Nov</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:26.134%"></span><span class="claude" style="width:2.940%"></span></span><span>1.48</span><span>0.17</span></li>
+    <li><span>24–30 Nov</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:35.902%"></span><span class="claude" style="width:1.046%"></span></span><span>2.04</span><span>0.06</span></li>
+    <li><span>1–7 Dec</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:66.007%"></span><span class="claude" style="width:2.787%"></span></span><span>3.75</span><span>0.16</span></li>
+    <li><span>8–14 Dec</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:59.050%"></span><span class="claude" style="width:6.959%"></span></span><span>3.35</span><span>0.40</span></li>
+    <li><span>15–21 Dec</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:99.493%"></span><span class="claude" style="width:0.507%"></span></span><span>5.65</span><span>0.03</span></li>
+    <li><span>22–24 Dec *</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:0.476%"></span><span class="claude" style="width:8.539%"></span></span><span>0.03</span><span>0.49</span></li>
+    <li><span>Undated †</span><span class="usage-track" aria-hidden="true"><span class="claude" style="width:7.195%"></span></span><span>–</span><span>0.41</span></li>
   </ol>
-  <figcaption>* The last interval ends partway through 20 December. Bars include cached input, uncached input and output. Labels show rounded totals. <a href="../openmhd-rs/figures/december-2026/usage-2026-12-20.csv" download>Download the daily totals (CSV)</a>.</figcaption>
+  <figcaption>Bars include cached input, uncached input and output. * Three days. † Some Claude logs from before 28 November were deleted before this count. We know their sum, 0.41 billion, from a count made on 28 November, but not how it divides between the weeks. <a href="../openmhd-rs/figures/december-2026/usage-2026-12-24.csv" download>Download the daily totals (CSV)</a>.</figcaption>
 </figure>
 
-<table class="bench-table post-table usage-table">
-  <caption>Estimated project usage through the cutoff</caption>
-  <thead><tr><th scope="col">Category</th><th scope="col">Tokens</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Cached input</th><td>15,200,434,792</td></tr>
-    <tr><th scope="row">Uncached input</th><td>190,548,363</td></tr>
-    <tr><th scope="row">Generated output</th><td>44,358,538</td></tr>
-  </tbody>
-  <tfoot><tr><th scope="row">Total processed</th><td>15,435,341,693</td></tr></tfoot>
-</table>
-
-<p>We matched local Codex records to the project’s Git repository, including its worktrees and archived sessions. We counted each response once and checked the sums against the session counters, correcting for seven reviews that inherited earlier totals. Repeated context counts each time the model processes it. Missing records and work in other clients can leave gaps. These figures measure model activity. Billing and cluster CPU time require separate records.</p>
+<p>We read the usage counters in the local session logs of both programs, for every session in the project’s repository and its worktrees, and counted each response once. The same script gives exactly the earlier 15,435,341,693 tokens for Codex through 12:21:45 UTC on 20 December. For Claude, uncached input includes the tokens written to the cache. Work on other computers would be missing. These figures measure model activity. Billing and cluster CPU time require separate records.</p>
 
 <p>The <a href="openmhd-rs-development-progress-report.html#gas-box">earlier report</a> shows the two-dimensional gas experiment, mesh refinement and the merger movies. The <a href="../openmhd-rs/knowledge-graph/">knowledge graph</a> connects the numerical methods to the papers behind them.</p>

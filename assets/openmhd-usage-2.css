@@ -26,7 +26,19 @@
 .usage-table td { font-variant-numeric: tabular-nums; }
 .usage-table tfoot td { color: var(--ink); font-weight: bold; }
 .usage-table td:last-child, .usage-table th:last-child { text-align: right; }
+/* Two agents side by side in one bar. */
+.usage-two li { grid-template-columns: 13ch 1fr 8ch 9ch; }
+.usage-two .usage-track { display: flex; gap: 2px; }
+.usage-two li > :nth-child(3) { text-align: right; }
+.usage-two .codex { background: var(--accent); }
+.usage-two .claude { background: #b7791f; }
+.usage-two .usage-head { white-space: nowrap; }
+.usage-two i { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.3em; }
+.blog-prose .usage-table.usage-agents td { text-align: right; }
+.blog-prose .usage-table.usage-agents thead th:not(:first-child) { text-align: right; }
 @media (max-width: 640px) {
+  .usage-two li { grid-template-columns: 12ch 1fr 7ch 8ch; gap: 0.4em; }
+  .usage-agents { font-size: 0.68rem; }
   .blog-prose .post-table.usage-table :is(td, th) { min-width: 0; padding: 8px 4px; }
   .usage-table thead th { letter-spacing: 0; }
 }
