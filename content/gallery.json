@@ -189,12 +189,12 @@
   },
   {
    "group": "Galaxies",
-   "src": "img/gallery/merger-burst.webp",
+   "src": "img/gallery/merger-burst-2.webp",
    "w": 1100,
    "h": 402,
-   "full": "openmhd-rs/figures/galaxy-merger-burst.webp",
-   "alt": "Gas and stars at six times from 1.74 to 1.99 billion years. The centres merge at 1.79, gas gathers in a small bright core, and by 1.99 billion years it winds into a compact spiral disk.",
-   "caption": "<b>A starburst after the merger.</b> Gas above and stars below, from 1.74 to 1.99 billion years. Blue dots are young stars. <a href=\"blog/openmhd-rs-galaxy-merger-2026-12-24.html\">Read more</a>",
+   "full": "openmhd-rs/figures/galaxy-merger-burst-2.webp",
+   "alt": "Gas and stars at six times from 1.79 to 2.08 billion years. The centres merge at 1.79, gas gathers in a small bright core, and by 2.08 billion years a ring of gas surrounds the core.",
+   "caption": "<b>A starburst after the merger.</b> Gas above and stars below, from 1.79 to 2.08 billion years. Blue dots are young stars. <a href=\"blog/openmhd-rs-galaxy-merger-2026-12-24.html\">Read more</a>",
    "wide": true
   },
   {
@@ -219,12 +219,22 @@
   },
   {
    "group": "Galaxies",
-   "src": "img/gallery/merger-curves-3.webp",
+   "src": "img/gallery/merger-curves-4.webp",
    "w": 1100,
    "h": 626,
-   "full": "openmhd-rs/figures/galaxy-merger-curves-3.webp",
-   "alt": "Four charts against time. The distance falls from 120 to 15 kpc, rises to 100 and reaches zero at 1.78 billion years. Star formation falls from 12 to about 1 solar mass per year, then jumps to 13.8 after the merger. The pair has formed 11.8 billion solar masses of stars against 9.3 for two galaxies alone. The share of young stars within 2 kpc of a centre rises to 95 percent in the burst.",
+   "full": "openmhd-rs/figures/galaxy-merger-curves-4.webp",
+   "alt": "Four charts against time. The distance falls from 120 to 15 kpc, rises to 100 and reaches zero at 1.78 billion years. Star formation falls from 12 to about 1 solar mass per year, jumps to 13.8 after the merger and falls back to 3.3 by 2.08 billion years. The pair has formed 12.4 billion solar masses of stars against 9.4 for two galaxies alone. The share of young stars within 2 kpc of a centre reaches 95 percent in the burst and falls to 72.",
    "caption": "<b>The merger in numbers:</b> after the centres join, stars form up to 8.8 times faster than in two galaxies alone. <a href=\"blog/openmhd-rs-galaxy-merger-2026-12-24.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Galaxies",
+   "src": "img/gallery/merger-finer.webp",
+   "w": 1100,
+   "h": 313,
+   "full": "openmhd-rs/figures/galaxy-merger-finer.webp",
+   "alt": "Gas and stars of both runs after 0.33 billion years. The finer run has the same arms, bridge and tails, but with sharper edges.",
+   "caption": "<b>The same collision with four times as many gas cells.</b> Both runs shortly after the first pass. <a href=\"blog/openmhd-rs-galaxy-merger-2026-12-24.html\">Read more</a>",
    "wide": true
   },
   {
