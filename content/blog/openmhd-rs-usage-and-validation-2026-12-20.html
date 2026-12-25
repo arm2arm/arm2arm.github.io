@@ -9,6 +9,7 @@
     <li><a href="#experiments">What changed on the experimental branches?</a></li>
     <li><a href="#status">Which 12 core checks remain?</a></li>
     <li><a href="#usage">How did we count the tokens?</a></li>
+    <li><a href="#computing">How much computing time did it take?</a></li>
   </ol>
 </nav>
 
@@ -91,6 +92,34 @@
   <figcaption>Bars include cached input, uncached input and output. * Three days. † Some Claude logs from before 28 November were deleted before this count. We know their sum, 0.41 billion, from a count made on 28 November, but not how it divides between the weeks. <a href="../openmhd-rs/figures/december-2026/usage-2026-12-24.csv" download>Download the daily totals (CSV)</a>.</figcaption>
 </figure>
 
-<p>We read the usage counters in the local session logs of both programs, for every session in the project’s repository and its worktrees, and counted each response once. The same script gives exactly the earlier 15,435,341,693 tokens for Codex through 12:21:45 UTC on 20 December. For Claude, uncached input includes the tokens written to the cache. Work on other computers would be missing. These figures measure model activity. Billing and cluster CPU time require separate records.</p>
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/tokens-per-day.webp"><img src="../openmhd-rs/figures/december-2026/tokens-per-day.webp" width="1800" height="1290" loading="lazy" alt="Bars of tokens processed and written per day by Codex and Claude, and the running total of 18.7 billion tokens"></a>
+  <figcaption><strong>The same tokens day by day.</strong> The busiest day was 20 December with 2.0 billion. The models wrote most on 22 November, 7.7 million tokens. The 0.41 billion tokens from deleted Claude logs are missing from the bars and enter the total on 28 November.</figcaption>
+</figure>
+
+<p>We read the usage counters in the local session logs of both programs, for every session in the project’s repository and its worktrees, and counted each response once. The same script gives exactly the earlier 15,435,341,693 tokens for Codex through 12:21:45 UTC on 20 December. For Claude, uncached input includes the tokens written to the cache. Work on other computers would be missing. These figures measure model activity. Billing requires separate records, and the computing time follows below.</p>
+
+<h2 id="computing">How much computing time did it take?</h2>
+
+<p>The simulations and tests of the same weeks used about <strong>82,600 core-hours</strong>. We counted reserved cores multiplied by running time, without the time in which the language models worked. About 80% of it fell in 14–24 December, when the three-dimensional waves, cosmological boxes and galaxies ran on two clusters.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/computing-time.webp"><img src="../openmhd-rs/figures/december-2026/computing-time.webp" width="1800" height="1080" loading="lazy" alt="Bars of core-hours per day on two clusters, REANA and GitHub, and the running total of about 83,000 core-hours"></a>
+  <figcaption><strong>Computing time per day and in total, 3 November to 24 December 2026.</strong> The busiest day was 24 December with 14,800 core-hours. <a href="../openmhd-rs/figures/december-2026/computing-time-2026-12-24.csv" download>Download the daily values (CSV)</a>.</figcaption>
+</figure>
+
+<table class="bench-table post-table usage-table">
+  <caption>Core-hours, 3 November to 24 December 2026</caption>
+  <thead><tr><th scope="col">System</th><th scope="col">Source</th><th scope="col">Core-hours</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Cluster nnewl4</th><td>Slurm accounting</td><td>56,700</td></tr>
+    <tr><th scope="row">Cluster nnewl2</th><td>Scheduler log, from 3 December</td><td>14,200</td></tr>
+    <tr><th scope="row">REANA</th><td>Running time and requested cores</td><td>7,200</td></tr>
+    <tr><th scope="row">GitHub tests</th><td>Estimate from up to 12 runs per day</td><td>4,500</td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">Total</th><td></td><td>82,600</td></tr></tfoot>
+</table>
+
+<p>Reserved cores are not always busy. Finished jobs on nnewl4 recorded about 51% of their reserved time as CPU work. The count leaves out work on a laptop, 373 REANA workflows that were stuck and then stopped, and a few early REANA runs without a recorded core count. The <a href="../openmhd-rs/knowledge-graph/">knowledge graph</a> has interactive versions of both timelines.</p>
 
 <p>The <a href="openmhd-rs-development-progress-report.html#gas-box">earlier report</a> shows the two-dimensional gas experiment, mesh refinement and the merger movies. The <a href="../openmhd-rs/knowledge-graph/">knowledge graph</a> connects the numerical methods to the papers behind them.</p>
