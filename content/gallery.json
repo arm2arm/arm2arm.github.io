@@ -179,6 +179,26 @@
   },
   {
    "group": "Cosmic structure",
+   "src": "img/gallery/gas-box-128-maps.webp",
+   "w": 1100,
+   "h": 1000,
+   "full": "openmhd-rs/figures/gas-box-2026-12-24/redshift-5-128.webp",
+   "alt": "Nine maps of dark matter density, gas density and gas temperature: 128 cubed cells at redshift 7 and 5, and 64 cubed cells at redshift 5. The finer box shows the same large structures with much thinner filaments and many more small knots.",
+   "caption": "<b>A finer box.</b> 128³ gas cells at redshift 7 and 5, beside 64³ cells at redshift 5. The run is still going. <a href=\"blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html#finer\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Cosmic structure",
+   "src": "img/gallery/gas-box-128-curves.webp",
+   "w": 1100,
+   "h": 338,
+   "full": "openmhd-rs/figures/gas-box-2026-12-24/progress-128.webp",
+   "alt": "Left: gas clusters almost like dark matter on large scales, and with 128 cubed cells it does so to smaller scales than with 64 or 32. Middle: the unexplained energy stays below 0.03 percent, far below the limit of 2 percent. Right: after about four hours of computing the box with gas is at redshift 4.6 and the one without gas at 0.7.",
+   "caption": "<b>The finer box in numbers:</b> gas follows dark matter to smaller scales with every step in resolution. <a href=\"blog/openmhd-rs-gas-and-dark-matter-box-2026-12-24.html#finer\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Cosmic structure",
    "src": "img/gallery/gas-box.webp",
    "w": 1100,
    "h": 1005,
