@@ -71,7 +71,7 @@
   {
    "slug": "openmhd-rs-usage-and-validation-2026-12-20",
    "date": "2026-12-20",
-   "title": "OpenMHD-RS after 15.44 billion tokens",
+   "title": "OpenMHD-RS after 18.68 billion tokens",
    "subtitle": "What the moving mesh can reproduce and where it still loses accuracy",
    "summary": "Two runs finished with identical checkpoints, yet changing the gas cells shifted the gravitational energy. A look at the 12 remaining core checks and how much of the project's AI usage came from reusing context.",
    "tags": [
@@ -80,7 +80,7 @@
     "Artificial Intelligence"
    ],
    "css": [
-    "assets/openmhd-usage.css"
+    "assets/openmhd-usage-2.css"
    ]
   },
   {
