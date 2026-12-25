@@ -187,6 +187,18 @@
     "Galaxies",
     "Simulations"
    ]
+  },
+  {
+   "slug": "openmhd-rs-bar-black-hole-2026-12-25",
+   "date": "2026-12-25",
+   "title": "A Black Hole Makes a Galaxy's Bar Stronger and Slower",
+   "subtitle": "Three pairs of barred galaxies, and the orbits of their stars",
+   "summary": "We followed three pairs of barred galaxies for 3 billion years, with and without a black hole. In all three pairs the bar with a black hole ends up stronger, turns more slowly and holds more stars on orbits along it.",
+   "tags": [
+    "OpenMHD-RS",
+    "Galaxies",
+    "Simulations"
+   ]
   }
  ]
 }
