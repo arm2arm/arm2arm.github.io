@@ -29,6 +29,24 @@
 
 <p>On the largest scales the gas follows the dark matter to about 1%. On small scales its power is up to 17% lower, as expected when pressure resists collapse. A run without gas gives the same total clustering to within 1% on large scales. On the smallest scales the box with gas clusters up to 4% more.</p>
 
+<h2 id="finer">A box with 128³ cells is on its way</h2>
+
+<p><em>Added on 25 December 2026.</em> The next box has eight times as many cells and particles again: 2.1 million of each. It has passed redshift 5 and is still running.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/redshift-5-128.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/redshift-5-128.webp" width="1870" height="1700" loading="lazy" alt="Nine maps of dark matter density, gas density and gas temperature: 128 cubed cells at redshift 7 and 5, and 64 cubed cells at redshift 5. The finer box shows the same large structures with much thinner filaments and many more small knots."></a>
+  <figcaption><strong>128³ cells at redshift 7 and 5, and 64³ cells at redshift 5.</strong> The same slab as above.</figcaption>
+</figure>
+
+<p>With more cells the gas follows the dark matter to smaller scales. At a wavenumber of 4 h/Mpc it clusters <strong>85%</strong> as strongly as the dark matter, against 53% with 64³ cells. The mean temperature at redshift 5 is 59,000 K, about twice that of the 64³ box. The finer box resolves more small clumps, where shocks heat the gas. So the temperatures still have not converged.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/progress-128.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/progress-128.webp" width="2210" height="680" loading="lazy" alt="Left: gas clusters almost like dark matter on large scales, and with 128 cubed cells it does so to smaller scales than with 64 or 32. Middle: the unexplained energy stays below 0.03 percent, far below the limit of 2 percent. Right: after about four hours of computing the box with gas is at redshift 4.6 and the one without gas at 0.7."></a>
+  <figcaption><strong>The run so far.</strong> Left: 1 means that gas clusters as strongly as dark matter. Middle: energy the program cannot account for. Right: how far the box with gas and its twin without gas have come.</figcaption>
+</figure>
+
+<p>At redshift 5 the box is within all five limits listed below. They are set for today, so the verdict has to wait until the run gets there.</p>
+
 <h2 id="checks">How we tested it</h2>
 
 <p>We wrote down all limits before the first run. The code first had to reproduce known solutions, such as a wave that collapses under its own gravity. The first version failed: cold gas came out 14% too cold, and we allowed 10%. A second version failed too, with 13%. The third passed, at 0.2%. We did not change the limit.</p>
@@ -56,6 +74,6 @@
 
 <h2 id="next">Next</h2>
 
-<p>A box with 128³ gas cells and as many dark matter particles is running. A box with <a href="openmhd-rs-dark-matter-box-2026-12-25.html">128³ dark matter particles alone</a> has already reached today. After that come cooling and star formation, which already work in our <a href="openmhd-rs-first-star-forming-galaxy-2026-12-24.html">single galaxy</a>.</p>
+<p>The <a href="#finer">box with 128³ gas cells</a> has to reach today. A box with <a href="openmhd-rs-dark-matter-box-2026-12-25.html">128³ dark matter particles alone</a> has already reached today. After that come cooling and star formation, which already work in our <a href="openmhd-rs-first-star-forming-galaxy-2026-12-24.html">single galaxy</a>.</p>
 
-<p>The code, the limits and the numbers are in <a href="https://github.com/arm2arm/openmhd-rs-/pull/406">pull request 406</a>, together with a <a href="https://github.com/arm2arm/openmhd-rs-/blob/opus/gas-dm-box/benchmarks/cosmology/gas-box/README.md">page of results</a>.</p>
+<p>The code, the limits and the numbers are in <a href="https://github.com/arm2arm/openmhd-rs-/pull/406">pull request 406</a>, together with a <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/cosmology/gas-box/README.md">page of results</a>.</p>
