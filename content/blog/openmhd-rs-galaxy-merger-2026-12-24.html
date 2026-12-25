@@ -1,10 +1,10 @@
 <p>Two disk galaxies have merged in OpenMHD-RS. They passed each other three times, pulled out long tails, and set off a burst of new stars in the centre once they became one. The run has now reached its end after 2.5 billion years: one galaxy is left, with a new spiral disk of gas.</p>
 
 <figure class="post-fig">
-  <video controls loop muted playsinline preload="none" width="1440" height="960" poster="../openmhd-rs/movies/galaxy-merger-full.poster.webp" aria-label="Gas and stars of two colliding galaxies with their star formation rate" aria-describedby="movie-caption">
-    <source src="../openmhd-rs/movies/galaxy-merger-full.mp4" type="video/mp4">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/galaxy-merger-full-hd.poster.webp" aria-label="Gas and stars of two colliding galaxies in two runs of different resolution, with their distance and star formation" aria-describedby="movie-caption">
+    <source src="../openmhd-rs/movies/galaxy-merger-full-hd.mp4" type="video/mp4">
   </video>
-  <figcaption id="movie-caption"><strong>The whole merger, 2.5 billion years in 21 seconds.</strong> Gas is on the left and stars are on the right. The orange curve shows how fast the pair forms stars, and the grey one two galaxies alone. The view narrows between 1.4 and 1.7 billion years. <a href="../openmhd-rs/movies/galaxy-merger-full.mp4">Open the movie</a></figcaption>
+  <figcaption id="movie-caption"><strong>The whole merger, 2.5 billion years in 25 seconds.</strong> The left column is the run described here. The right one is a finer run with four times as many cells and stars. Gas is above and stars are below. The curves follow both runs, and grey shows two galaxies alone. The view narrows between 1.4 and 1.7 billion years. <a href="../openmhd-rs/movies/galaxy-merger-full-hd.mp4">Open the movie</a></figcaption>
 </figure>
 
 <figure class="post-fig">
@@ -34,7 +34,7 @@
 
 <figure class="post-fig">
   <a class="fig-link" href="../openmhd-rs/figures/galaxy-merger-curves-5.webp"><img src="../openmhd-rs/figures/galaxy-merger-curves-5.webp" width="2210" height="1258" loading="lazy" alt="Four charts against time. The distance falls from 120 to 15 kpc, rises to 100 and reaches zero at 1.78 billion years. Star formation falls from 12 to about 1 solar mass per year, jumps to 13.8 after the merger and falls back to 1.2 at 2.5 billion years. The pair has formed 13.1 billion solar masses of stars against 9.9 for two galaxies alone. The share of young stars within 2 kpc of a centre reaches 95 percent in the burst and then falls to between 45 and 75."></a>
-  <figcaption><strong>The merger in numbers.</strong> The dotted lines mark the first two passes and the merger. For comparison, blue shows the same galaxy run alone and counted twice. Green is a finer run with four times as many cells, which has just passed the first encounter.</figcaption>
+  <figcaption><strong>The merger in numbers.</strong> The dotted lines mark the first two passes and the merger. For comparison, blue shows the same galaxy run alone and counted twice. Green is the beginning of a finer run with four times as many cells. <a href="#finer">Its full curves are below.</a></figcaption>
 </figure>
 
 <p>After the first pass the pair forms stars up to <strong>42% faster</strong> than two single galaxies would. The extra lasts until about 1 billion years.</p>
@@ -54,14 +54,21 @@
   <figcaption><strong>Both runs after 0.33 billion years,</strong> shortly after the first pass. Each picture is 90 kpc wide, nearly 300,000 light-years.</figcaption>
 </figure>
 
-<p>So far it does. With four times as many gas cells, the arms and the bridge look the same but sharper. The first pass sets off a similar small rise in star formation, and the finer run forms stars about 5% faster on average. The big burst is still ahead of it, and that is the real test.</p>
+<p>In most ways, yes. With four times as many gas cells, the arms and the bridge look the same but sharper. The galaxies follow the same path, and the second pass comes only 30 million years later. Over the whole run the finer pair forms 13.6 billion solar masses of stars instead of 13.1 billion, 4% more.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/galaxy-merger-finer-curves.webp"><img src="../openmhd-rs/figures/galaxy-merger-finer-curves.webp" width="2130" height="690" loading="lazy" alt="Three charts of both runs. The distance between the centres is almost the same. The burst of the finer run peaks at 16.8 solar masses per year and falls quickly, that of the standard run peaks at 13.8 and lasts longer."></a>
+  <figcaption><strong>Both runs to the end.</strong> Orange is the standard run and blue the finer one. Dashed is two galaxies alone. The right chart enlarges the burst.</figcaption>
+</figure>
+
+<p><strong>The burst itself is not settled yet.</strong> In the finer run it is stronger, 16.8 instead of 13.8 solar masses per year, but much shorter. It stays above half of its peak for 90 million years instead of 220 million. So we trust the path of the galaxies and the total mass of new stars, but not the exact shape of the burst.</p>
 
 <h2 id="model">What is in the model</h2>
 
 <ul>
   <li><strong>Two copies of one galaxy.</strong> Each has a dark halo, a disk of old stars, a small bulge and 8 billion solar masses of gas in the disk. The second disk is tilted.</li>
   <li><strong>Gas, stars and supernovae.</strong> The model is that of our <a href="openmhd-rs-first-star-forming-galaxy-2026-12-24.html">single star-forming galaxy</a>.</li>
-  <li><strong>Resolution.</strong> Each disk starts with 20,000 gas cells. That is coarse, and it makes the disks thicken too fast. The finer run could still change the size and the time of the burst.</li>
+  <li><strong>Resolution.</strong> Each disk starts with 20,000 gas cells. That is coarse, and it makes the disks thicken too fast. The finer run changes the height and the length of the burst.</li>
   <li><strong>Not included.</strong> There are no magnetic fields, no winds out of the galaxies, and metals do not help the gas to cool.</li>
 </ul>
 
@@ -69,4 +76,4 @@
 
 <h2 id="next">Next</h2>
 
-<p>The finer run continues to the same end. Then we will compare the two bursts. Another step is a central black hole, which we are <a href="openmhd-rs-galaxy-black-hole-2026-12-25.html">testing in a single galaxy</a> first.</p>
+<p>The next step for the merger is a black hole in each centre. In single galaxies it already works: it <a href="openmhd-rs-bar-black-hole-2026-12-25.html">makes a bar stronger and slower</a>.</p>
