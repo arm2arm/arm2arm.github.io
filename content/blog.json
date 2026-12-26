@@ -126,8 +126,8 @@
    "slug": "openmhd-rs-gas-and-dark-matter-box-2026-12-24",
    "date": "2026-12-24",
    "title": "Gas Joins the Dark Matter: A First 3D Cosmic Box on a Moving Mesh",
-   "subtitle": "Up to 64³ gas cells and 64³ dark matter particles from redshift 63 to today",
-   "summary": "OpenMHD-RS now evolves gas on a moving Voronoi mesh together with dark matter in an expanding 3D box. Boxes with 32³ and 64³ gas cells reach today within all limits set beforehand, with clusters heated to more than 10 million kelvin.",
+   "subtitle": "Up to 128³ gas cells and 128³ dark matter particles from redshift 63 to today",
+   "summary": "OpenMHD-RS now evolves gas on a moving Voronoi mesh together with dark matter in an expanding 3D box. Boxes with 32³, 64³ and 128³ gas cells reach today within all limits set beforehand, with clusters heated to more than 10 million kelvin.",
    "tags": [
     "OpenMHD-RS",
     "Astrophysics",

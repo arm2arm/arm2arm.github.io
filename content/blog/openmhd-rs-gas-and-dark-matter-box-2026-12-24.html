@@ -1,15 +1,15 @@
-<p>OpenMHD-RS can now follow gas and dark matter together in an expanding piece of the universe, in three dimensions. The gas lives on a Voronoi mesh whose cells move with the flow. We ran the same box twice, with 32³ and with 64³ gas cells. Both runs go from redshift 63 to today and pass every check we set before the start.</p>
+<p>OpenMHD-RS can now follow gas and dark matter together in an expanding piece of the universe, in three dimensions. The gas lives on a Voronoi mesh whose cells move with the flow. We ran the same box three times, with 32³, 64³ and 128³ gas cells. All runs go from redshift 63 to today and pass every check we set before the start.</p>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/evolution-64.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/evolution-64.webp" width="1768" height="1615" fetchpriority="high" alt="Nine maps of dark matter density, gas density and gas temperature at redshift 5, 2 and 0. Thin filaments and many small clumps form in the same places in gas and dark matter, and the largest clusters heat to more than ten million kelvin."></a>
-  <figcaption><strong>The box at redshift 5, 2 and today, with 64³ cells.</strong> Top to bottom: dark matter, gas, and gas temperature. Each map is an average through a slab 12.5 Mpc/h thick around the largest cluster. The patches in the gas are the actual moving cells. The dark matter particles are smoothed for display.</figcaption>
+  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/evolution-128.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/evolution-128.webp" width="1870" height="1700" fetchpriority="high" alt="Nine maps of dark matter density, gas density and gas temperature at redshift 5, 2 and today, with 128 cubed cells. Thin filaments and thousands of small clumps form in the same places in gas and dark matter. Today a large region around the biggest clusters is heated to between one hundred thousand and twenty million kelvin."></a>
+  <figcaption><strong>The box at redshift 5, 2 and today, with 128³ cells.</strong> Top to bottom: dark matter, gas, and gas temperature. Each map is an average through a slab 12.5 Mpc/h thick around the largest cluster. The dark matter particles are smoothed for display. The <a href="../openmhd-rs/figures/gas-box-2026-12-24/evolution-64.webp">same maps with 64³ cells</a> are here.</figcaption>
 </figure>
 
 <h2 id="shows">What the maps show</h2>
 
-<p>The box is 50 Mpc/h wide, about 240 million light-years today. The finer run holds 262,144 gas cells and as many dark matter particles. Gravity pulls both into the same filaments and clusters. Gas that falls into the largest clusters is stopped by shocks, which heat it to <strong>more than 10 million kelvin</strong>.</p>
+<p>The box is 50 Mpc/h wide, about 240 million light-years today. The finest run holds 2.1 million gas cells and as many dark matter particles. Gravity pulls both into the same filaments and clusters. Gas that falls into the largest clusters is stopped by shocks, which heat it to <strong>more than 10 million kelvin</strong>.</p>
 
-<p>The largest cluster has about 2.0 × 10¹⁴ solar masses. Its gas has a mean temperature of 16 million kelvin, and it holds 89% of the gas expected from the cosmic average.</p>
+<p>The largest cluster has about 1.9 × 10¹⁴ solar masses. Its gas has a mean temperature of 15 million kelvin, and it holds 94% of the gas expected from the cosmic average.</p>
 
 <h2 id="resolution">What more cells change</h2>
 
@@ -18,7 +18,7 @@
   <figcaption><strong>The same slab today with 32³ and 64³ cells.</strong></figcaption>
 </figure>
 
-<p>The large structures stay in place, while filaments become thinner and small clumps appear. The numbers still change, though. From 32³ to 64³ cells the mean gas temperature rises by 40%, from 1.7 to 2.4 million kelvin, and the largest cluster gains 15% in mass. <strong>The temperatures have not converged.</strong></p>
+<p>The large structures stay in place, while filaments become thinner and small clumps appear. The numbers still change, though. From 32³ to 64³ cells the mean gas temperature rises by 40%, from 1.7 to 2.4 million kelvin, and the largest cluster gains 15% in mass. With 128³ cells it rises by another 10%, to 2.7 million kelvin, and the mass of the cluster changes by 4%. <strong>The temperatures come closer but have not converged.</strong></p>
 
 <h2 id="compare">Gas against dark matter</h2>
 
@@ -29,25 +29,16 @@
 
 <p>On the largest scales the gas follows the dark matter to about 1%. On small scales its power is up to 17% lower, as expected when pressure resists collapse. A run without gas gives the same total clustering to within 1% on large scales. On the smallest scales the box with gas clusters up to 4% more.</p>
 
-<h2 id="finer">A box with 128³ cells is on its way</h2>
+<h2 id="finer">The box with 128³ cells has reached today</h2>
 
-<p><em>Updated on 25 December 2026.</em> The next box has eight times as many cells and particles again: 2.1 million of each. It has passed redshift 2 and is still running.</p>
-
-<figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/redshift-2-128.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/redshift-2-128.webp" width="1870" height="1700" loading="lazy" alt="Nine maps of dark matter density, gas density and gas temperature: 128 cubed cells at redshift 5 and 2, and 64 cubed cells at redshift 2. By redshift 2 the filaments are thinner and denser and hot knots sit where they meet. The finer box shows the same large structures with many more thin filaments and small knots."></a>
-  <figcaption><strong>128³ cells at redshift 5 and 2, and 64³ cells at redshift 2.</strong> The same slab as above. An <a href="../openmhd-rs/figures/gas-box-2026-12-24/redshift-5-128.webp">earlier picture</a> shows redshift 7 and 5.</figcaption>
-</figure>
-
-<p>Between redshift 5 and 2 the filaments become thinner and denser, and the regions between them empty. Gas hotter than 100,000 K grows from 8% to 35% of all gas. The largest halo has nearly the same mass in both boxes, 2.6 × 10¹³ solar masses divided by h.</p>
-
-<p>With more cells the gas follows the dark matter to smaller scales. At a wavenumber of 4 h/Mpc it clusters <strong>91%</strong> as strongly as the dark matter, against 78% with 64³ cells. The mean temperature at redshift 2 is 650,000 K, 24% higher than in the 64³ box. At redshift 5 it was about twice that of the 64³ box. The temperatures come closer, but they have not converged.</p>
+<p><em>Updated on 26 December 2026.</em> The finest box has eight times as many cells and particles as the one before. It took 3,324 steps to reach today and is within all five limits listed below.</p>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/progress-128-z2.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/progress-128-z2.webp" width="2210" height="680" loading="lazy" alt="Left: gas clusters almost like dark matter on large scales, and with 128 cubed cells it does so to smaller scales than with 64 or 32. Middle: the unexplained energy stays below 0.04 percent, far below the limit of 2 percent. Right: after about eleven hours of computing the box with gas is at redshift 1.7. The one without gas reached today after seven."></a>
-  <figcaption><strong>The run so far.</strong> Left: 1 means that gas clusters as strongly as dark matter. Middle: energy the program cannot account for. Right: how far the box with gas and its twin without gas have come.</figcaption>
+  <a class="fig-link" href="../openmhd-rs/figures/gas-box-2026-12-24/results-128.webp"><img src="../openmhd-rs/figures/gas-box-2026-12-24/results-128.webp" width="2210" height="680" loading="lazy" alt="Left: gas clusters almost like dark matter on large scales; with 128 cubed cells it does so to smaller scales than with 64 or 32. Middle: the unexplained energy of all three boxes stays far below the limit of 2 percent, and is lowest with 128 cubed cells. Right: the mean gas temperature today is 1.74, 2.43 and 2.68 million kelvin with 32, 64 and 128 cubed cells."></a>
+  <figcaption><strong>Three boxes compared today.</strong> The colours are the same in all panels. Left: 1 means that gas clusters as strongly as dark matter. Middle: energy the program cannot account for. Right: gas temperature, averaged by mass.</figcaption>
 </figure>
 
-<p>At redshift 2 the box is within all five limits listed below. They are set for today, so the verdict has to wait until the run gets there.</p>
+<p>With more cells the gas follows the dark matter to smaller scales. At a wavenumber of 4 h/Mpc it clusters 87% as strongly, against 83% with 64³ cells. By today, 65% of the gas is hotter than 100,000 K. At <a href="../openmhd-rs/figures/gas-box-2026-12-24/redshift-2-128.webp">redshift 2</a> it was 35%.</p>
 
 <h2 id="checks">How we tested it</h2>
 
@@ -56,13 +47,13 @@
 <p>The boxes themselves then had five limits:</p>
 
 <table class="bench-table post-table">
-  <thead><tr><th>Check at redshift 0</th><th>32³</th><th>64³</th><th>Limit</th></tr></thead>
+  <thead><tr><th>Check at redshift 0</th><th>32³</th><th>64³</th><th>128³</th><th>Limit</th></tr></thead>
   <tbody>
-    <tr><td>Energy left unexplained, relative to the kinetic energy</td><td>0.11%</td><td>0.04%</td><td>2%</td></tr>
-    <tr><td>Net momentum, relative to the sum of all momenta</td><td>5&nbsp;×&nbsp;10⁻¹⁴</td><td>5&nbsp;×&nbsp;10⁻¹⁴</td><td>10⁻⁶</td></tr>
-    <tr><td>Change of the gas mass</td><td>0</td><td>2&nbsp;×&nbsp;10⁻¹²</td><td>10⁻¹⁰</td></tr>
-    <tr><td>Clustering of all matter against the box without gas, large scales</td><td>1.0%</td><td>1.0%</td><td>2%</td></tr>
-    <tr><td>Clustering of gas against dark matter, largest scales</td><td>2.6%</td><td>1.3%</td><td>5%</td></tr>
+    <tr><td>Energy left unexplained, relative to the kinetic energy</td><td>0.11%</td><td>0.04%</td><td>0.01%</td><td>2%</td></tr>
+    <tr><td>Net momentum, relative to the sum of all momenta</td><td>5&nbsp;×&nbsp;10⁻¹⁴</td><td>5&nbsp;×&nbsp;10⁻¹⁴</td><td>4&nbsp;×&nbsp;10⁻¹⁴</td><td>10⁻⁶</td></tr>
+    <tr><td>Change of the gas mass</td><td>0</td><td>2&nbsp;×&nbsp;10⁻¹²</td><td>3&nbsp;×&nbsp;10⁻¹¹</td><td>10⁻¹⁰</td></tr>
+    <tr><td>Clustering of all matter against the box without gas, large scales</td><td>1.0%</td><td>1.0%</td><td>1.0%</td><td>2%</td></tr>
+    <tr><td>Clustering of gas against dark matter, largest scales</td><td>2.6%</td><td>1.3%</td><td>0.8%</td><td>5%</td></tr>
   </tbody>
 </table>
 
@@ -71,11 +62,11 @@
 <ul>
   <li><strong>Resolution.</strong> The gas temperatures still change with the number of cells.</li>
   <li><strong>Physics.</strong> The gas does not cool, and there are no stars, supernovae or magnetic fields in this box. The temperature of thin, cool gas is therefore not realistic.</li>
-  <li><strong>Even cells.</strong> Cells do not split or merge here yet, and by today their masses range from 0.03 to 32 times the average.</li>
+  <li><strong>Even cells.</strong> Cells do not split or merge here yet, and by today their masses range from 0.02 to 62 times the average.</li>
 </ul>
 
 <h2 id="next">Next</h2>
 
-<p>The <a href="#finer">box with 128³ gas cells</a> has to reach today. A box with <a href="openmhd-rs-dark-matter-box-2026-12-25.html">128³ dark matter particles alone</a> has already reached today. After that come cooling and star formation, which already work in our <a href="openmhd-rs-first-star-forming-galaxy-2026-12-24.html">single galaxy</a>.</p>
+<p>A box with <a href="openmhd-rs-dark-matter-box-2026-12-25.html">128³ dark matter particles alone</a> has reached today as well. The next steps are cooling and star formation, which already work in our <a href="openmhd-rs-first-star-forming-galaxy-2026-12-24.html">single galaxy</a>.</p>
 
 <p>The code, the limits and the numbers are in <a href="https://github.com/arm2arm/openmhd-rs-/pull/406">pull request 406</a>, together with a <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/cosmology/gas-box/README.md">page of results</a>.</p>
