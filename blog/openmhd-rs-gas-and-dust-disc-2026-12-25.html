@@ -258,6 +258,8 @@
 
 <p><strong>The code keeps the cells centred.</strong> Each moving point generates a three-dimensional Voronoi cell. If that point drifts more than 22.5% of a cell radius from the centre of its volume, the code steers it back. The correction reaches full strength at 27.5%. We use the radius of a sphere with the same volume. In D the median offset was 17.6% of that radius and 95% of the cells were below 23.3%. A plane that just grazes a corner can still leave a thin polygon.</p>
 
+<p><a href="../openmhd-rs/figures/disc-2026-12-25/cell.html">Move a plane through one of the cells in D</a>. We chose a cell that the middle plane barely touches. At that height the polygon covers just 3.5% of the area of a cut through the cell’s volume centroid, 0.091 H₀ higher.</p>
+
 <p>We rebuilt the outlines from the original moving points in the restart files. Across the two close-ups, all 114,465 changes of cell between neighbouring pixels had an edge in the drawing. Summing the projected dust recovered the saved mass to within 0.002% in both boxes. These checks tell us how faithfully the pictures show the simulation. The width and energy checks below test the simulation itself.</p>
 
 <h2 id="layers">How thin is the dust layer?</h2>
