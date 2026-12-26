@@ -13,6 +13,16 @@
   },
   {
    "group": "Movies",
+   "src": "img/gallery/movie-bar-black-hole-fine-hd.webp",
+   "w": 1100,
+   "h": 619,
+   "video": "openmhd-rs/movies/bar-black-hole-fine-hd.mp4",
+   "alt": "The finer pair of barred galaxies, without a black hole above and with one below, with the types of the star orbits beside them",
+   "caption": "<b>The bars with four times as many stars.</b> The black hole again makes the bar stronger and slower. <a href=\"blog/openmhd-rs-bar-black-hole-2026-12-25.html#finer\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-merger-full-hd.webp",
    "w": 1100,
    "h": 619,
