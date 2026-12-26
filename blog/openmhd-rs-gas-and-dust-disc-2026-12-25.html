@@ -132,7 +132,7 @@
 </script>
 <main id="main">
 <div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-25">25 December 2026</time> · 5 min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-25">25 December 2026</time> · 7 min read</p>
   <h1>Gas and Dust in a Disc That Stirs Itself</h1>
   <p class="meta">Dr. Arman Khalatyan · OpenMHD-RS · Planet Formation · Simulations</p>
 </div></div>
@@ -141,7 +141,7 @@
     <article class="blog-prose">
 <p>Young stars are surrounded by discs of gas and dust, the places where planets form. A heavy disc that cools becomes unstable: its own gravity pulls the gas into spiral waves. Shocks in these waves heat the gas again, and the disc finds a balance. OpenMHD-RS can now follow a small piece of such a disc, with dust that drifts through the gas.</p>
 
-<p><strong>There is no magnetic field in these simulations.</strong> They use the gas solver of the galaxy runs.</p>
+<p><strong>There is no magnetic field in these simulations.</strong> They use the gas solver of the galaxy runs. The <a href="#layers">new comparison of four grain sizes</a> shows why the width of the box matters.</p>
 
 <figure class="post-fig">
   <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/gas-dust-disc-hd.poster.webp" aria-label="Gas and dust in a cooling disc over 16 orbits, seen from above and from the side" aria-describedby="movie-caption">
@@ -226,6 +226,21 @@
   <figcaption><strong>The runs in numbers.</strong> Left: the stress, averaged over three orbits. Dotted lines show the balance, and the bars at the top mark the longer windows. Middle: the speed of sound. Right: the thickness of gas and dust in the run of the movie.</figcaption>
 </figure>
 
+<h2 id="layers">How thin is the dust layer?</h2>
+
+<p><strong>Update, 26 December.</strong> Larger grains settle into a thinner layer relative to the gas. How thin depends on how much of the disc we simulate. When we doubled the width of the box in both horizontal directions, the dust layer grew <strong>33% thicker</strong> and the gas layer 17% thicker. Both changes exceed the 15% we allowed before the runs.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-2026-12-25/layers.png"><img src="../openmhd-rs/figures/disc-2026-12-25/layers.png" width="1837" height="975" loading="lazy" alt="Four edge-on views and a graph. The dust height falls from 69% to 24% of the gas height as the grains take longer to stop. The thinnest layer is less than one cell high."></a>
+  <figcaption><strong>Four sizes of grain.</strong> The pictures show the dust seen edge-on after about 32 orbits. Each point on the right uses 51 snapshots over the last 16 orbits. The orange marks show the fit using the measured gas profile of each run.</figcaption>
+</figure>
+
+<p>Gas motions lift small grains easily. Larger grains take longer to adjust to the gas velocity, so gravity can keep them closer to the middle of the disc. To measure this effect we took the root mean square distance of the dust from the middle plane, weighting by mass, and divided it by the same height for the gas.</p>
+
+<p>We fitted one number for the mixing of dust by the gas to the three layers at least 1.5 cells high. With that number, <a href="https://arxiv.org/pdf/2503.13136#page=4">equation 12 of Rendon Restrepo and colleagues</a> gives height ratios of 72%, 56% and 45%. We measured 69%, 58% and 47%. The largest relative difference is 5.1%. This tests how well one number describes all three sizes. We used the same runs to find that number.</p>
+
+<p>The two box widths were compared over the same eight orbits with the same grains. Their stress divided by pressure agreed to 2.7%. The wide box missed a second check, with an energy discrepancy of 5.6% of the heat lost against a 5% limit. We cannot yet give a reliable thickness for a larger disc. The <a href="https://github.com/arm2arm/openmhd-rs-/tree/main/benchmarks/discs/dust-layers">measurements and checks</a> include both failures.</p>
+
 <h2 id="tests">Tests with known answers</h2>
 
 <table class="bench-table post-table">
@@ -244,7 +259,7 @@
 
 <ul>
   <li><strong>Resolution.</strong> A run with a finer mesh is still going. Until it ends, we can't say how much the numbers depend on the mesh.</li>
-  <li><strong>Thin dust layer.</strong> The dust layer is only about one cell thick, so its height is a rough value.</li>
+  <li><strong>Thin dust layer.</strong> For the largest grains the layer spans only 0.79 cells. We treat its height as an upper limit and leave it out of the fit.</li>
   <li><strong>Swings in run A.</strong> Between times 100 and 175 the stress swings strongly within each orbit. We don't know why. Both halves of the window give nearly the same mean.</li>
   <li><strong>Larger grains and magnetic fields.</strong> Grains that stop slowly need particles instead of a fluid. A magnetic field is not part of this solver.</li>
 </ul>
