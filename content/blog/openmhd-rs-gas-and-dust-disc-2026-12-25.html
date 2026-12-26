@@ -1,6 +1,6 @@
 <p>Young stars are surrounded by discs of gas and dust, the places where planets form. A heavy disc that cools becomes unstable: its own gravity pulls the gas into spiral waves. Shocks in these waves heat the gas again, and the disc finds a balance. OpenMHD-RS can now follow a small piece of such a disc, with dust that drifts through the gas.</p>
 
-<p><strong>There is no magnetic field in these simulations.</strong> They use the gas solver of the galaxy runs. The <a href="#layers">new comparison of four grain sizes</a> shows why the width of the box matters.</p>
+<p><strong>There is no magnetic field in these simulations.</strong> They use the gas solver of the galaxy runs. The <a href="#layers">new comparison of four grain sizes</a> shows why the width of the box matters. See also the <a href="#resolution">finer gas run</a> and a <a href="#vertical-equilibrium">comparison with Figure 4 of Rendon Restrepo et al.</a></p>
 
 <figure class="post-fig">
   <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/gas-dust-disc-hd.poster.webp" aria-label="Gas and dust in a cooling disc over 16 orbits, seen from above and from the side" aria-describedby="movie-caption">
@@ -81,18 +81,33 @@
   <tbody>
     <tr><td>A</td><td>10</td><td>50–100</td><td>0.082</td><td>0.100</td><td><strong>18%, fails</strong></td></tr>
     <tr><td>A, longer</td><td>10</td><td>100–200</td><td>0.103</td><td>0.100</td><td>2.7%, passes</td></tr>
+    <tr><td>B, finer</td><td>10</td><td>50–100</td><td>0.094</td><td>0.100</td><td>5.65%, passes</td></tr>
     <tr><td>C</td><td>20</td><td>50–100</td><td>0.034</td><td>0.050</td><td><strong>31%, fails</strong></td></tr>
     <tr><td>C, longer</td><td>20</td><td>100–300</td><td>0.051</td><td>0.050</td><td>2.2%, passes</td></tr>
     <tr><td>D, with dust</td><td>10</td><td>50–100</td><td>0.093</td><td>0.100</td><td>7%, no limit set</td></tr>
   </tbody>
 </table>
 
-<p style="margin-top:1.4em">The stress comes in bursts, and the first window was only 5 and 2.5 cooling times long. When run C had failed, we fixed one second window of ten cooling times, with the same limit and no third try. Both runs pass there. The energy of the gas is accounted for to better than 4% of the heat lost in every run.</p>
+<p style="margin-top:1.4em">The stress comes in bursts, and the first window was only 5 and 2.5 cooling times long. When run C had failed, we fixed one second window of ten cooling times, with the same limit and no third try. A and C both pass there. In the intervals in this table the gas energy error is less than 4% of the heat lost. The wider box below misses its energy limit.</p>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/disc-2026-12-25/curves.webp"><img src="../openmhd-rs/figures/disc-2026-12-25/curves.webp" width="1872" height="598" loading="lazy" alt="Three charts against time in orbits: stress over pressure of three runs near their dotted balance lines, the speed of sound, and the height of the gas and dust layers"></a>
+  <a class="fig-link" href="../openmhd-rs/figures/disc-2026-12-25/curves.webp"><img src="../openmhd-rs/figures/disc-2026-12-25/curves.webp" width="1872" height="598" loading="lazy" alt="Three charts against time in orbits: stress over pressure of four runs near their dotted balance lines, the speed of sound, and the height of the gas and dust layers"></a>
   <figcaption><strong>The runs in numbers.</strong> Left: the stress, averaged over three orbits. Dotted lines show the balance, and the bars at the top mark the longer windows. Middle: the speed of sound. Right: the thickness of gas and dust in the run of the movie.</figcaption>
 </figure>
+
+<h3 id="resolution">Does the finer mesh change the answer?</h3>
+
+<p><strong>Run B balances cooling, but the sound speed fails the resolution test.</strong> The finer run finished at Ωt = 100 with 529,434 cells. It starts with eight cells per initial scale height, against five in A. To compare the two grids we use the same interval from Ωt = 50 to 100. We divide the coarse mean by the fine mean and measure its distance from one.</p>
+
+<table class="bench-table post-table roadmap-tally">
+  <thead><tr><th scope="col">Quantity</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Change</th><th scope="col">Limit</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Stress / pressure</th><td>0.0823</td><td>0.0943</td><td>12.7%</td><td>15%</td></tr>
+    <tr><th scope="row">Sound speed in initial units</th><td>0.888</td><td>1.206</td><td><strong>26.4%</strong></td><td>10%</td></tr>
+  </tbody>
+</table>
+
+<p>The gas layer also thickens from 0.513 to 0.770 H₀. Its peak cell density increases from 12.1 to 17,949 in code units. A peak in one cell cannot establish that the gas has formed a resolved clump. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/discs/gravitoturbulence/README.md#resolution-at-fixed-cooling-time">archived run histories</a> include the restart and both failed short windows.</p>
 
 <h2 id="voronoi">Why do the cell edges cross bright dust lanes?</h2>
 
@@ -136,6 +151,22 @@
 
 <p>The two box widths were compared over the same eight orbits with the same grains. Their stress divided by pressure agreed to 2.7%. The wide box missed a second check, with an energy discrepancy of 5.6% of the heat lost against a 5% limit. We cannot yet give a reliable thickness for a larger disc. The <a href="https://github.com/arm2arm/openmhd-rs-/tree/main/benchmarks/discs/dust-layers">measurements and checks</a> include both failures.</p>
 
+<h2 id="vertical-equilibrium">Can we recover the published vertical profiles?</h2>
+
+<p>In a separate one-dimensional calculation we integrated the equilibrium equations in <a href="https://arxiv.org/pdf/2503.13136#page=7">Rendon Restrepo et al.</a> and compared the profiles and error maps to their <a href="https://arxiv.org/pdf/2503.13136#page=9">Figure 4</a>. Here heights use the effective gas scale H<sub>g</sub> in that model. The box lengths earlier in this article use H₀, the initial sound speed divided by Ω.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-2026-12-25/vertical-printed.png"><img src="../openmhd-rs/figures/disc-2026-12-25/vertical-printed.png" width="1748" height="2204" loading="lazy" alt="Three sets of gas density profiles on the left and three maps of the approximation error on the right, calculated using the printed equations."></a>
+  <figcaption><strong>Our reading of the printed equations.</strong> At equal effective speeds and both Q values equal to 0.05, the numerical gas density falls to half its central value at 0.155 H<sub>g</sub>. The corresponding point in the paper is near 0.244 H<sub>g</sub>. Across 13 measurable heights the median discrepancy is 25.74%.</figcaption>
+</figure>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-2026-12-25/vertical-comparison.png"><img src="../openmhd-rs/figures/disc-2026-12-25/vertical-comparison.png" width="1748" height="2204" loading="lazy" alt="The same axes and error scales with the exploratory normalisation. The profiles are broader and the errors smaller."></a>
+  <figcaption><strong>Exploratory calculation.</strong> After seeing the discrepancy we multiplied the two Q values by √(2π) and the self-gravity term in the approximate exponent by 4/π. The median height discrepancy falls to 0.38%. Across 69 colour samples the median difference in the error maps falls from 1.164 to 0.069 dex, with a maximum of 0.628 dex.</figcaption>
+</figure>
+
+<p>The two independent integrators agree. The change helps match the measured widths, but does not establish which normalisation the authors used. The <a href="https://github.com/arm2arm/openmhd-rs-/tree/main/benchmarks/discs/vertical-equilibrium">profiles, samples, limits and scripts</a> preserve both calculations. Neither comparison validates the turbulent 3D box.</p>
+
 <h2 id="tests">Tests with known answers</h2>
 
 <table class="bench-table post-table">
@@ -153,7 +184,7 @@
 <h2 id="open">What is still open</h2>
 
 <ul>
-  <li><strong>Resolution.</strong> A run with a finer mesh is still going. Until it ends, we can't say how much the numbers depend on the mesh.</li>
+  <li><strong>Resolution.</strong> The <a href="#resolution">gas sound speed</a> failed the comparison between five and eight cells per initial scale height. A finer calculation is needed to test convergence.</li>
   <li><strong>Thin dust layer.</strong> For the largest grains the layer spans only 0.79 cells. We treat its height as an upper limit and leave it out of the fit.</li>
   <li><strong>Swings in run A.</strong> Between times 100 and 175 the stress swings strongly within each orbit. We don't know why. Both halves of the window give nearly the same mean.</li>
   <li><strong>Larger grains and magnetic fields.</strong> Grains that stop slowly need particles instead of a fluid. A magnetic field is not part of this solver.</li>

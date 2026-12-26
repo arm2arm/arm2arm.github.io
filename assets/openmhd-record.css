@@ -1,0 +1,25 @@
+/* Scoped to the development, usage and disc reports. */
+.blog-prose > #december-26:first-child { margin-top: 0; }
+.blog-prose .post-table.roadmap-tally { display: table; font-variant-numeric: tabular-nums; }
+.blog-prose .roadmap-tally :is(td, th) { min-width: 0; line-height: 1.4; }
+.blog-prose .roadmap-tally [scope="row"] {
+  font: inherit; text-transform: none; letter-spacing: 0; color: var(--body);
+}
+.blog-prose .roadmap-tally tr > :not(:first-child) { text-align: right; white-space: nowrap; }
+.blog-prose .roadmap-tally tfoot :is(th, td) { font-weight: 600; color: var(--ink); }
+@media (max-width: 759px) {
+  .blog-prose .post-table.roadmap-tally :is(td, th) { padding: 8px 4px; min-width: 0; letter-spacing: 0; }
+  .blog-prose .post-table.roadmap-tally thead th { font-size: 10px; }
+  .blog-prose .post-table.usage-table :is(td, th) { padding: 8px 4px; min-width: 0; }
+}
+@media (max-width: 480px) {
+  .blog-prose .post-table.usage-agents { font-size: 12.5px; }
+  .blog-prose .post-table.usage-agents th { font-size: 10px; letter-spacing: 0; }
+  .blog-prose .usage-series.usage-two li { grid-template-columns: 11ch 1fr 6.6ch 8ch; gap: .3em; }
+}
+@media (max-width: 370px) {
+  .blog-prose .post-table.usage-agents { display: block; overflow-x: auto; }
+  .blog-prose .post-table.usage-agents :is(td, th) { padding-inline: 3px; }
+  .blog-prose .post-table.roadmap-tally :is(td, th) { padding-inline: 2px; }
+  .blog-prose .usage-series.usage-two { font-size: 11px; }
+}

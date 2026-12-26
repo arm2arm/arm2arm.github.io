@@ -1,13 +1,13 @@
 <p>We stopped a simulation running on two parallel processes, restarted it on four and got a checkpoint identical to the serial run, byte for byte. Then we asked how much energy changed when the code split or merged a gas cell without advancing time. The answer was large enough to keep the gravity test open.</p>
 
-<p>That distinction matters for OpenMHD-RS, our Rust code for following gas and magnetic fields on a moving Voronoi mesh. By 20 December, we had checked off <strong>80 of 92 core and release items</strong>. From 3 November through 24 December, Codex and Claude processed <strong>18.68 billion tokens</strong> for the project. Most of that volume came from reading familiar context again.</p>
+<p>This was the state of the moving mesh on 20 December, when 80 of 92 core items were checked. By 26 December all 92 had a recorded decision, including scoped closures with failed limits. The <a href="openmhd-rs-development-progress-report.html#december-26">latest review</a> covers the remaining 24 disc and cosmology items. The <a href="#usage">usage figures below</a> now extend to 14:00 UTC on 26 December.</p>
 
 <nav class="toc" aria-label="Report sections">
-  <div class="toc-title">20 December 2026</div>
+  <div class="toc-title">Tests on 20 December and usage through 26 December</div>
   <ol>
     <li><a href="#gravity">What happened when the mesh changed?</a></li>
     <li><a href="#experiments">What changed on the experimental branches?</a></li>
-    <li><a href="#status">Which 12 core checks remain?</a></li>
+    <li><a href="#status">Which 12 checks were open on 20 December?</a></li>
     <li><a href="#usage">How did we count the tokens?</a></li>
     <li><a href="#computing">How much computing time did it take?</a></li>
   </ol>
@@ -31,7 +31,7 @@
 
 <p><strong>Measuring magnetic divergence.</strong> In <a href="https://github.com/arm2arm/openmhd-rs-/pull/312">a separate wave test</a>, we used a common, shorter time step so we could compare 8³, 16³ and 32³ gas grids at the same four times. From 16³ to 32³, all three peak divergence errors grew in every one of the twelve settings. Even on a fixed mesh with gravity switched off, the final least-squares error rose from 3.91 × 10⁻⁷ to 6.71 × 10⁻⁷ with mixed gas steps. We can now study this error without gravity or moving cells. <a href="https://github.com/arm2arm/openmhd-rs-/blob/b2e6415137762030caead075f708f51c8dda1bcc/benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/crossed/RESOLUTION.md#measurements-on-20-december-2026">See the measurements and the failed time-step checks</a>.</p>
 
-<h2 id="status">Which 12 core checks remain?</h2>
+<h2 id="status">Which 12 checks were open on 20 December?</h2>
 
 <table class="bench-table post-table usage-table">
   <caption>Core solver and release milestones on 20 December</caption>
@@ -56,24 +56,25 @@
   <li><strong>Release.</strong> Complete the reproducible archive and check the release tag and notices against the files we distribute.</li>
 </ul>
 
-<p>The next tests will compare the gas forces with an independent reference and shorten the time steps on a fixed grid to isolate the magnetic error. A full 64³ gas plus 64³ dark matter calculation of cosmological collapse still needs validation.</p>
+<p>At that point the team planned force and time-step comparisons. Since then the separate moving gas and dark matter solver has reached redshift zero at <a href="openmhd-rs-gas-and-dark-matter-box-2026-12-24.html">32³, 64³ and 128³</a>. Gas temperature still depends on resolution.</p>
 
-<h2 id="usage">Where did 18.68 billion tokens go?</h2>
+<h2 id="usage">Where did 19.32 billion tokens go?</h2>
 
-<p><em>Updated on 25 December 2026.</em> The first version of this post counted 15.44 billion tokens through 20 December. That was Codex alone. This count runs from 3 November through 24 December and adds Claude Code, which has done most of the work since 22 December. Together they processed <strong>18,681,793,879 tokens</strong> in 107,214 model responses.</p>
+<p>We counted 110,367 responses in the project’s local logs. The original report covered Codex through 20 December, or 15.44 billion tokens. Adding Claude and extending the count through 24 December brought it to 18.68 billion. The latest count adds another 636,692,807 tokens through 14:00 UTC on 26 December.</p>
 
 <table class="bench-table post-table usage-table usage-agents">
-  <caption>Tokens processed for the project, 3 November to 24 December 2026</caption>
-  <thead><tr><th scope="col">Category</th><th scope="col">Codex</th><th scope="col">Claude</th><th scope="col">Both</th></tr></thead>
+  <caption>Local usage counters from 3 November to 14:00 UTC on 26 December 2026</caption>
+  <thead><tr><th scope="col">Counter</th><th scope="col">Codex</th><th scope="col">Claude</th><th scope="col">Both</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Cached input</th><td>16,709,832,712</td><td>1,659,440,490</td><td>18,369,273,202</td></tr>
-    <tr><th scope="row">Uncached input</th><td>222,376,534</td><td>34,868,082</td><td>257,244,616</td></tr>
-    <tr><th scope="row">Generated output</th><td>47,082,172</td><td>8,193,889</td><td>55,276,061</td></tr>
+    <tr><th scope="row">Responses</th><td>102,014</td><td>8,353</td><td>110,367</td></tr>
+    <tr><th scope="row">Cached input</th><td>16,870,302,521</td><td>2,122,157,477</td><td>18,992,459,998</td></tr>
+    <tr><th scope="row">Uncached input</th><td>224,106,129</td><td>43,798,513</td><td>267,904,642</td></tr>
+    <tr><th scope="row">Generated output</th><td>47,494,822</td><td>10,627,224</td><td>58,122,046</td></tr>
   </tbody>
-  <tfoot><tr><th scope="row">Total</th><td>16,979,291,418</td><td>1,702,502,461</td><td>18,681,793,879</td></tr></tfoot>
+  <tfoot><tr><th scope="row">Total tokens</th><td>17,141,903,472</td><td>2,176,583,214</td><td>19,318,486,686</td></tr></tfoot>
 </table>
 
-<p>The models read <strong>98.62% of their input</strong> from a cache. An agent sends its context again with every step, so one long working session counts the same text many times. Without cached input, <strong>312,520,677 tokens</strong> remain. The models wrote 55 million of them.</p>
+<p>The models read <strong>98.61% of input</strong> from a cache. Long working sessions send the same context many times. Excluding cached reads leaves 326,026,688 tokens. Of these, the models wrote 58,122,046. The logs identify the model for 66,512 responses.</p>
 
 <figure class="post-fig usage-chart" aria-labelledby="usage-title">
   <strong id="usage-title">Tokens processed each week, in billions</strong>
@@ -86,14 +87,14 @@
     <li><span>1–7 Dec</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:66.007%"></span><span class="claude" style="width:2.787%"></span></span><span>3.75</span><span>0.16</span></li>
     <li><span>8–14 Dec</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:59.050%"></span><span class="claude" style="width:6.959%"></span></span><span>3.35</span><span>0.40</span></li>
     <li><span>15–21 Dec</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:99.493%"></span><span class="claude" style="width:0.507%"></span></span><span>5.65</span><span>0.03</span></li>
-    <li><span>22–24 Dec *</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:0.476%"></span><span class="claude" style="width:8.539%"></span></span><span>0.03</span><span>0.49</span></li>
+    <li><span>22–26 Dec *</span><span class="usage-track" aria-hidden="true"><span class="codex" style="width:3.338%"></span><span class="claude" style="width:16.885%"></span></span><span>0.19</span><span>0.96</span></li>
     <li><span>Undated †</span><span class="usage-track" aria-hidden="true"><span class="claude" style="width:7.195%"></span></span><span>–</span><span>0.41</span></li>
   </ol>
-  <figcaption>Bars include cached input, uncached input and output. * Three days. † Some Claude logs from before 28 November were deleted before this count. We know their sum, 0.41 billion, from a count made on 28 November, but not how it divides between the weeks. <a href="../openmhd-rs/figures/december-2026/usage-2026-12-24.csv" download>Download the daily totals (CSV)</a>.</figcaption>
+  <figcaption>Bars include cached input, uncached input and output. * The last interval ends at 14:00 UTC on 26 December. † Some Claude logs from before 28 November were deleted before this count. We know their sum, 0.41 billion, from a count made on 28 November, but not how it divides between the weeks. <a href="../openmhd-rs/figures/december-2026/usage-2026-12-26.csv" download>Download the daily totals (CSV)</a>.</figcaption>
 </figure>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/december-2026/tokens-per-day.webp"><img src="../openmhd-rs/figures/december-2026/tokens-per-day.webp" width="1800" height="1290" loading="lazy" alt="Bars of tokens processed and written per day by Codex and Claude, and the running total of 18.7 billion tokens"></a>
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/tokens-per-day.webp"><img src="../openmhd-rs/figures/december-2026/tokens-per-day.webp" width="1800" height="1290" loading="lazy" alt="Bars of tokens processed and written per day by Codex and Claude, and the running total of 19.32 billion tokens"></a>
   <figcaption><strong>The same tokens day by day.</strong> The busiest day was 20 December with 2.0 billion. The models wrote most on 22 November, 7.7 million tokens. The 0.41 billion tokens from deleted Claude logs are missing from the bars and enter the total on 28 November.</figcaption>
 </figure>
 
@@ -101,23 +102,23 @@
 
 <h2 id="computing">How much computing time did it take?</h2>
 
-<p>The simulations and tests of the same weeks used about <strong>82,600 core-hours</strong>. We counted reserved cores multiplied by running time, without the time in which the language models worked. About 80% of it fell in 14–24 December, when the three-dimensional waves, cosmological boxes and galaxies ran on two clusters.</p>
+<p>The latest accounting export covers 3 November through the <strong>morning of 25 December</strong>. It totals about <strong>88,400 core-hours</strong>, measured as reserved cores multiplied by running time. About 82% fell on or after 14 December. The last day is partial. Later simulations, CI checks and language-model inference are outside this count.</p>
 
 <figure class="post-fig">
-  <a class="fig-link" href="../openmhd-rs/figures/december-2026/computing-time.webp"><img src="../openmhd-rs/figures/december-2026/computing-time.webp" width="1800" height="1080" loading="lazy" alt="Bars of core-hours per day on two clusters, REANA and GitHub, and the running total of about 83,000 core-hours"></a>
-  <figcaption><strong>Computing time per day and in total, 3 November to 24 December 2026.</strong> The busiest day was 24 December with 14,800 core-hours. <a href="../openmhd-rs/figures/december-2026/computing-time-2026-12-24.csv" download>Download the daily values (CSV)</a>.</figcaption>
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/computing-time.webp"><img src="../openmhd-rs/figures/december-2026/computing-time.webp" width="1800" height="1080" loading="lazy" alt="Bars of core-hours per day on two clusters, REANA and GitHub, and the running total of about 88,400 core-hours"></a>
+  <figcaption><strong>Computing time per day and in total.</strong> The accounting ends before the token record. <a href="../openmhd-rs/figures/december-2026/computing-time-2026-12-25.csv" download>Download the daily values (CSV)</a>.</figcaption>
 </figure>
 
 <table class="bench-table post-table usage-table">
-  <caption>Core-hours, 3 November to 24 December 2026</caption>
+  <caption>Estimated core-hours through the morning of 25 December 2026</caption>
   <thead><tr><th scope="col">System</th><th scope="col">Source</th><th scope="col">Core-hours</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Cluster nnewl4</th><td>Slurm accounting</td><td>56,700</td></tr>
-    <tr><th scope="row">Cluster nnewl2</th><td>Scheduler log, from 3 December</td><td>14,200</td></tr>
+    <tr><th scope="row">Cluster nnewl4</th><td>Slurm accounting</td><td>62,200</td></tr>
+    <tr><th scope="row">Cluster nnewl2</th><td>Scheduler log, from 3 December</td><td>14,400</td></tr>
     <tr><th scope="row">REANA</th><td>Running time and requested cores</td><td>7,200</td></tr>
-    <tr><th scope="row">GitHub tests</th><td>Estimate from up to 12 runs per day</td><td>4,500</td></tr>
+    <tr><th scope="row">GitHub tests</th><td>Estimate from up to 12 runs per day</td><td>4,600</td></tr>
   </tbody>
-  <tfoot><tr><th scope="row">Total</th><td></td><td>82,600</td></tr></tfoot>
+  <tfoot><tr><th scope="row">Total</th><td></td><td>88,400</td></tr></tfoot>
 </table>
 
 <p>Reserved cores are not always busy. Finished jobs on nnewl4 recorded about 51% of their reserved time as CPU work. The count leaves out work on a laptop, 373 REANA workflows that were stuck and then stopped, and a few early REANA runs without a recorded core count. The <a href="../openmhd-rs/knowledge-graph/">knowledge graph</a> has interactive versions of both timelines.</p>

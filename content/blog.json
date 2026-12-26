@@ -58,30 +58,35 @@
   {
    "slug": "openmhd-rs-development-progress-report",
    "date": "2026-12-11",
-   "updated": "2026-12-22",
+   "updated": "2026-12-26",
    "title": "OpenMHD-RS Development Progress Report",
-   "subtitle": "Moving gas cells, self-gravity and the tests behind a 3D simulation",
-   "summary": "Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.",
+   "subtitle": "How far the magnetic solver, discs and cosmological boxes have come",
+   "summary": "All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.",
    "tags": [
     "Computational Astrophysics",
     "Simulations",
     "OpenMHD-RS"
+   ],
+   "css": [
+    "assets/openmhd-record.css"
    ]
   },
   {
    "slug": "openmhd-rs-usage-and-validation-2026-12-20",
    "date": "2026-12-20",
-   "title": "OpenMHD-RS after 18.68 billion tokens",
-   "subtitle": "What the moving mesh can reproduce and where it still loses accuracy",
-   "summary": "Two runs finished with identical checkpoints, yet changing the gas cells shifted the gravitational energy. A look at the 12 remaining core checks and how much of the project's AI usage came from reusing context.",
+   "title": "OpenMHD-RS after 19.32 billion tokens",
+   "subtitle": "What the counters include and which scientific checks still fail",
+   "summary": "The project used 19.32 billion tokens through 26 December. Cached reads account for 98.61% of input. The table separates generated output from repeated context and gives the computing-time cutoff.",
    "tags": [
     "OpenMHD-RS",
     "Computational Astrophysics",
     "Artificial Intelligence"
    ],
    "css": [
-    "assets/openmhd-usage-2.css"
-   ]
+    "assets/openmhd-usage-2.css",
+    "assets/openmhd-record.css"
+   ],
+   "updated": "2026-12-26"
   },
   {
    "slug": "openmhd-rs-cosmic-web-voronoi-2026-12-22",
@@ -173,8 +178,10 @@
     "Simulations"
    ],
    "css": [
-    "assets/katex/katex.min.css"
-   ]
+    "assets/katex/katex.min.css",
+    "assets/openmhd-record.css"
+   ],
+   "updated": "2026-12-26"
   },
   {
    "slug": "openmhd-rs-galaxy-black-hole-2026-12-25",
