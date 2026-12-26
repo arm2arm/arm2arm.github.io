@@ -131,7 +131,7 @@
 </script>
 <main id="main">
 <div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-25">25 December 2026</time> · 3 min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-25">25 December 2026</time> · 4 min read</p>
   <h1>A Black Hole Makes a Galaxy&#x27;s Bar Stronger and Slower</h1>
   <p class="meta">Dr. Arman Khalatyan · OpenMHD-RS · Galaxies · Simulations</p>
 </div></div>
@@ -185,6 +185,17 @@
   <li><strong>Irregular:</strong> no fixed frequency. The program does not find all of them, so this share is a lower limit.</li>
 </ul>
 
+<h2 id="finer">The same with four times as many stars</h2>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/bar-black-hole-fine-hd.poster.webp" aria-label="The finer pair of barred galaxies: without a black hole in the upper row and with one in the lower row, with the types of the star orbits beside them" aria-describedby="fine-caption">
+    <source src="../openmhd-rs/movies/bar-black-hole-fine-hd.mp4" type="video/mp4">
+  </video>
+  <figcaption id="fine-caption"><strong>A finer pair.</strong> 320,000 disk particles in each galaxy instead of 80,000, over the same 3 billion years. <a href="../openmhd-rs/movies/bar-black-hole-fine-hd.mp4">Open the movie</a></figcaption>
+</figure>
+
+<p>We repeated one pair with four times as many particles. <strong>The main changes point the same way.</strong> With a black hole the bar is stronger (0.38 instead of 0.34) and turns more slowly (22 instead of 27 km/s per kpc). 11.3% of the stars run along the bar instead of 6.8%. The strength changes less than in the coarse pairs, and the share of box orbits hardly changes. A single pair cannot show the natural scatter.</p>
+
 <h2 id="why">Why would a black hole matter?</h2>
 
 <p>Its own pull is far too weak. It starts with 10 million solar masses, only 0.02% of the mass of the disk. The influence must come through the gas: the black hole swallows a little gas, heats the rest around it and opens a hollow in the middle of the galaxy. These galaxies also form 37% fewer new stars. We have not yet shown how this makes the bar stronger and slower.</p>
@@ -192,7 +203,7 @@
 <h2 id="care">Treat this with care</h2>
 
 <ul>
-  <li><strong>Coarse galaxies.</strong> Each disk has 80,000 star particles. A finer pair is running, and it may change the numbers.</li>
+  <li><strong>Coarse galaxies.</strong> The three pairs have 80,000 star particles in each disk. The finer pair shows the same direction, but the size of the changes still depends on the resolution.</li>
   <li><strong>One case.</strong> We tried one mass of the black hole, one galaxy and one recipe for the heat.</li>
   <li><strong>No magnetic field.</strong> The runs also have no winds that blow gas out of the galaxy.</li>
 </ul>
