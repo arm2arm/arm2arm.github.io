@@ -4,7 +4,7 @@
   <link href="https://arm2arm.github.io/blog/"/>
   <link rel="self" href="https://arm2arm.github.io/blog/feed.xml"/>
   <id>https://arm2arm.github.io/blog/</id>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author><name>Dr. Arman Khalatyan</name></author>
   <entry>
     <title>Two Million Dark Matter Particles Reach Today</title>
@@ -17,7 +17,7 @@
     <title>Gas and Dust in a Disc That Stirs Itself</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-gas-and-dust-disc-2026-12-25.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-gas-and-dust-disc-2026-12-25.html</id>
-    <updated>2026-12-25T00:00:00Z</updated>
+    <updated>2026-12-26T00:00:00Z</updated>
     <summary>A piece of a heavy disc around a young star cools, breaks up into spiral waves and heats itself again, while dust gathers in the waves. With a movie, the equations, tests with known answers, and the balance check that failed at first and passes over a longer time.</summary>
   </entry>
   <entry>
@@ -70,18 +70,18 @@
     <summary>A single pass of mesh regularization halved the estimated density peak in a dark matter filament. Compare four views of the same snapshot and see how the latest gravity, magnetic field and MPI restart tests fared.</summary>
   </entry>
   <entry>
-    <title>OpenMHD-RS after 18.68 billion tokens</title>
+    <title>OpenMHD-RS after 19.32 billion tokens</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-usage-and-validation-2026-12-20.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-usage-and-validation-2026-12-20.html</id>
-    <updated>2026-12-20T00:00:00Z</updated>
-    <summary>Two runs finished with identical checkpoints, yet changing the gas cells shifted the gravitational energy. A look at the 12 remaining core checks and how much of the project's AI usage came from reusing context.</summary>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>The project used 19.32 billion tokens through 26 December. Cached reads account for 98.61% of input. The table separates generated output from repeated context and gives the computing-time cutoff.</summary>
   </entry>
   <entry>
     <title>OpenMHD-RS Development Progress Report</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html</id>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <summary>Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.</summary>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.</summary>
   </entry>
   <entry>
     <title>An interactive 3D galaxy merger</title>

@@ -71,7 +71,9 @@ def openmhd_summary():
         sys.exit('OpenMHD-RS graph history differs from the public snapshot')
     methods = sum(work['kind'] == 'named' for work in snapshot['works'])
     core = [snapshot['roadmap']['M%d' % i] for i in range(6)]
+    stages = snapshot['roadmap'].values()
     return dict(cited=len(snapshot['works']) - methods, methods=methods,
+                roadmap_done=sum(m['done'] for m in stages), roadmap_total=sum(m['total'] for m in stages),
                 components=len(snapshot['components']), commits=snapshot['nCommits'],
                 lines=sum(snapshot['loc'][-1]), accepted=sum(e[1] == 'accept' for e in snapshot['events']),
                 done=sum(m['done'] for m in core), total=sum(m['total'] for m in core),
@@ -127,9 +129,9 @@ PROJECTS = [
                'based on Springel, Mayer &amp; Pakmor (2026). The <b>interactive knowledge graph</b> connects '
                '{cited} cited works and {methods} named methods to {components} project components. '
                'The <b>development report</b> '
-               'covers the earlier work on gas refinement, 3D magnetic tests and a flat disk encounter.').format_map(OPENMHD),
+               'tracks {roadmap_done} of {roadmap_total} items and the limits of the latest magnetic and disc tests.').format_map(OPENMHD),
          meta=('{commits:,} commits · public snapshot {date:%d %b %Y} · '
-               '{done} of {total} core checks complete').format_map(OPENMHD),
+               '{done} of {total} core and release decisions closed').format_map(OPENMHD),
          details='openmhd_deepdive.html'),
 ]
 

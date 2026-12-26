@@ -40,17 +40,18 @@
 })();
 </script>
 <title>OpenMHD-RS Development Progress Report — Dr. Arman Khalatyan</title>
-<meta name="description" content="Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.">
+<meta name="description" content="All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.">
 <link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Dr. Arman Khalatyan">
 <meta property="og:title" content="OpenMHD-RS Development Progress Report — Dr. Arman Khalatyan">
-<meta property="og:description" content="Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.">
+<meta property="og:description" content="All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.">
 <meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html">
 <meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "Explore the research behind OpenMHD-RS in the interactive knowledge graph. See why an MPI restart can reproduce the gas motion while a magnetic wave still loses accuracy, and watch two galaxies merge over 10 billion years.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"], "dateModified": "2026-12-22"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"], "dateModified": "2026-12-26"}</script>
+<link rel="stylesheet" href="../assets/openmhd-record.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -131,13 +132,59 @@
 </script>
 <main id="main">
 <div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · Updated <time datetime="2026-12-22">22 December 2026</time> · 18 min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · Updated <time datetime="2026-12-26">26 December 2026</time> · 21 min read</p>
   <h1>OpenMHD-RS Development Progress Report</h1>
   <p class="meta">Dr. Arman Khalatyan · Computational Astrophysics · Simulations · OpenMHD-RS</p>
 </div></div>
 <section class="section">
   <div class="wrap">
     <article class="blog-prose">
+<h2 id="december-26">26 December · Which milestones are complete?</h2>
+
+<p><strong>118 of 142 items are checked, up 17 since the previous snapshot.</strong> The core solver and release account for 92 decisions. A decision can close with a failed test on record. Of the 24 open items, 11 concern discs and 13 concern cosmology. Each item counts once, regardless of the amount of work it needs.</p>
+
+<p><a href="../openmhd-rs/knowledge-graph/#results">Explore the graph</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/DEVELOPMENT_STATUS.md">Read the development review</a> · <a href="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/paper/final/main.pdf">Download the paper draft</a> · <a href="openmhd-rs-usage-and-validation-2026-12-20.html#usage">See the usage counters</a></p>
+
+<table class="bench-table post-table roadmap-tally">
+  <caption>Roadmap on 26 December 2026, with changes since 25 December.</caption>
+  <thead><tr><th scope="col">Milestone</th><th scope="col">Checked</th><th scope="col">Open</th><th scope="col">Change</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">M0 · Equations and method</th><td>7/7</td><td>0</td><td>0</td></tr>
+    <tr><th scope="row">M1 · Serial reference</th><td>9/9</td><td>0</td><td>0</td></tr>
+    <tr><th scope="row">M2 · Moving 3D MHD</th><td>39/39</td><td>0</td><td>+3</td></tr>
+    <tr><th scope="row">M3 · MPI and Rayon</th><td>16/16</td><td>0</td><td>+1</td></tr>
+    <tr><th scope="row">M4 · Refinement, clocks and gravity</th><td>15/15</td><td>0</td><td>+2</td></tr>
+    <tr><th scope="row">M5 · Scientific release</th><td>6/6</td><td>0</td><td>+2</td></tr>
+    <tr><th scope="row">M6a · Thin magnetic discs</th><td>5/10</td><td>5</td><td>+5</td></tr>
+    <tr><th scope="row">M6b · Stratified gas and dust</th><td>4/10</td><td>6</td><td>+4</td></tr>
+    <tr><th scope="row">C1 · Dark matter</th><td>4/10</td><td>6</td><td>0</td></tr>
+    <tr><th scope="row">C2 · Cosmological gas and MHD</th><td>13/18</td><td>5</td><td>0</td></tr>
+    <tr><th scope="row">C3 · Galaxy formation</th><td>0/2</td><td>2</td><td>0</td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">All milestones</th><td>118/142</td><td>24</td><td>+17</td></tr></tfoot>
+</table>
+
+<p><strong>Moving magnetic fields.</strong> After a full period at 64³, all twelve prescribed Alfvén waves have field errors between 0.17% and 1.96%. Eight families fail the stricter raw divergence trend. An evolving gauge, a stronger wave on cells following the flow and higher-density collapse still have failed limits. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/M5_RELEASE.md">scientific release</a> preserves eleven benchmark families and their original verdicts.</p>
+
+<h3 id="magnetic-transport">The channel grows, but how much angular momentum does it carry?</h3>
+
+<p>We coupled a magnetic field to self-gravity and cooling on a regular shearing lattice. Gas crossing a radial wall reappears shifted along the orbit. The other directions repeat. The box has no vertical tide or dust. The linear magnetorotational instability grows at 0.7480 Ω, within 0.27% of the analytic 0.7500 Ω. A channel that varies only with height cannot tell us whether three-dimensional motions keep carrying angular momentum outwards.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/december-2026/mri-transport.png"><img src="../openmhd-rs/figures/december-2026/mri-transport.png" width="1980" height="1344" loading="lazy" alt="The initial channel loses symmetry. Pressure drops while the two finer magnetic runs maintain more stress than the two coarse runs."></a>
+  <figcaption>Two grids, two initial perturbations on each, and a control without a field. In the four intervals from Ωt = 20 to 60 all magnetic cases transport angular momentum outwards. The pressure falls by a factor of four to five between the two halves of this window.</figcaption>
+</figure>
+
+<p><strong>The <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/discs/magnetic-disc/SATURATION.md">saturation test fails</a>.</strong> Averaged over the two seeds, refining the grid increases the magnetic fluctuation energy by a factor of 2.065 and the stress divided by pressure by 2.534. Both ratios exceed the limit of two. Both fine runs exceed the energy residual limit as well. We cannot assign a converged transport coefficient to this disc.</p>
+
+<p><strong>Gas and dust.</strong> The <a href="openmhd-rs-gas-and-dust-disc-2026-12-25.html#resolution">finer gas run</a> meets its cooling balance, yet the sound-speed comparison fails. In the <a href="openmhd-rs-gas-and-dust-disc-2026-12-25.html#layers">wider dust box</a> the gas and dust heights increase by 17.2% and 32.6%. The limit was 15% for each.</p>
+
+<p><strong>Galaxies and expanding boxes.</strong> The <a href="openmhd-rs-gas-and-dark-matter-box-2026-12-24.html">gas and dark matter boxes</a> reached redshift zero at 32³, 64³ and 128³. All five endpoint checks pass at each size, but temperatures still depend on resolution. Star formation works in the separate galaxy experiments. Adding it and magnetic fields to the expanding volume remains open.</p>
+
+<p><strong>Scaling.</strong> Going from one to 96 MPI processes speeds up the nonmagnetic gas box by a factor of 64, the merger by 27 and the dusty disc by 34. Each magnetic process still holds the full cell state and measures.</p>
+
+<h2 id="earlier-reports">Earlier reports</h2>
+
 <p><strong>22 December 2026</strong> · <a href="openmhd-rs-cosmic-web-voronoi-2026-12-22.html">Compare the original and regularized Voronoi grids in the 128³ dark matter run</a>.</p>
 
 <p><strong>20 December 2026</strong> · <a href="openmhd-rs-usage-and-validation-2026-12-20.html">Read the solver results and the project’s token usage report</a>.</p>
@@ -160,6 +207,7 @@
 <nav class="toc" aria-label="Report sections">
   <div class="toc-title">In this report</div>
   <ol>
+    <li><a href="#december-26">The 26 December roadmap and magnetic transport</a></li>
     <li><a href="#december-16">What changed on 16 December</a></li>
     <li><a href="#gas-box">What refinement changed</a></li>
     <li><a href="#mhd-recovery">Six 3D magnetic tests recovered</a></li>
@@ -217,7 +265,7 @@
 <p>In the <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/tests/reference/m2c_oblique_wave/b01-errors-w92-20261216/README.md">deforming mesh test</a>, the constant gauge and mean magnetic field passed their checks in all three reference frames through window 92 of 128. Yet at that point the magnetic errors on the 8³ mesh were 68.84% of the standing wave amplitude and 68.71% of the travelling wave amplitude. Preserving a mean field leaves room for large errors in the wave itself.</p>
 
 <figure class="post-fig">
-  <video controls playsinline muted preload="none" width="1280" height="720" poster="../openmhd-rs/knowledge-graph/evolution-preview.jpg" aria-label="The development of OpenMHD-RS and its literature from 3 November to 25 December 2026">
+  <video controls playsinline muted preload="none" width="1280" height="720" poster="../openmhd-rs/knowledge-graph/evolution-preview.jpg" aria-label="The development of OpenMHD-RS and its literature from 3 November to 26 December 2026">
     <source src="../openmhd-rs/knowledge-graph/knowledge_graph_evolution.mp4" type="video/mp4">
   </video>
   <figcaption>Each frame advances six hours through the development history. In the <a href="../openmhd-rs/knowledge-graph/">interactive graph</a>, select a paper to see where the code cites it, or use the slider to revisit an earlier date. The <a href="../openmhd-rs/knowledge-graph/#results">roadmap</a> shows the latest snapshot.</figcaption>
@@ -344,7 +392,7 @@
 
 
 <h2 id="evidence">The knowledge graph and next tests</h2>
-<p>The <a href="../openmhd-rs/knowledge-graph/">interactive knowledge graph</a> follows 81 cited works and ten named methods across 47 components. Move the time slider to see when the gravity, mesh and parallel methods entered the code. A star on the <a href="../openmhd-rs/knowledge-graph/#map-h">implementation map</a> marks a recorded acceptance decision with a specific scope.</p>
+<p>The <a href="../openmhd-rs/knowledge-graph/">interactive knowledge graph</a> follows 105 cited works and ten named methods across 54 components. Move the time slider to see when the gravity, mesh and parallel methods entered the code. A star on the <a href="../openmhd-rs/knowledge-graph/#map-h">implementation map</a> marks a recorded acceptance decision with a specific scope.</p>
 
 <p>The <a href="https://github.com/arm2arm/openmhd-rs-/blob/06e7300112cfc8618f83dab0951f4be5394245b8/docs/DEVELOPMENT_STATUS.md">public source snapshot</a> at <code>06e7300112</code> on 16 December contains 2,657 commits and 138,694 lines of Rust. The history replay reproduced all 2,921 selected text files byte for byte. The graph links directly to the source files at that revision.</p>
 
