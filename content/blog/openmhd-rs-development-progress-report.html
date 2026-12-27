@@ -2,6 +2,10 @@
 
 <p>In a matched pair of isolated discs, the mean outward rate at 1 kpc is 0.200 versus 0.0084 solar masses per year. Returning gas dominates both estimates. The <a href="openmhd-rs-winds-hubble-dust-2026-12-27.html">movies and measurements</a> follow the stars, gas and dust, including a comparison with NGC 3184. A separate expanding-box experiment passes 25 short source checks on prepared gas. The resolved cosmological galaxy comparison remains open.</p>
 
+<h3 id="architecture">Which solver made the galaxy?</h3>
+
+<p>The stellar-wind calculations use the galaxy code’s own gas solver. The magnetic experiments take a separate path. <a href="openmhd-rs-software-architecture-2026-12-27.html">Inside OpenMHD-RS</a> follows both through the code, with an <a href="../openmhd-rs/architecture/index.html">interactive map of all 14 Rust packages</a> and a <a href="../openmhd-rs/architecture/architecture.pdf">12-page PDF</a>.</p>
+
 <h2 id="december-26">26 December · Which milestones are complete?</h2>
 
 <p><strong>118 of 142 items are checked, up 17 since the previous snapshot.</strong> The core solver and release account for 92 decisions. A decision can close with a failed test on record. Of the 24 open items, 11 concern discs and 13 concern cosmology. Each item counts once, regardless of the amount of work it needs.</p>

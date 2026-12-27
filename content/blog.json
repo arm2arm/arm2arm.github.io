@@ -208,6 +208,21 @@
    ]
   },
   {
+   "slug": "openmhd-rs-software-architecture-2026-12-27",
+   "date": "2026-12-27",
+   "title": "Inside OpenMHD-RS, from a moving face to a galaxy",
+   "subtitle": "An interactive guide to the Rust modules, numerical solvers and parallel workflows",
+   "summary": "Follow one magnetic update across a moving cell face, see which solver builds a galaxy, and explore all 14 Rust packages in an interactive source map.",
+   "tags": [
+    "OpenMHD-RS",
+    "Computational astrophysics",
+    "Rust"
+   ],
+   "css": [
+    "assets/openmhd-architecture.css"
+   ]
+  },
+  {
    "slug": "openmhd-rs-winds-hubble-dust-2026-12-27",
    "date": "2026-12-27",
    "title": "A barred galaxy seen through its own dust",

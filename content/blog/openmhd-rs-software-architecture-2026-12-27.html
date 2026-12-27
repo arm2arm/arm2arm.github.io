@@ -1,0 +1,68 @@
+<p>Which part of OpenMHD-RS made the <a href="openmhd-rs-winds-hubble-dust-2026-12-27.html">images of a dusty barred galaxy</a>? The obvious place to look might be the magnetic solver. In fact, those calculations used a different gas solver, with its own moving mesh. The distinction matters when we ask what a simulation tells us about magnetic fields.</p>
+
+<p>We mapped the code at <a href="https://github.com/arm2arm/openmhd-rs-/tree/48d2cd14947e437cdcbb8f5066093c63f623e497">revision 48d2cd14</a>. Three application packages and eleven library packages cover experiments from the advection of a single magnetic loop to interacting galaxies. One application, <code>openmhd-mpi</code>, also exports a library.</p>
+
+<div class="architecture-links">
+  <a href="../openmhd-rs/architecture/index.html"><strong>Explore the source map</strong></a>
+  <a href="../openmhd-rs/architecture/architecture.pdf">Read the 12-page PDF</a>
+  <a href="#modules">Find a module</a>
+</div>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/architecture.svg"><img src="../openmhd-rs/architecture/architecture.svg" width="1600" height="1100" alt="The field-loop, openmhd and openmhd-mpi programs above the magnetic, gravity and galaxy libraries, with a separate row for the research workflow."></a>
+  <figcaption><strong>Where a calculation starts.</strong> The blue-grey arrows point from a package to selected libraries it uses. Orange marks example programs and the path from an experiment to its published results. Select any diagram to open the full-size vector image.</figcaption>
+</figure>
+
+<h2 id="magnetic">One face shared by two cells</h2>
+
+<p>Imagine two neighbouring gas cells in a periodic box. Their common face moves as the mesh changes. To find the mass that crosses it, we need the speed of the gas relative to that face. A uniform translation of the gas and the mesh together should leave the exchange unchanged.</p>
+
+<p>The <a href="https://github.com/arm2arm/openmhd-rs-/tree/48d2cd14947e437cdcbb8f5066093c63f623e497/crates/moving-mesh/src/three_d"><code>moving-mesh</code> library</a> supplies the three-dimensional geometry. The magnetic solver reconstructs a fluid state on either side of the face. A Riemann solver in <code>mhd-core</code> estimates a single flux for the pair. Each conservative transfer leaves one cell and enters the other with the opposite sign.</p>
+
+<p>The magnetic update has a second job. It advances the vector potential <i>A</i>, then recovers the field <i>B</i> from its discrete curl and the mean field threading the periodic box. The numerical curl depends on the mesh. We check the resulting divergence independently with a cell-centred least-squares estimate and two face estimates, one using arithmetic means and one using limited reconstruction. Those measurements can disagree.</p>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/mhd.svg"><img src="../openmhd-rs/architecture/mhd.svg" width="1600" height="1100" loading="lazy" alt="Four magnetic solver paths, from prescribed transport and planar flow to the 2.5D reference and the three-dimensional predictor and corrector."></a>
+  <figcaption><strong>Four ways to follow a field.</strong> In the first row the velocity is prescribed. In the last, <a href="https://github.com/arm2arm/openmhd-rs-/blob/48d2cd14947e437cdcbb8f5066093c63f623e497/crates/mhd-vector-pot/src/moving3.rs"><code>PeriodicMhd3</code></a> evolves the gas and vector potential together. The 2.5D reference retains three field components on a two-dimensional mesh.</figcaption>
+</figure>
+
+<h2 id="galaxies">Where the galaxy code takes a different path</h2>
+
+<p>In an isolated galaxy the gas, dark matter and stars all contribute to the gravitational pull. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/48d2cd14947e437cdcbb8f5066093c63f623e497/crates/galaxy-sim/src/system.rs"><code>galaxy-sim</code> integrator</a> applies a half-step gravitational kick, advances the gas and particles, updates any active sources, then recomputes gravity for the closing kick. Its gas and Voronoi modules handle the flow. The <code>galaxy-ism</code> library supplies cooling, star formation and feedback.</p>
+
+<p>To find the tree that computes the isolated galaxy’s gravity, look in <code>cosmology</code>. The package named <code>gravity</code> supplies a separate reference for softened gravitational forces. In an expanding periodic box, the cosmology code can combine a Fourier mesh for long-range gravity with a tree for the short-range force.</p>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/gravity.svg"><img src="../openmhd-rs/architecture/gravity.svg" width="1600" height="1100" loading="lazy" alt="Separate time integration paths for an isolated galaxy, collisionless matter in a periodic box, expanding nonmagnetic gas and disc experiments."></a>
+  <figcaption><strong>Different questions need different drivers.</strong> The galaxy and cosmic gas drivers in the first and third rows use nonmagnetic gas. Magnetic shear and coupled gas experiments have their own entry points. A successful galaxy calculation alone cannot validate magnetic evolution in a cosmological volume.</figcaption>
+</figure>
+
+<h2 id="parallel">One calculation or many?</h2>
+
+<p>For a resolution study we can run each grid size as an independent workflow on REANA. Within one simulation, MPI ranks can divide the calculation among processes. Each rank can then assign work to a pool of Rayon threads. These choices affect memory in different ways. Some magnetic drivers still keep a copy of the full state on each rank, even when they divide the face calculations.</p>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/execution.svg"><img src="../openmhd-rs/architecture/execution.svg" width="1600" height="1100" loading="lazy" alt="REANA schedules cases, MPI and Rayon divide work within a case, and independent readers compare output with reference data."></a>
+  <figcaption><strong>From input to evidence.</strong> The separate <a href="https://github.com/arm2arm/openmhd-rs-/blob/48d2cd14947e437cdcbb8f5066093c63f623e497/apps/openmhd-mpi/Cargo.toml">MPI workspace</a> keeps the native MPI dependency out of the root workspace. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/48d2cd14947e437cdcbb8f5066093c63f623e497/docs/PARALLEL_HPC.md">parallel execution notes</a> describe which data each driver distributes or replicates.</figcaption>
+</figure>
+
+<h2 id="modules">Find a module or follow a dependency</h2>
+
+<p>Open <a href="../openmhd-rs/architecture/index.html">the interactive map</a> and choose <strong>Connections</strong>. Point to <code>openmhd-mpi</code> on the left, or use the Tab key to focus it. Eight regular dependencies light up, along with two development dependencies that provide access to the galaxy and cosmology libraries for example programs.</p>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/connections.svg"><img src="../openmhd-rs/architecture/connections.svg" width="1600" height="1100" loading="lazy" alt="All 36 normal and three development-only dependencies run from calling packages on the left to providers on the right."></a>
+  <figcaption><strong>All 39 direct links.</strong> A package appears on both sides when it calls another library and also serves callers of its own. The numbers count the links on that side.</figcaption>
+</figure>
+
+<details class="architecture-table">
+  <summary>Show the dependency matrix and external Rust libraries</summary>
+  <figure class="post-fig architecture-map">
+    <a class="fig-link" href="../openmhd-rs/architecture/dependencies.svg"><img src="../openmhd-rs/architecture/dependencies.svg" width="1600" height="1100" loading="lazy" alt="Matrix of the fourteen packages, with numbered columns for direct dependencies and a separate list of external crates for each row."></a>
+    <figcaption>Read across a row to see which packages it imports. The three cells marked D identify development dependencies.</figcaption>
+  </figure>
+</details>
+
+<p>To follow the magnetic calculation down to the source, choose <strong>Modules</strong>, select <code>mhd-vector-pot</code> and search for <code>moving3::projection</code>. Switch on <strong>Test modules</strong> to see the checks alongside the implementation. The <strong>Targets</strong> view lists the programs that exercise the libraries, including 104 examples.</p>
+
+<p>The <a href="../openmhd-rs/architecture/inventory.json">source inventory</a> covers 364 Rust files under the product packages’ <code>src</code> directories. Its 512 entries include crate roots, inline modules and 177 test-only entries. We read the dependencies from both Cargo workspaces and traced the execution diagrams through selected drivers. The <a href="openmhd-rs-development-progress-report.html#architecture">development report</a> records which physical comparisons have passed and where work remains.</p>
