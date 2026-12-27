@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="ocean">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1626">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' fill='%234FA3D1' font-family='Georgia'%3EA.%3C/text%3E%3C/svg%3E">
+<script>
+/* apply saved theme + accent before first paint — no flash.
+   Default (no saved choice): ocean + dark (blue). */
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+    var a = localStorage.getItem('accent');
+    if (a !== 'ocean' && a !== 'paper') { a = 'ocean'; }
+    var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"}[a + '-' + t];
+    var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"}[a + '-' + t];
+    var r = document.documentElement;
+    r.setAttribute('data-theme', t);
+    r.setAttribute('data-accent', a);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  } catch (e) {}
+})();
+</script>
+<title>Inside OpenMHD-RS, from a moving face to a galaxy — Dr. Arman Khalatyan</title>
+<meta name="description" content="Follow one magnetic update across a moving cell face, see which solver builds a galaxy, and explore all 14 Rust packages in an interactive source map.">
+<link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-software-architecture-2026-12-27.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Arman Khalatyan">
+<meta property="og:title" content="Inside OpenMHD-RS, from a moving face to a galaxy — Dr. Arman Khalatyan">
+<meta property="og:description" content="Follow one magnetic update across a moving cell face, see which solver builds a galaxy, and explore all 14 Rust packages in an interactive source map.">
+<meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-software-architecture-2026-12-27.html">
+<meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Inside OpenMHD-RS, from a moving face to a galaxy", "description": "Follow one magnetic update across a moving cell face, see which solver builds a galaxy, and explore all 14 Rust packages in an interactive source map.", "datePublished": "2026-12-27", "url": "https://arm2arm.github.io/blog/openmhd-rs-software-architecture-2026-12-27.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["OpenMHD-RS", "Computational astrophysics", "Rust"]}</script>
+<link rel="stylesheet" href="../assets/openmhd-architecture.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">A. Khalatyan<span class="dot">.</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Home</a>
+      <a class="nav-link" href="../publications.html">Publications</a>
+      <a class="nav-link" href="../projects.html">Projects</a>
+      <a class="nav-link" href="../benchmarks.html">Benchmarks</a>
+      <a class="nav-link" href="../gallery.html">Gallery</a>
+      <a class="nav-link" href="../software.html">Software</a>
+      <a class="nav-link active" href="../blog/index.html" aria-current="page">Blog</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <span class="nav-tools">
+        <button type="button" class="accent-toggle" id="accent-toggle" aria-label="Switch to Paper palette" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</nav>
+<script>
+/* theme + accent toggles — persist per visitor */
+(function () {
+  var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"};
+  var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"};
+  function apply() {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') || 'light';
+    var a = r.getAttribute('data-accent') || 'ocean';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome[a + '-' + t]); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav[a + '-' + t] + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  }
+  var b1 = document.getElementById('theme-toggle');
+  if (b1) { b1.addEventListener('click', function () {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    apply();
+  }); }
+  var b2 = document.getElementById('accent-toggle');
+  if (b2) { b2.addEventListener('click', function () {
+    var r = document.documentElement;
+    var a = r.getAttribute('data-accent') === 'ocean' ? 'paper' : 'ocean';
+    r.setAttribute('data-accent', a);
+    try { localStorage.setItem('accent', a); } catch (e) {}
+    apply();
+  }); }
+})();
+</script>
+<main id="main">
+<div class="pagehead post-head"><div class="wrap">
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-27">27 December 2026</time> · 4 min read</p>
+  <h1>Inside OpenMHD-RS, from a moving face to a galaxy</h1>
+  <p class="meta">Dr. Arman Khalatyan · OpenMHD-RS · Computational astrophysics · Rust</p>
+</div></div>
+<section class="section">
+  <div class="wrap">
+    <article class="blog-prose">
+<p>Which part of OpenMHD-RS made the <a href="openmhd-rs-winds-hubble-dust-2026-12-27.html">images of a dusty barred galaxy</a>? The obvious place to look might be the magnetic solver. In fact, those calculations used a different gas solver, with its own moving mesh. The distinction matters when we ask what a simulation tells us about magnetic fields.</p>
+
+<p>We mapped the code at <a href="https://github.com/arm2arm/openmhd-rs-/tree/48d2cd14947e437cdcbb8f5066093c63f623e497">revision 48d2cd14</a>. Three application packages and eleven libraries cover the numerical experiments, from the advection of a single magnetic loop to interacting galaxies.</p>
+
+<div class="architecture-links">
+  <a href="../openmhd-rs/architecture/index.html"><strong>Explore the source map</strong></a>
+  <a href="../openmhd-rs/architecture/architecture.pdf">Read the 12-page PDF</a>
+  <a href="#modules">Find a module</a>
+</div>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/architecture.svg"><img src="../openmhd-rs/architecture/architecture.svg" width="1600" height="1100" alt="The field-loop, openmhd and openmhd-mpi programs above the magnetic, gravity and galaxy libraries, with a separate row for the research workflow."></a>
+  <figcaption><strong>Where a calculation starts.</strong> The blue-grey arrows point from a package to selected libraries it uses. Orange marks example programs and the path from an experiment to its published results. Select any diagram to open the full-size vector image.</figcaption>
+</figure>
+
+<h2 id="magnetic">One face shared by two cells</h2>
+
+<p>Imagine two neighbouring gas cells in a periodic box. Their common face moves as the mesh changes. To find the mass that crosses it, we need the speed of the gas relative to that face. A uniform translation of the gas and the mesh together should leave the exchange unchanged.</p>
+
+<p>The <a href="https://github.com/arm2arm/openmhd-rs-/tree/48d2cd14947e437cdcbb8f5066093c63f623e497/crates/moving-mesh/src/three_d"><code>moving-mesh</code> library</a> supplies the three-dimensional geometry. The magnetic solver reconstructs a fluid state on either side of the face. A Riemann solver in <code>mhd-core</code> estimates a single flux for the pair. Each conservative transfer leaves one cell and enters the other with the opposite sign.</p>
+
+<p>The magnetic update has a second job. It advances the vector potential <i>A</i>, then recovers the field <i>B</i> from its discrete curl and the mean field threading the periodic box. The numerical curl depends on the mesh. We check the resulting divergence independently with a cell-centred least-squares estimate and two face estimates, one using arithmetic means and one using limited reconstruction. Those measurements can disagree.</p>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/mhd.svg"><img src="../openmhd-rs/architecture/mhd.svg" width="1600" height="1100" loading="lazy" alt="Four magnetic solver paths, from prescribed transport and planar flow to the 2.5D reference and the three-dimensional predictor and corrector."></a>
+  <figcaption><strong>Four ways to follow a field.</strong> In the first row the velocity is prescribed. In the last, <a href="https://github.com/arm2arm/openmhd-rs-/blob/48d2cd14947e437cdcbb8f5066093c63f623e497/crates/mhd-vector-pot/src/moving3.rs"><code>PeriodicMhd3</code></a> evolves the gas and vector potential together. The 2.5D reference retains three field components on a two-dimensional mesh.</figcaption>
+</figure>
+
+<h2 id="galaxies">Where the galaxy code takes a different path</h2>
+
+<p>In an isolated galaxy the gas, dark matter and stars all contribute to the gravitational pull. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/48d2cd14947e437cdcbb8f5066093c63f623e497/crates/galaxy-sim/src/system.rs"><code>galaxy-sim</code> integrator</a> applies a half-step gravitational kick, advances the gas and particles, updates any active sources, then recomputes gravity for the closing kick. Its gas and Voronoi modules handle the flow. The <code>galaxy-ism</code> library supplies cooling, star formation and feedback.</p>
+
+<p>To find the tree that computes the isolated galaxy’s gravity, look in <code>cosmology</code>. The package named <code>gravity</code> supplies a separate reference for softened gravitational forces. In an expanding periodic box, the cosmology code can combine a Fourier mesh for long-range gravity with a tree for the short-range force.</p>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/gravity.svg"><img src="../openmhd-rs/architecture/gravity.svg" width="1600" height="1100" loading="lazy" alt="Separate time integration paths for an isolated galaxy, collisionless matter in a periodic box, expanding nonmagnetic gas and disc experiments."></a>
+  <figcaption><strong>Different questions need different drivers.</strong> The galaxy and cosmic gas drivers in the first and third rows use nonmagnetic gas. Magnetic shear and coupled gas experiments have their own entry points. A successful galaxy calculation alone cannot validate magnetic evolution in a cosmological volume.</figcaption>
+</figure>
+
+<h2 id="parallel">One calculation or many?</h2>
+
+<p>For a resolution study we can run each grid size as an independent workflow on REANA. Within one simulation, MPI ranks can divide the calculation among processes. Each rank can then assign work to a pool of Rayon threads. These choices affect memory in different ways. Some magnetic drivers still keep a copy of the full state on each rank, even when they divide the face calculations.</p>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/execution.svg"><img src="../openmhd-rs/architecture/execution.svg" width="1600" height="1100" loading="lazy" alt="REANA schedules cases, MPI and Rayon divide work within a case, and independent readers compare output with reference data."></a>
+  <figcaption><strong>From input to evidence.</strong> The separate <a href="https://github.com/arm2arm/openmhd-rs-/blob/48d2cd14947e437cdcbb8f5066093c63f623e497/apps/openmhd-mpi/Cargo.toml">MPI workspace</a> keeps the native MPI dependency out of the root workspace. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/48d2cd14947e437cdcbb8f5066093c63f623e497/docs/PARALLEL_HPC.md">parallel execution notes</a> describe which data each driver distributes or replicates.</figcaption>
+</figure>
+
+<h2 id="modules">Find a module or follow a dependency</h2>
+
+<p>Open <a href="../openmhd-rs/architecture/index.html">the interactive map</a> and choose <strong>Connections</strong>. Point to <code>openmhd-mpi</code> on the left, or use the Tab key to focus it. Eight regular dependencies light up, along with two development dependencies that provide access to the galaxy and cosmology libraries for example programs.</p>
+
+<figure class="post-fig architecture-map">
+  <a class="fig-link" href="../openmhd-rs/architecture/connections.svg"><img src="../openmhd-rs/architecture/connections.svg" width="1600" height="1100" loading="lazy" alt="All 36 normal and three development-only dependencies run from calling packages on the left to providers on the right."></a>
+  <figcaption><strong>All 39 direct links.</strong> A package appears on both sides when it calls another library and also serves callers of its own. The numbers count the links on that side.</figcaption>
+</figure>
+
+<details class="architecture-table">
+  <summary>Show the dependency matrix and external Rust libraries</summary>
+  <figure class="post-fig architecture-map">
+    <a class="fig-link" href="../openmhd-rs/architecture/dependencies.svg"><img src="../openmhd-rs/architecture/dependencies.svg" width="1600" height="1100" loading="lazy" alt="Matrix of the fourteen packages, with numbered columns for direct dependencies and a separate list of external crates for each row."></a>
+    <figcaption>Read across a row to see which packages it imports. The three cells marked D identify development dependencies.</figcaption>
+  </figure>
+</details>
+
+<p>To follow the magnetic calculation down to the source, choose <strong>Modules</strong>, select <code>mhd-vector-pot</code> and search for <code>moving3::projection</code>. Switch on <strong>Test modules</strong> to see the checks alongside the implementation. The <strong>Targets</strong> view lists the programs that exercise the libraries, including 104 examples.</p>
+
+<p>The <a href="../openmhd-rs/architecture/inventory.json">source inventory</a> covers 364 Rust files under the product packages’ <code>src</code> directories. Its 512 entries include crate roots, inline modules and 177 test-only entries. We read the dependencies from both Cargo workspaces and traced the execution diagrams through selected drivers. The <a href="openmhd-rs-development-progress-report.html#architecture">development report</a> records which physical comparisons have passed and where work remains.</p>
+    </article>
+    <p class="post-foot"><a href="index.html">← All posts</a></p>
+  </div>
+</section></main>
+<footer class="footbar">
+  <div class="wrap">
+    <span class="cr">© 2026 Dr. Arman Khalatyan · Leibniz Institute for Astrophysics Potsdam</span>
+    <span class="fl">
+      <a href="https://github.com/arm2arm" target="_blank" rel="noopener">GitHub</a> · <a href="https://orcid.org/0000-0002-8913-0690" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/arm2arm" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

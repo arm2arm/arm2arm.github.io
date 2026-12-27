@@ -1,0 +1,19 @@
+/* Let the diagrams use the display width while keeping the article's reading measure. */
+.blog-prose:has(.architecture-map) { max-width: none; }
+.blog-prose .architecture-map {
+  width: min(1050px, calc(100vw - 2 * var(--pad)));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.blog-prose .architecture-map figcaption {
+  max-width: calc(var(--wrap) - 2 * var(--pad));
+  margin-right: auto;
+  margin-left: auto;
+}
+.architecture-map .fig-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.architecture-links { display: flex; flex-wrap: wrap; gap: .45em 1.4em; margin: 0 0 1.5em; font-size: .92em; }
+.architecture-table summary { cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+@media print { .blog-prose .architecture-map { width: 100%; break-inside: avoid; } }
+
+.architecture-table { margin-bottom: 1.4em; }
