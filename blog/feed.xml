@@ -4,8 +4,15 @@
   <link href="https://arm2arm.github.io/blog/"/>
   <link rel="self" href="https://arm2arm.github.io/blog/feed.xml"/>
   <id>https://arm2arm.github.io/blog/</id>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Dr. Arman Khalatyan</name></author>
+  <entry>
+    <title>A barred galaxy seen through its own dust</title>
+    <link href="https://arm2arm.github.io/blog/openmhd-rs-winds-hubble-dust-2026-12-27.html"/>
+    <id>https://arm2arm.github.io/blog/openmhd-rs-winds-hubble-dust-2026-12-27.html</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Two simulations start with the same rotating disc. We follow gas above the plane, trace starlight through dust and ask why both models look redder than a nearby spiral.</summary>
+  </entry>
   <entry>
     <title>Two Million Dark Matter Particles Reach Today</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-dark-matter-box-2026-12-25.html"/>
@@ -80,7 +87,7 @@
     <title>OpenMHD-RS Development Progress Report</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html</id>
-    <updated>2026-12-26T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.</summary>
   </entry>
   <entry>

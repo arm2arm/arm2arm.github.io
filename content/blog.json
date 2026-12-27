@@ -58,7 +58,7 @@
   {
    "slug": "openmhd-rs-development-progress-report",
    "date": "2026-12-11",
-   "updated": "2026-12-26",
+   "updated": "2026-12-27",
    "title": "OpenMHD-RS Development Progress Report",
    "subtitle": "How far the magnetic solver, discs and cosmological boxes have come",
    "summary": "All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.",
@@ -205,6 +205,18 @@
     "OpenMHD-RS",
     "Galaxies",
     "Simulations"
+   ]
+  },
+  {
+   "slug": "openmhd-rs-winds-hubble-dust-2026-12-27",
+   "date": "2026-12-27",
+   "title": "A barred galaxy seen through its own dust",
+   "subtitle": "Stellar winds, mock Hubble images and a comparison with NGC 3184",
+   "summary": "Two simulations start with the same rotating disc. We follow gas above the plane, trace starlight through dust and ask why both models look redder than a nearby spiral.",
+   "tags": [
+    "OpenMHD-RS",
+    "Galaxy formation",
+    "Radiative transfer"
    ]
   }
  ]

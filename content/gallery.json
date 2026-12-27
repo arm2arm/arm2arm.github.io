@@ -3,6 +3,26 @@
  "figures": [
   {
    "group": "Movies",
+   "src": "img/gallery/movie-disc-hubble-dust.jpg",
+   "w": 1024,
+   "h": 768,
+   "video": "openmhd-rs/movies/disc-hubble-dust.mp4",
+   "alt": "Two views of each rotating disc in three Hubble filters through foreground dust",
+   "caption": "<b>Starlight through dust.</b> The same initial galaxy with paired kicks and with thermal feedback alone, seen face-on and edge-on over 500 million years. <a href=\"blog/openmhd-rs-winds-hubble-dust-2026-12-27.html\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-disc-outward.jpg",
+   "w": 1024,
+   "h": 576,
+   "video": "openmhd-rs/movies/disc-outward.mp4",
+   "alt": "Edge-on gas motion and star formation with and without paired kicks",
+   "caption": "<b>Gas above the disc.</b> Orange and violet trace gas moving away from the plane. The layers at one kiloparsec measure outward and returning gas separately. <a href=\"blog/openmhd-rs-winds-hubble-dust-2026-12-27.html#flow\">Read more</a>",
+   "wide": true
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-bar-black-hole-hd.webp",
    "w": 1100,
    "h": 619,
