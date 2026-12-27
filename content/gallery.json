@@ -3,6 +3,26 @@
  "figures": [
   {
    "group": "Movies",
+   "src": "img/gallery/movie-disc-hubble-dust-fivefold.jpg",
+   "w": 1024,
+   "h": 768,
+   "video": "openmhd-rs/movies/disc-hubble-dust-fivefold.mp4",
+   "alt": "Face-on and side views of the more finely sampled galaxies in three mock Hubble filters",
+   "caption": "<b>Starlight through dust at fivefold sampling.</b> The bars develop later in the more finely sampled discs. Each column shows the same galaxy from two directions. <a href=\"blog/openmhd-rs-winds-hubble-dust-2026-12-27.html#next\">Results and movies</a>.",
+   "wide": true
+  },
+  {
+   "group": "Movies",
+   "src": "img/gallery/movie-disc-outward-fivefold.jpg",
+   "w": 1024,
+   "h": 576,
+   "video": "openmhd-rs/movies/disc-outward-fivefold.mp4",
+   "alt": "Star formation and gas moving away from the plane at fivefold sampling",
+   "caption": "<b>Vertical motion at fivefold sampling.</b> Gas begins to expand before the first kinetic kicks. The later flow includes faster material on both sides of the plane. <a href=\"blog/openmhd-rs-winds-hubble-dust-2026-12-27.html#next\">Results and movies</a>.",
+   "wide": true
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-disc-hubble-dust.jpg",
    "w": 1024,
    "h": 768,

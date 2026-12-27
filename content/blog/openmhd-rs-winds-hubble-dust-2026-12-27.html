@@ -7,6 +7,8 @@
   <figcaption><strong>500 million years in 22 seconds.</strong> The left column includes kinetic feedback. The right uses thermal feedback alone. Each field is 30 kpc wide. The percentages measure direct F555W light removed before the display stretch. <a href="../openmhd-rs/movies/disc-hubble-dust.mp4">Open the movie</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/galaxy/stellar-winds/DUST_MOVIE.md">How the frames were made</a></figcaption>
 </figure>
 
+<p>This first movie shows the original pair. <a href="#next">The fivefold repeat below</a> follows the same mass profiles with five times as many particles.</p>
+
 <p>We started both simulations with the same isolated galaxy. Its disc contains 50 billion solar masses of stars and five billion solar masses of gas. A central bulge and a live dark matter halo contribute to gravity. The galaxy rotates, forms a bar and develops spiral arms. Neither run has a central black hole or a magnetic field.</p>
 
 <p>The first images look unusually clear. At the start, none of the gas qualifies for dust under our temperature and star formation rule. The first jump in extinction reflects that choice. We saved 101 states per run, five million years apart. Between them we interpolate the motion and foreground columns for playback. Newly formed stars first appear at their recorded birth times.</p>
@@ -35,7 +37,7 @@
   </tbody>
 </table>
 
-<p><strong>The estimated outward rate increased about 24-fold, yet more gas moved inward in both runs.</strong> A parcel can cross a layer several times. Most of the outward estimate comes from cells wider than the measurement layer. We need finer sampling and trajectories to determine how much material escapes the galaxy.</p>
+<p><strong>The estimated outward rate increased about 24-fold, yet more gas moved inward in both runs.</strong> A parcel can cross a layer several times. Most of the outward estimate comes from cells wider than the measurement layer. The <a href="#next">finer sample</a> reduces this uncertainty. Determining how much material escapes would also require following individual trajectories.</p>
 
 <figure class="post-fig">
   <a class="fig-link" href="../openmhd-rs/figures/disc-winds-history.png"><img src="../openmhd-rs/figures/disc-winds-history.png" width="2025" height="1245" loading="lazy" alt="Histories of star formation, bar strength and vertical gas flow for the two discs"></a>
@@ -93,9 +95,53 @@
 
 <p>The difference between the two feedback prescriptions is much smaller than the discrepancy with NGC 3184. We need a sample of galaxies, independent constraints on stellar ages and a better measurement of dust before using these colours to select a feedback model.</p>
 
-<h2 id="next">The next resolution test</h2>
+<h2 id="next">What changed with five times as many particles?</h2>
 
-<p>The repeat samples each massive component and the disc gas five times more finely. That gives 750,000 dark matter particles, 400,000 disc stars, 125,000 bulge particles and 100,000 disc gas sites before adding the atmosphere. We will measure both directions of flow in the same layers and check how much of each estimate still comes from large cells. The results above all use the original resolution.</p>
+<p>We repeated both runs for 500 million years. The galaxy has the same mass, now sampled with 750,000 dark matter particles, 400,000 disc stars, 125,000 bulge particles and 100,000 disc gas sites before adding the atmosphere. We reduced the gravitational softening length from 150 to 88 parsecs. Within the new pair the starting gas and particle records match exactly.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1440" height="1080" poster="../openmhd-rs/movies/disc-hubble-dust-fivefold.poster.jpg" aria-label="The finer pair of spiral galaxies, face-on and edge-on through dust in three Hubble filters">
+    <source src="../openmhd-rs/movies/disc-hubble-dust-fivefold.mp4" type="video/mp4">
+  </video>
+  <figcaption><strong>The finer galaxies through dust.</strong> The same stellar spectra, filters and display scale as in the first movie. At 500 million years, dust removes 25% of direct visual light face-on and 76% edge-on in the kinetic model. The thermal model loses 28% and 73%. This movie follows direct light. The scattering and detector calculations above used the original pair.</figcaption>
+</figure>
+
+<p>The bars developed later. At the finer sampling the thermal disc first sustained a bar at 280 million years and the kinetic disc at 290 million years. The order reversed from the original pair. We changed both the force scale and the sampling of each component, which also changes the initial realisation. One pair at each resolution cannot tell us whether this delay is typical.</p>
+
+<h3>Most of the change is in slow gas</h3>
+
+<table class="bench-table post-table">
+  <caption>Mean rates over 500 million years in solar masses per year at fivefold sampling</caption>
+  <thead><tr><th scope="col">Measurement</th><th scope="col">With kicks</th><th scope="col">Thermal only</th></tr></thead>
+  <tbody>
+    <tr><td>Star formation</td><td>3.128</td><td>2.757</td></tr>
+    <tr><td>Outward, both sides</td><td>0.8331</td><td>0.0016</td></tr>
+    <tr><td>Outward above 50 km/s</td><td>0.0632</td><td>0.0000</td></tr>
+    <tr><td>Toward the plane</td><td>10.48</td><td>4.81</td></tr>
+  </tbody>
+</table>
+
+<p>With kinetic feedback the outward estimate rose from 0.200 to 0.833 solar masses per year. The contribution from gas moving faster than 50 km/s barely changed, from 0.066 to 0.063. Cells wider than the measurement layer accounted for 66% of the original outward estimate and only 1.4% of the finer one.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-winds-fivefold.png"><img src="../openmhd-rs/figures/disc-winds-fivefold.png" width="1965" height="1620" loading="lazy" alt="The fine kinetic model has an early peak before its first kick. Gas moving inward dominates the average in all four runs."></a>
+  <figcaption>The top panels expand small rates near zero. The gold strip marks the five million years containing the first kick. Both pairs use the same axes and the same layers above and below the disc.</figcaption>
+</figure>
+
+<p><strong>The earliest pulse came before any gas received a kick.</strong> By 55 million years the finer kinetic model had already accumulated 43% of its outward transport over the whole run. Reserving energy changes gas pressure and the threshold for star formation from the start. The first pair of impulses came between 55 and 60 million years.</p>
+
+<p>After seeing that pulse, we also averaged the last 400 million years. In the finer kinetic model, 0.566 solar masses per year moved outward and 10.81 moved inward. This estimate counts gas near the disc. Repeated crossings are possible, and it does not measure escape from the galaxy.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/disc-outward-fivefold.poster.jpg" aria-label="Fine disc simulations with orange and violet gas moving outward on either side of the star-forming plane">
+    <source src="../openmhd-rs/movies/disc-outward-fivefold.mp4" type="video/mp4">
+  </video>
+  <figcaption><strong>Looking along the plane.</strong> Yellow marks star formation. Orange and violet select outward speeds above 20 and 50 km/s. The total rate on the right includes slower outward motion too. <a href="../openmhd-rs/movies/disc-flow-fivefold.mp4">Watch both directions of flow</a> with inward gas in blue.</figcaption>
+</figure>
+
+<p>The <a href="https://github.com/arm2arm/openmhd-rs-/tree/main/benchmarks/galaxy/stellar-winds/fivefold">full record</a> includes the skipped cooling steps, energy balance and the dense edge-on sightlines that exceeded our original dust table. We extended the table and reproduced all four original endpoint images byte for byte.</p>
+
+<h2>Star formation in an expanding box</h2>
 
 <p>In a separate experiment, the expanding gas solver now couples star formation to one black hole that takes mass from gas and returns heat. All <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/cosmology/k08/README.md">25 short numerical controls</a> passed on prepared gas. Forming a resolved elliptical galaxy from cosmological initial conditions remains open.</p>
 
