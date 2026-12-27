@@ -1,0 +1,59 @@
+<p>Give two computer codes the same spinning disc of gas. One follows the gas as particles, the other as cells of a moving mesh. After 144 million years they agree on how far the gas has turned to within three thousandths of a rotation. They disagree on where some of it ended up.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="metadata" width="1920" height="1080" poster="../openmhd-rs/movies/disc-sph-lloyd.poster.jpg" aria-label="The same rotating gas disc side by side, as particles on the left and as Voronoi cells on the right">
+    <source src="../openmhd-rs/movies/disc-sph-lloyd.mp4" type="video/mp4">
+  </video>
+  <figcaption><strong>144 million years in eight seconds.</strong> The dots are the actual particles and the black lines are the actual cell edges. Both sides share one clock, one scale and one colour bar. <a href="../openmhd-rs/movies/disc-sph-lloyd.mp4">Open the movie</a> · <a href="https://github.com/arm2arm/openmhd-rs-/tree/2ac67f49fa83901110abe9334e9eeba4ea235314/benchmarks/galaxy/isolated-sph-lloyd">Data and code</a></figcaption>
+</figure>
+
+<h2 id="setup">One disc, two descriptions of gas</h2>
+
+<p>The disc holds three billion solar masses of gas and rotates in the fixed gravity of a halo. We drew two spiral arms into it at the start. The rotation then winds them up, because gas near the centre completes its orbit sooner than gas farther out.</p>
+
+<p>On the left is smoothed particle hydrodynamics, or SPH. Each of the 6,400 particles carries a fixed amount of gas, and the density at any point is a weighted sum over its neighbours. On the right, 6,400 points move with the gas and each one owns the region closest to it. These Voronoi cells exchange gas through their shared edges.</p>
+
+<p>Both runs begin with the same positions, masses, velocities and thermal energies, and take the same 576 time steps.</p>
+
+<h2 id="lloyd">Keeping the cells in shape</h2>
+
+<p>A shearing flow stretches a mesh. Points drift away from the middle of their cells, and lopsided cells make the calculation less accurate. The Lloyd method counters this. Before each step we predict where the cells will be and steer every point a little towards the centre of its future cell.</p>
+
+<p>The steering is gentle. Its typical speed was 3.65 km/s, in a disc that rotates at about 172 km/s. To see what it does, we ran the mesh a third time without it.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-sph-lloyd.png"><img src="../openmhd-rs/figures/disc-sph-lloyd.png" width="2250" height="697" loading="lazy" alt="Three plots comparing the runs: final gas density against radius, distance of mesh points from their cell centres over time, and change of mass per element over time"></a>
+  <figcaption><strong>Three ways to compare.</strong> Left: gas density against radius at the end. Middle: how far the mesh points sit from their cell centres, relative to the cell size. Right: the net change in the mass of each particle or cell.</figcaption>
+</figure>
+
+<p><strong>With steering, the points end up 85.5% closer to their cell centres.</strong> The cells also stay closer to the masses they started with. The net change is 5.9% of the gas with steering and 13.1% without it. For the first 57 million years the order is reversed, and the steered cells change more. SPH particles never change mass at all.</p>
+
+<h2 id="agree">Where they agree, and where they do not</h2>
+
+<table class="bench-table post-table">
+  <caption>After 144 million years, 6,400 particles or cells in each run</caption>
+  <thead><tr><th scope="col">Measurement</th><th scope="col">SPH</th><th scope="col">Mesh with Lloyd</th><th scope="col">Mesh without</th></tr></thead>
+  <tbody>
+    <tr><td>Turns near 6 kpc</td><td>0.6753</td><td>0.6729</td><td>0.6758</td></tr>
+    <tr><td>Rotation speed near 6 kpc, km/s</td><td>172.1</td><td>172.5</td><td>172.4</td></tr>
+    <tr><td>Radius holding half the gas, kpc</td><td>5.44</td><td>5.40</td><td>5.44</td></tr>
+    <tr><td>Difference in radial profile from SPH</td><td>–</td><td>3.93%</td><td>2.65%</td></tr>
+  </tbody>
+</table>
+
+<p>The rotation agrees closely. The inner disc does not. Between one and two kiloparsecs from the centre, SPH holds 27.4 solar masses of gas per square parsec and the steered mesh 21.9.</p>
+
+<p><strong>The last row runs against the neater mesh.</strong> The mesh with the better-shaped cells ended up slightly farther from SPH than the plain one. A well-centred mesh and agreement with SPH are two separate tests, and passing one says nothing about the other. Neither tells us which run is closer to the truth, because we have no exact solution for this disc.</p>
+
+<p>Finer calculations bring the two methods together. The difference between SPH and the steered mesh was 6.2% with 3,136 elements and 3.9% with 6,400. Halving the time step reduced it to 2.9%.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-sph-lloyd-end.jpg"><img src="../openmhd-rs/figures/disc-sph-lloyd-end.jpg" width="1920" height="1080" loading="lazy" alt="Final state of both discs with tightly wound arms. The particle disc looks mottled near the centre, the mesh disc shows more even bands."></a>
+  <figcaption>The end of both runs. The arms have wound into tight bands. The particle disc looks mottled near the centre, while the mesh keeps smoother rings. <a href="../openmhd-rs/figures/disc-sph-lloyd-start.jpg">See the starting state</a>.</figcaption>
+</figure>
+
+<h2 id="limits">What this disc leaves out</h2>
+
+<p>This is a test of two gas methods, not a model of a real galaxy. The gas is a thin layer in a fixed halo. It does not attract itself, cool, form stars or carry a magnetic field. The arms are there because we drew them. Two resolutions and two time steps show how sensitive the results are, but they do not prove that either method has converged.</p>
+
+<p><a href="https://github.com/arm2arm/openmhd-rs-/tree/2ac67f49fa83901110abe9334e9eeba4ea235314/benchmarks/galaxy/isolated-sph-lloyd">Measurements, records and commands to repeat the runs</a> · <a href="openmhd-rs-winds-hubble-dust-2026-12-27.html">A galaxy with stars, dust and winds</a> · <a href="../gallery.html">Simulation gallery</a></p>

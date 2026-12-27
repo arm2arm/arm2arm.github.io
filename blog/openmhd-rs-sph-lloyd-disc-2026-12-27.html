@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="ocean">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1626">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' fill='%234FA3D1' font-family='Georgia'%3EA.%3C/text%3E%3C/svg%3E">
+<script>
+/* apply saved theme + accent before first paint — no flash.
+   Default (no saved choice): ocean + dark (blue). */
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+    var a = localStorage.getItem('accent');
+    if (a !== 'ocean' && a !== 'paper') { a = 'ocean'; }
+    var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"}[a + '-' + t];
+    var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"}[a + '-' + t];
+    var r = document.documentElement;
+    r.setAttribute('data-theme', t);
+    r.setAttribute('data-accent', a);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  } catch (e) {}
+})();
+</script>
+<title>One gas disc, followed as particles and as cells — Dr. Arman Khalatyan</title>
+<meta name="description" content="The same rotating gas disc, computed with particles and with a moving mesh. The rotation agrees to within 0.003 turns. The inner disc does not, and the tidier mesh is not the one closer to the particles.">
+<link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-sph-lloyd-disc-2026-12-27.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Arman Khalatyan">
+<meta property="og:title" content="One gas disc, followed as particles and as cells — Dr. Arman Khalatyan">
+<meta property="og:description" content="The same rotating gas disc, computed with particles and with a moving mesh. The rotation agrees to within 0.003 turns. The inner disc does not, and the tidier mesh is not the one closer to the particles.">
+<meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-sph-lloyd-disc-2026-12-27.html">
+<meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One gas disc, followed as particles and as cells", "description": "The same rotating gas disc, computed with particles and with a moving mesh. The rotation agrees to within 0.003 turns. The inner disc does not, and the tidier mesh is not the one closer to the particles.", "datePublished": "2026-12-27", "url": "https://arm2arm.github.io/blog/openmhd-rs-sph-lloyd-disc-2026-12-27.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["OpenMHD-RS", "Galaxies", "Numerical Methods"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">A. Khalatyan<span class="dot">.</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Home</a>
+      <a class="nav-link" href="../publications.html">Publications</a>
+      <a class="nav-link" href="../projects.html">Projects</a>
+      <a class="nav-link" href="../benchmarks.html">Benchmarks</a>
+      <a class="nav-link" href="../gallery.html">Gallery</a>
+      <a class="nav-link" href="../software.html">Software</a>
+      <a class="nav-link active" href="../blog/index.html" aria-current="page">Blog</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
+      <span class="nav-tools">
+        <button type="button" class="accent-toggle" id="accent-toggle" aria-label="Switch to Paper palette" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</nav>
+<script>
+/* theme + accent toggles — persist per visitor */
+(function () {
+  var chrome = {"ocean-light": "#EFF3F6", "ocean-dark": "#0B1626", "paper-light": "#F6F4EE", "paper-dark": "#1B1915"};
+  var fav  = {"ocean-light": "#1D6A96", "ocean-dark": "#4FA3D1", "paper-light": "#A02C1E", "paper-dark": "#D4714B"};
+  function apply() {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') || 'light';
+    var a = r.getAttribute('data-accent') || 'ocean';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) { m.setAttribute('content', chrome[a + '-' + t]); }
+    var f = document.getElementById('favicon');
+    if (f) {
+      f.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13' fill='" + fav[a + '-' + t] + "' font-family='Georgia'>A.</text></svg>"));
+    }
+    var b1 = document.getElementById('theme-toggle');
+    if (b1) {
+      b1.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b1.setAttribute('aria-pressed', t === 'dark');
+    }
+    var b2 = document.getElementById('accent-toggle');
+    if (b2) {
+      b2.setAttribute('aria-label', a === 'ocean' ? 'Switch to Paper palette' : 'Switch to Ocean palette');
+      b2.setAttribute('aria-pressed', a === 'paper');
+    }
+  }
+  var b1 = document.getElementById('theme-toggle');
+  if (b1) { b1.addEventListener('click', function () {
+    var r = document.documentElement;
+    var t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    apply();
+  }); }
+  var b2 = document.getElementById('accent-toggle');
+  if (b2) { b2.addEventListener('click', function () {
+    var r = document.documentElement;
+    var a = r.getAttribute('data-accent') === 'ocean' ? 'paper' : 'ocean';
+    r.setAttribute('data-accent', a);
+    try { localStorage.setItem('accent', a); } catch (e) {}
+    apply();
+  }); }
+})();
+</script>
+<main id="main">
+<div class="pagehead post-head"><div class="wrap">
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-27">27 December 2026</time> · 4 min read</p>
+  <h1>One gas disc, followed as particles and as cells</h1>
+  <p class="meta">Dr. Arman Khalatyan · OpenMHD-RS · Galaxies · Numerical Methods</p>
+</div></div>
+<section class="section">
+  <div class="wrap">
+    <article class="blog-prose">
+<p>Give two computer codes the same spinning disc of gas. One follows the gas as particles, the other as cells of a moving mesh. After 144 million years they agree on how far the gas has turned to within three thousandths of a rotation. They disagree on where some of it ended up.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="metadata" width="1920" height="1080" poster="../openmhd-rs/movies/disc-sph-lloyd.poster.jpg" aria-label="The same rotating gas disc side by side, as particles on the left and as Voronoi cells on the right">
+    <source src="../openmhd-rs/movies/disc-sph-lloyd.mp4" type="video/mp4">
+  </video>
+  <figcaption><strong>144 million years in eight seconds.</strong> The dots are the actual particles and the black lines are the actual cell edges. Both sides share one clock, one scale and one colour bar. <a href="../openmhd-rs/movies/disc-sph-lloyd.mp4">Open the movie</a> · <a href="https://github.com/arm2arm/openmhd-rs-/tree/2ac67f49fa83901110abe9334e9eeba4ea235314/benchmarks/galaxy/isolated-sph-lloyd">Data and code</a></figcaption>
+</figure>
+
+<h2 id="setup">One disc, two descriptions of gas</h2>
+
+<p>The disc holds three billion solar masses of gas and rotates in the fixed gravity of a halo. We drew two spiral arms into it at the start. The rotation then winds them up, because gas near the centre completes its orbit sooner than gas farther out.</p>
+
+<p>On the left is smoothed particle hydrodynamics, or SPH. Each of the 6,400 particles carries a fixed amount of gas, and the density at any point is a weighted sum over its neighbours. On the right, 6,400 points move with the gas and each one owns the region closest to it. These Voronoi cells exchange gas through their shared edges.</p>
+
+<p>Both runs begin with the same positions, masses, velocities and thermal energies, and take the same 576 time steps.</p>
+
+<h2 id="lloyd">Keeping the cells in shape</h2>
+
+<p>A shearing flow stretches a mesh. Points drift away from the middle of their cells, and lopsided cells make the calculation less accurate. The Lloyd method counters this. Before each step we predict where the cells will be and steer every point a little towards the centre of its future cell.</p>
+
+<p>The steering is gentle. Its typical speed was 3.65 km/s, in a disc that rotates at about 172 km/s. To see what it does, we ran the mesh a third time without it.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-sph-lloyd.png"><img src="../openmhd-rs/figures/disc-sph-lloyd.png" width="2250" height="697" loading="lazy" alt="Three plots comparing the runs: final gas density against radius, distance of mesh points from their cell centres over time, and change of mass per element over time"></a>
+  <figcaption><strong>Three ways to compare.</strong> Left: gas density against radius at the end. Middle: how far the mesh points sit from their cell centres, relative to the cell size. Right: the net change in the mass of each particle or cell.</figcaption>
+</figure>
+
+<p><strong>With steering, the points end up 85.5% closer to their cell centres.</strong> The cells also stay closer to the masses they started with. The net change is 5.9% of the gas with steering and 13.1% without it. For the first 57 million years the order is reversed, and the steered cells change more. SPH particles never change mass at all.</p>
+
+<h2 id="agree">Where they agree, and where they do not</h2>
+
+<table class="bench-table post-table">
+  <caption>After 144 million years, 6,400 particles or cells in each run</caption>
+  <thead><tr><th scope="col">Measurement</th><th scope="col">SPH</th><th scope="col">Mesh with Lloyd</th><th scope="col">Mesh without</th></tr></thead>
+  <tbody>
+    <tr><td>Turns near 6 kpc</td><td>0.6753</td><td>0.6729</td><td>0.6758</td></tr>
+    <tr><td>Rotation speed near 6 kpc, km/s</td><td>172.1</td><td>172.5</td><td>172.4</td></tr>
+    <tr><td>Radius holding half the gas, kpc</td><td>5.44</td><td>5.40</td><td>5.44</td></tr>
+    <tr><td>Difference in radial profile from SPH</td><td>–</td><td>3.93%</td><td>2.65%</td></tr>
+  </tbody>
+</table>
+
+<p>The rotation agrees closely. The inner disc does not. Between one and two kiloparsecs from the centre, SPH holds 27.4 solar masses of gas per square parsec and the steered mesh 21.9.</p>
+
+<p><strong>The last row runs against the neater mesh.</strong> The mesh with the better-shaped cells ended up slightly farther from SPH than the plain one. A well-centred mesh and agreement with SPH are two separate tests, and passing one says nothing about the other. Neither tells us which run is closer to the truth, because we have no exact solution for this disc.</p>
+
+<p>Finer calculations bring the two methods together. The difference between SPH and the steered mesh was 6.2% with 3,136 elements and 3.9% with 6,400. Halving the time step reduced it to 2.9%.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-sph-lloyd-end.jpg"><img src="../openmhd-rs/figures/disc-sph-lloyd-end.jpg" width="1920" height="1080" loading="lazy" alt="Final state of both discs with tightly wound arms. The particle disc looks mottled near the centre, the mesh disc shows more even bands."></a>
+  <figcaption>The end of both runs. The arms have wound into tight bands. The particle disc looks mottled near the centre, while the mesh keeps smoother rings. <a href="../openmhd-rs/figures/disc-sph-lloyd-start.jpg">See the starting state</a>.</figcaption>
+</figure>
+
+<h2 id="limits">What this disc leaves out</h2>
+
+<p>This is a test of two gas methods, not a model of a real galaxy. The gas is a thin layer in a fixed halo. It does not attract itself, cool, form stars or carry a magnetic field. The arms are there because we drew them. Two resolutions and two time steps show how sensitive the results are, but they do not prove that either method has converged.</p>
+
+<p><a href="https://github.com/arm2arm/openmhd-rs-/tree/2ac67f49fa83901110abe9334e9eeba4ea235314/benchmarks/galaxy/isolated-sph-lloyd">Measurements, records and commands to repeat the runs</a> · <a href="openmhd-rs-winds-hubble-dust-2026-12-27.html">A galaxy with stars, dust and winds</a> · <a href="../gallery.html">Simulation gallery</a></p>
+    </article>
+    <p class="post-foot"><a href="index.html">← All posts</a></p>
+  </div>
+</section></main>
+<footer class="footbar">
+  <div class="wrap">
+    <span class="cr">© 2026 Dr. Arman Khalatyan · Leibniz Institute for Astrophysics Potsdam</span>
+    <span class="fl">
+      <a href="https://github.com/arm2arm" target="_blank" rel="noopener">GitHub</a> · <a href="https://orcid.org/0000-0002-8913-0690" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/arm2arm" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
