@@ -7,6 +7,13 @@
   <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Dr. Arman Khalatyan</name></author>
   <entry>
+    <title>One gas disc, followed as particles and as cells</title>
+    <link href="https://arm2arm.github.io/blog/openmhd-rs-sph-lloyd-disc-2026-12-27.html"/>
+    <id>https://arm2arm.github.io/blog/openmhd-rs-sph-lloyd-disc-2026-12-27.html</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>The same rotating gas disc, computed with particles and with a moving mesh. The rotation agrees to within 0.003 turns. The inner disc does not, and the tidier mesh is not the one closer to the particles.</summary>
+  </entry>
+  <entry>
     <title>Inside OpenMHD-RS, from a moving face to a galaxy</title>
     <link href="https://arm2arm.github.io/blog/openmhd-rs-software-architecture-2026-12-27.html"/>
     <id>https://arm2arm.github.io/blog/openmhd-rs-software-architecture-2026-12-27.html</id>

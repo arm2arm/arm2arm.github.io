@@ -208,6 +208,18 @@
    ]
   },
   {
+   "slug": "openmhd-rs-sph-lloyd-disc-2026-12-27",
+   "date": "2026-12-27",
+   "title": "One gas disc, followed as particles and as cells",
+   "subtitle": "SPH and a moving Voronoi mesh side by side for 144 million years",
+   "summary": "The same rotating gas disc, computed with particles and with a moving mesh. The rotation agrees to within 0.003 turns. The inner disc does not, and the tidier mesh is not the one closer to the particles.",
+   "tags": [
+    "OpenMHD-RS",
+    "Galaxies",
+    "Numerical Methods"
+   ]
+  },
+  {
    "slug": "openmhd-rs-software-architecture-2026-12-27",
    "date": "2026-12-27",
    "title": "Inside OpenMHD-RS, from a moving face to a galaxy",

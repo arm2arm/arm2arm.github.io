@@ -3,6 +3,16 @@
  "figures": [
   {
    "group": "Movies",
+   "src": "img/gallery/movie-disc-sph-lloyd.jpg",
+   "w": 1024,
+   "h": 576,
+   "video": "openmhd-rs/movies/disc-sph-lloyd.mp4",
+   "alt": "A rotating gas disc shown as particles on the left and as Voronoi cells on the right",
+   "caption": "<b>One disc, two methods.</b> The same gas followed as 6,400 particles and as 6,400 moving cells for 144 million years. <a href=\"blog/openmhd-rs-sph-lloyd-disc-2026-12-27.html\">What agrees and what does not</a>.",
+   "wide": true
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-disc-hubble-dust-fivefold.jpg",
    "w": 1024,
    "h": 768,
