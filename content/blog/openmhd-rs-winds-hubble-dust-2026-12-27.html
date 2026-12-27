@@ -1,0 +1,102 @@
+<p>Turn a spiral galaxy on its side and the bright centre all but disappears. In one of our models, dust removes 26% of the direct starlight in a broad visual band when we look down on the disc. Seen through the plane, the same dust removes 72%. The stars have not changed. The path their light takes to reach us has.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="metadata" width="1440" height="1080" poster="../openmhd-rs/movies/disc-hubble-dust.poster.jpg" aria-label="Two matched barred galaxies in three mock Hubble filters, viewed face-on above and edge-on below">
+    <source src="../openmhd-rs/movies/disc-hubble-dust.mp4" type="video/mp4">
+  </video>
+  <figcaption><strong>500 million years in 22 seconds.</strong> The left column includes kinetic feedback. The right uses thermal feedback alone. Each field is 30 kpc wide. The percentages measure direct F555W light removed before the display stretch. <a href="../openmhd-rs/movies/disc-hubble-dust.mp4">Open the movie</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/galaxy/stellar-winds/DUST_MOVIE.md">How the frames were made</a></figcaption>
+</figure>
+
+<p>We started both simulations with the same isolated galaxy. Its disc contains 50 billion solar masses of stars and five billion solar masses of gas. A central bulge and a live dark matter halo contribute to gravity. The galaxy rotates, forms a bar and develops spiral arms. Neither run has a central black hole or a magnetic field.</p>
+
+<p>The first images look unusually clear. At the start, none of the gas qualifies for dust under our temperature and star formation rule. The first jump in extinction reflects that choice. We saved 101 states per run, five million years apart. Between them we interpolate the motion and foreground columns for playback. Newly formed stars first appear at their recorded birth times.</p>
+
+<h2 id="flow">What moves away from the disc?</h2>
+
+<p>In one run we reserve a quarter of the supernova energy for pairs of gas cells. Two neighbours get opposite impulses and continue to interact with the gas. We give them no preferred direction. The other run keeps the energy in the thermal model. This also changes the pressure and the density at which stars can form, so the comparison measures the combined effect of those choices.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/disc-outward.poster.jpg" aria-label="Edge-on views of star formation and gas moving away from the plane in two feedback models">
+    <source src="../openmhd-rs/movies/disc-outward.mp4" type="video/mp4">
+  </video>
+  <figcaption><strong>Following the gas.</strong> Yellow marks star formation. Orange marks gas moving away from the plane at 20–50 km/s and violet marks faster gas. The lines show where we measure the flow. <a href="../openmhd-rs/movies/disc-outward.mp4">Open this movie</a> · <a href="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/stellar-winds/flows.mp4">See both directions</a></figcaption>
+</figure>
+
+<p>We measured gas within 15 kpc of the centre in two layers, each half a kiloparsec thick, centred one kiloparsec above and below the plane. These rates are time averages over 500 million years. The star formation rate counts mass locked in long-lived stars.</p>
+
+<table class="bench-table post-table">
+  <caption>Mean rates in solar masses per year</caption>
+  <thead><tr><th scope="col">Measurement</th><th scope="col">With kicks</th><th scope="col">Thermal only</th></tr></thead>
+  <tbody>
+    <tr><td>Star formation</td><td>3.084</td><td>2.452</td></tr>
+    <tr><td>Outward, both sides</td><td>0.2001</td><td>0.0084</td></tr>
+    <tr><td>Outward above 50 km/s</td><td>0.0664</td><td>0.0000</td></tr>
+    <tr><td>Toward the plane</td><td>20.47</td><td>25.46</td></tr>
+  </tbody>
+</table>
+
+<p><strong>The estimated outward rate increased about 24-fold, yet more gas moved inward in both runs.</strong> A parcel can cross a layer several times. Most of the outward estimate comes from cells wider than the measurement layer. We need finer sampling and trajectories to determine how much material escapes the galaxy.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-winds-history.png"><img src="../openmhd-rs/figures/disc-winds-history.png" width="2025" height="1245" loading="lazy" alt="Histories of star formation, bar strength and vertical gas flow for the two discs"></a>
+  <figcaption>Both bars persist for at least 200 million years. With the aligned-ring definition, the first sustained interval starts at 165 million years with kicks and 190 million years without them. One pair cannot tell us whether this timing difference is typical.</figcaption>
+</figure>
+
+<h2 id="colours">Where the Hubble colours come from</h2>
+
+<p>A star particle represents many stars born together. The simulation records their total mass, metal mass and, for new populations, birth time. It does not assign a single surface temperature to the particle. We use <a href="https://arxiv.org/abs/astro-ph/0309134">Bruzual &amp; Charlot stellar population spectra</a> to combine stars of different temperatures and evolutionary stages. The gas cooling calculation is separate.</p>
+
+<p>For the movie we assigned the initial disc an age of five billion years and the bulge ten billion years. Both start with a metal mass fraction of 0.01. New populations use their own ages and abundances. We use the Padova 1994 tracks and a Chabrier initial mass function, scale by the surviving stellar mass, then integrate the spectrum through each <a href="https://www.stsci.edu/hst/instrumentation/wfc3/performance/throughputs">WFC3/UVIS2 response</a>.</p>
+
+<table class="bench-table post-table">
+  <caption>Three filters mapped to the display</caption>
+  <thead><tr><th scope="col">Filter</th><th scope="col">Pivot wavelength</th><th scope="col">Display gain</th></tr></thead>
+  <tbody>
+    <tr><td>F555W · V</td><td>530.79 nm</td><td>Red × 1.00</td></tr>
+    <tr><td>F438W · B</td><td>432.51 nm</td><td>Green × 1.20</td></tr>
+    <tr><td>F336W · U</td><td>335.47 nm</td><td>Blue × 1.85</td></tr>
+  </tbody>
+</table>
+
+<p>The same gains and brightness stretch apply to both galaxies at every time. We measure colours from the linear luminosities before these display choices. Across 651 Hubble-band magnitudes, the largest difference from an independent calculation with STScI’s <a href="https://synphot.readthedocs.io/en/stable/">synphot</a> was 0.0021 magnitude on a refined wavelength grid. A separate check against the older Johnson/Vega system left an unexplained absolute offset of up to 0.0064 magnitude.</p>
+
+<h2 id="dust">Light scattered back into view</h2>
+
+<p>We assign 30% of the metal mass to dust where gas forms stars or has an estimated temperature below 8,000 K. For every stellar population we trace a ray through the actual three-dimensional Voronoi cells between it and the observer. The movie uses the direct beam and a <a href="https://www.astro.princeton.edu/~draine/dust/dustmix.html">Milky Way extinction curve</a>. Light scattered out of that beam can still reach us from another direction.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-transfer.png"><img src="../openmhd-rs/figures/disc-transfer.png" width="1680" height="1400" loading="lazy" alt="Direct, scattered and combined visual light beside thermal infrared emission, in face-on and edge-on views"></a>
+  <figcaption><strong>Where the energy goes at 500 million years.</strong> The first three columns show F555W starlight. The last integrates thermal dust emission across infrared wavelengths. The scattered maps use 250 pc pixels and remain noisy. The large apertures are more reliable than individual bright patches.</figcaption>
+</figure>
+
+<p>With the original stellar populations, the wind model transmits 74% of the face-on visual light directly. Scattering raises the amount reaching that view to 96%. Seen edge-on, the corresponding change is from 28% to 35%. To measure the actual energy absorbed we must count all directions and wavelengths. Diffuse dust absorbs 24.7% of the modelled stellar power with kicks and 28.3% with thermal feedback alone.</p>
+
+<p>We repeated the calculation with a broader distribution of old stellar ages and a radial metallicity gradient, hydrogen emission around young stars and extra extinction in their birth clouds. The diffuse fractions then fell to 18.1% and 19.6% of the power entering that calculation. The cloud screen removes light before that step. We have yet to account for all cloud emission and nebular cooling, so these fractions describe diffuse dust alone.</p>
+
+<h2 id="camera">What would the camera record?</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-uvis2.png"><img src="../openmhd-rs/figures/disc-uvis2.png" width="1232" height="965" loading="lazy" alt="Simulated WFC3 detector cutouts of both discs from above and from the side with photon and detector noise"></a>
+  <figcaption>Mock WFC3/UVIS2 cutouts at 75 Mpc. This view uses the original direct-light maps, a circular model of the point-spread function and four 600-second exposures per filter. The images include photon, sky, dark-current and read noise. The input smoothing of 32–200 pc limits the detail we can see.</figcaption>
+</figure>
+
+<p>We also passed the revised populations and scattered light through the camera model. In the central 25.13 kpc of the kinetic case, F555W gives 370 million expected source electrons face-on and 153 million edge-on. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/galaxy/stellar-winds/detector/COMBINED.md">twelve detector products</a> sample the input grid more finely than its physical resolution.</p>
+
+<h2 id="ngc3184">How close is the colour of a real spiral?</h2>
+
+<p>We used the published <a href="https://doi.org/10.1088/0004-637X/703/2/1569">surface photometry of NGC 3184 by Muñoz-Mateos and colleagues</a>, accessed through <a href="https://doi.org/10.26093/cds/vizier.17031569">VizieR at CDS, Strasbourg</a>. To match those measurements we calculated new images in the same Sloan filters and used the same elliptical aperture. We did not read colours off the movie.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-ngc3184.png"><img src="../openmhd-rs/figures/disc-ngc3184.png" width="1548" height="1224" loading="lazy" alt="Radial Sloan g minus r and r minus i colours in NGC 3184 and the models before and after direct extinction"></a>
+  <figcaption>In the annulus from 0.25 to 8.0 kpc, the observed g−r colour is 0.499 mag. The original direct-light models give 0.610 and 0.613 mag. Both are about 0.11 mag too red. The observed colour also becomes bluer with radius more rapidly than either model predicts.</figcaption>
+</figure>
+
+<p>The difference between the two feedback prescriptions is much smaller than the discrepancy with NGC 3184. We need a sample of galaxies, independent constraints on stellar ages and a better measurement of dust before using these colours to select a feedback model.</p>
+
+<h2 id="next">The next resolution test</h2>
+
+<p>The repeat samples each massive component and the disc gas five times more finely. That gives 750,000 dark matter particles, 400,000 disc stars, 125,000 bulge particles and 100,000 disc gas sites before adding the atmosphere. We will measure both directions of flow in the same layers and check how much of each estimate still comes from large cells. The results above all use the original resolution.</p>
+
+<p>In a separate experiment, the expanding gas solver now couples star formation to one black hole that takes mass from gas and returns heat. All <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/cosmology/k08/README.md">25 short numerical controls</a> passed on prepared gas. Forming a resolved elliptical galaxy from cosmological initial conditions remains open.</p>
+
+<p><a href="https://github.com/arm2arm/openmhd-rs-/tree/main/benchmarks/galaxy/stellar-winds">Measurements, checks and reproduction commands</a> · <a href="https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/paper/final/main.pdf">Read the manuscript</a> · <a href="../gallery.html">Simulation gallery</a></p>
