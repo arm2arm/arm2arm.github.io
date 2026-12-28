@@ -3,6 +3,16 @@
  "figures": [
   {
    "group": "Movies",
+   "src": "img/gallery/movie-disc-sph-lloyd-32k.jpg",
+   "w": 1024,
+   "h": 576,
+   "video": "openmhd-rs/movies/disc-sph-lloyd-32k.mp4",
+   "alt": "Two spiral arms wind up in a gas disc represented by SPH particles on the left and moving Voronoi cells on the right.",
+   "caption": "<b>One disc over 288 million years.</b> Each method follows 32,000 elements. The bars show the fraction of particles or cells on each timestep. <a href=\"blog/openmhd-rs-adaptive-disc-2026-12-28.html\">Compare the results</a> · <a href=\"openmhd-rs/movies/disc-sph-lloyd-32k-4k.mp4\">4K movie</a>.",
+   "wide": true
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-disc-sph-lloyd.jpg",
    "w": 1024,
    "h": 576,
