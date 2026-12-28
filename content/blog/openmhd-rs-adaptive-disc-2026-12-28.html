@@ -1,0 +1,69 @@
+<p>How large a circle would you have to draw around the centre of a rotating disc to enclose half its gas? After 288 million years, the particle calculation gives a radius of 5,438 parsecs. The moving mesh gives 5,428. Look inside that circle, though, and the two discs have quite different textures.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="metadata" width="1920" height="1080" poster="../openmhd-rs/movies/disc-sph-lloyd-32k.poster.jpg" aria-label="A gas disc rotating for 288 million years, with SPH particles on the left and moving Voronoi cells on the right. Coloured bars show the fraction of each disc on each timestep.">
+    <source src="../openmhd-rs/movies/disc-sph-lloyd-32k.mp4" type="video/mp4">
+    <a href="../openmhd-rs/movies/disc-sph-lloyd-32k.mp4">Watch the side-by-side movie</a>
+  </video>
+  <figcaption><strong>288 million years in 16 seconds.</strong> The dots mark individual particles. The dark lines trace the cell edges saved by the simulation. Both views span 28 kiloparsecs and share a density scale. We saved 193 pairs of snapshots at intervals of 1.5 million years.<br>
+  <a href="../openmhd-rs/movies/disc-sph-lloyd-32k.mp4">1080p movie (40 MB)</a> · <a href="../openmhd-rs/movies/disc-sph-lloyd-32k-4k.mp4">4K movie (75 MB)</a> · <a href="../openmhd-rs/figures/disc-sph-lloyd-32k-start.jpg">First frame</a> · <a href="../openmhd-rs/figures/disc-sph-lloyd-32k-end.jpg">Last frame</a></figcaption>
+</figure>
+
+<p>In <a href="openmhd-rs-sph-lloyd-disc-2026-12-27.html">our first experiment</a> we followed 6,400 particles and 6,400 cells for 144 million years. This time we used five times as many of each, let different parts of the disc take different timesteps and ran for twice as long.</p>
+
+<p>We gave both calculations the same starting positions, velocities, masses and thermal energies. The three billion solar masses of gas orbit in the gravity of a fixed halo. We put two spiral arms into the disc at the start. Gas near the centre goes around faster, winding the arms ever tighter.</p>
+
+<h2 id="inside">A closer look at the centre</h2>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-sph-lloyd-32k-end.jpg"><img src="../openmhd-rs/figures/disc-sph-lloyd-32k-centre.jpg" width="1416" height="600" loading="lazy" alt="The inner disc at 288 million years. The particle calculation shows a mottled centre on the left. The cells on the right trace smoother, tightly wound bands."></a>
+  <figcaption>Each close-up spans the central 11.2 kiloparsecs. The bands are easier to follow through the moving cells on the right. <a href="../openmhd-rs/figures/disc-sph-lloyd-32k-end.jpg">See both discs at full resolution</a>.</figcaption>
+</figure>
+
+<p>On the left, each particle in smoothed particle hydrodynamics (SPH) carries a fixed mass. We estimate the gas density by smoothing neighbouring particles together. On the right, each point owns the region closer to it than to any other point. Gas can cross the edges of these Voronoi cells. A small Lloyd correction steers each point towards the predicted centre of its cell as the disc turns.</p>
+
+<table class="bench-table post-table">
+  <caption>After 288 million years, with 32,000 particles or cells per disc</caption>
+  <thead><tr><th scope="col">Measurement</th><th scope="col">SPH</th><th scope="col">Lloyd mesh</th></tr></thead>
+  <tbody>
+    <tr><td>Turns of the original ring near 6 kpc</td><td>1.3527</td><td>1.3535</td></tr>
+    <tr><td>Final speed in that ring, km/s</td><td>172.40</td><td>172.56</td></tr>
+    <tr><td>Half-mass radius, kpc</td><td>5.4383</td><td>5.4281</td></tr>
+    <tr><td>Change in angular momentum</td><td>−0.00115%</td><td>−0.00084%</td></tr>
+  </tbody>
+</table>
+
+<p>For the turn count we follow the particles and mesh points that started between 5.5 and 6.5 kiloparsecs from the centre. For the speed we measure the gas in that ring at the end. A moving cell can contain different gas by then.</p>
+
+<h2 id="rings">Where the gas ended up</h2>
+
+<p>We divided the disc into rings one kiloparsec wide and counted the fraction of the total mass in each. We then added up the absolute differences between corresponding rings and divided by two. This gives the fraction of gas we would have to move between rings to make the two profiles match.</p>
+
+<p>At <a href="../openmhd-rs/movies/disc-sph-lloyd-32k.poster.jpg">144 million years</a>, the end of the earlier experiment, that fraction fell from <strong>3.93% to 1.01%</strong>. By 288 million years it had grown to <strong>1.49%</strong>. Some individual rings differ more. Between 3 and 4 kiloparsecs the final surface density is 16.13 solar masses per square parsec in SPH and 17.60 on the mesh.</p>
+
+<p>We changed both the sampling and the timesteps. The closer agreement at 144 million years cannot tell us how much each change contributed, or which method is more accurate.</p>
+
+<h2 id="timesteps">When two cells need a shorter step</h2>
+
+<p>Watch the coloured bars beneath each disc. Every 375,000 years each particle or cell chooses a step based on local gas motion, sound speed and gravity. Neighbours can differ by at most a factor of two when the steps are chosen. Both discs used steps of 375,000, 187,500 and 93,750 years.</p>
+
+<figure class="post-fig">
+  <a class="fig-link" href="../openmhd-rs/figures/disc-sph-lloyd-32k.png"><img src="../openmhd-rs/figures/disc-sph-lloyd-32k.png" width="2208" height="1376" loading="lazy" alt="The fractions of SPH particles on the three timesteps stay nearly steady. The fractions of Lloyd cells vary, with brief use of a fourth level. The radial density profiles mostly overlap at 144 and 288 million years."></a>
+  <figcaption>Above, the share of particles and cells on each timestep, including the thin gas outside the disc. Orange diamonds mark the six intervals in which the mesh used its shortest step. Five of them fall so close together near the end that they overlap. Below, the gas density in each ring at the midpoint and end of the movie.</figcaption>
+</figure>
+
+<p>At 221.25 million years just two cells needed a fourth level, <strong>46,875 years</strong>. It happened between movie frames. The short step returned briefly near the end. Pause at 285 million years to see it register on the right.</p>
+
+<p>Compared with updating every element at the shortest step in each interval, the adaptive schedule cut the number of particle updates by 41% and cell updates by 51%. Interactions across pairs and faces still run at the finest step so both sides exchange momentum together. Those percentages count updates. We did not measure a speedup.</p>
+
+<h2 id="data">Limits and measurements</h2>
+
+<p>The disc is a thin gas layer. It has no self-gravity, cooling, star formation or magnetic field. The arms were present from the start, so this experiment tests how two methods follow a pattern as it winds up. It cannot explain how a spiral galaxy forms its arms.</p>
+
+<p>As a check, we repeated the first three million years using fixed steps of 93,750 years. The root mean square distance between matching points in the adaptive and fixed runs was 0.0078 parsecs for the particles and 0.0084 parsecs for the mesh. This short comparison cannot bound the error over 288 million years.</p>
+
+<p><a href="../openmhd-rs/data/disc-sph-lloyd-32k/measurements.json">Results (JSON)</a> · <a href="../openmhd-rs/data/disc-sph-lloyd-32k/profiles.csv">Ring densities (CSV)</a> · <a href="../openmhd-rs/data/disc-sph-lloyd-32k/controls.json">Fixed-step comparisons at 3 Myr</a></p>
+
+<p>Download the <a href="../openmhd-rs/data/disc-sph-lloyd-32k/sph-frames.csv">SPH</a> and <a href="../openmhd-rs/data/disc-sph-lloyd-32k/lloyd-frames.csv">Voronoi</a> measurements for each frame, or the complete timestep counts for <a href="../openmhd-rs/data/disc-sph-lloyd-32k/sph-clocks.csv">particles</a> and <a href="../openmhd-rs/data/disc-sph-lloyd-32k/lloyd-clocks.csv">cells</a>. Each row of the timestep tables covers 0.375 million years. Level 0 is the longest step and each successive level halves it.</p>
+
+<p><a href="openmhd-rs-sph-lloyd-disc-2026-12-27.html">The original 6,400-element experiment</a> · <a href="openmhd-rs-software-architecture-2026-12-27.html">Inside OpenMHD-RS</a> · <a href="../gallery.html">Simulation gallery</a></p>

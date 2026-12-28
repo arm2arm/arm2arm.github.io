@@ -3,6 +3,18 @@
  "intro": "Essays on astrophysics, artificial intelligence and scientific research",
  "posts": [
   {
+   "slug": "openmhd-rs-adaptive-disc-2026-12-28",
+   "date": "2026-12-28",
+   "title": "The same gas disc, 288 million years later",
+   "subtitle": "32,000 SPH particles and 32,000 moving Voronoi cells with adaptive timesteps",
+   "summary": "After 288 million years the two calculations put half the gas within radii that differ by just ten parsecs. A side-by-side movie shows where the methods still disagree and how the timesteps change.",
+   "tags": [
+    "OpenMHD-RS",
+    "Galaxies",
+    "Numerical Methods"
+   ]
+  },
+  {
    "slug": "redefining-research-ai-and-scientific-expertise-07-11-2026",
    "date": "2026-11-08",
    "title": "Redefining Research: When AI Does the Science, Who Becomes the Scientist?",
@@ -210,6 +222,7 @@
   {
    "slug": "openmhd-rs-sph-lloyd-disc-2026-12-27",
    "date": "2026-12-27",
+   "updated": "2026-12-28",
    "title": "One gas disc, followed as particles and as cells",
    "subtitle": "SPH and a moving Voronoi mesh side by side for 144 million years",
    "summary": "The same rotating gas disc, computed with particles and with a moving mesh. The rotation agrees to within 0.003 turns. The inner disc does not, and the tidier mesh is not the one closer to the particles.",
