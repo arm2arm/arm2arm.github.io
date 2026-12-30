@@ -1,4 +1,15 @@
 /* Scoped to the development, usage and disc reports. */
+/* For this deep link, reserve Spectral's 68ch width in the fallback font.
+   Let the browser track the target as text reflows instead of animating
+   to the position calculated before the fonts arrived. */
+.blog-prose:has(> #orszag-tang-vortex:target) { max-width: 34em; }
+html:has(#orszag-tang-vortex:target) { scroll-behavior: auto; }
+#orszag-tang-vortex video {
+  /* Leave 16px above and below the player on short screens. */
+  max-width: calc((100svh - var(--nav-h) - 32px) * 16 / 9);
+  margin-inline: auto;
+}
+
 .blog-prose > #december-26:first-child { margin-top: 0; }
 .blog-prose .post-table.roadmap-tally { display: table; font-variant-numeric: tabular-nums; }
 .blog-prose .roadmap-tally :is(td, th) { min-width: 0; line-height: 1.4; }
