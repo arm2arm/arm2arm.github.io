@@ -40,17 +40,17 @@
 })();
 </script>
 <title>OpenMHD-RS Development Progress Report — Dr. Arman Khalatyan</title>
-<meta name="description" content="All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.">
+<meta name="description" content="All 92 core and release decisions are closed, with 135 of 144 roadmap items checked. Watch the New Year 2027 showreel and follow the remaining disc and cosmology questions.">
 <link rel="canonical" href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Dr. Arman Khalatyan">
 <meta property="og:title" content="OpenMHD-RS Development Progress Report — Dr. Arman Khalatyan">
-<meta property="og:description" content="All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.">
+<meta property="og:description" content="All 92 core and release decisions are closed, with 135 of 144 roadmap items checked. Watch the New Year 2027 showreel and follow the remaining disc and cosmology questions.">
 <meta property="og:url" content="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html">
 <meta property="og:image" content="https://arm2arm.github.io/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/atom+xml" title="Dr. Arman Khalatyan — Blog" href="https://arm2arm.github.io/blog/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"], "dateModified": "2026-12-27"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenMHD-RS Development Progress Report", "description": "All 92 core and release decisions are closed, with 135 of 144 roadmap items checked. Watch the New Year 2027 showreel and follow the remaining disc and cosmology questions.", "datePublished": "2026-12-11", "url": "https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html", "author": {"@type": "Person", "name": "Dr. Arman Khalatyan", "url": "https://arm2arm.github.io/"}, "keywords": ["Computational Astrophysics", "Simulations", "OpenMHD-RS"], "dateModified": "2026-12-31"}</script>
 <link rel="stylesheet" href="../assets/openmhd-record.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,13 +132,42 @@
 </script>
 <main id="main">
 <div class="pagehead post-head"><div class="wrap">
-  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · Updated <time datetime="2026-12-27">27 December 2026</time> · 22 min read</p>
+  <p class="meta"><a href="index.html">← Blog</a> · <time datetime="2026-12-11">11 December 2026</time> · Updated <time datetime="2026-12-31">31 December 2026</time> · 24 min read</p>
   <h1>OpenMHD-RS Development Progress Report</h1>
   <p class="meta">Dr. Arman Khalatyan · Computational Astrophysics · Simulations · OpenMHD-RS</p>
 </div></div>
 <section class="section">
   <div class="wrap">
     <article class="blog-prose">
+<h2 id="december-31">31 December · What Rust can do — a New Year 2027 showreel</h2>
+
+<p>We closed 2026 with a 75-second showreel built from real OpenMHD-RS outputs. Six 3D-framed windows play in a loop, and the camera pushes into each one in turn: the 64³ Orszag–Tang vortex in three dimensions, an adaptive Voronoi mesh, a rotating disc with 15,000 cells, a galaxy disc with stellar winds, the planar gas and dark matter cosmic web, and a collisionless merger with a 3D Voronoi view. The film then grows the knowledge graph to its 26 December snapshot beside counters for 3,714 commits, 204,568 lines of Rust, 115 works and named methods, and 54 tracked components.</p>
+
+<figure class="post-fig" id="newyear-2027-showreel">
+  <video controls playsinline preload="metadata" width="1920" height="1080" poster="../openmhd-rs/movies/newyear-2027-showreel.poster.webp" aria-label="OpenMHD-RS New Year 2027 showreel: six looping simulation panels, milestones since November and the knowledge graph" aria-describedby="newyear-caption">
+    <source src="../openmhd-rs/movies/newyear-2027-showreel-hd.mp4" type="video/mp4">
+    <a href="../openmhd-rs/movies/newyear-2027-showreel-hd.mp4">Watch the New Year 2027 showreel</a>
+  </video>
+  <figcaption id="newyear-caption"><strong>What Rust can do · 75 seconds.</strong> Full HD 1920 × 1080 at 30 frames per second. The original score was synthesized from scratch in NumPy at 120 BPM in D minor, resolving to D major for the finale. It contains no samples or third-party audio and is mastered at −14.5 LUFS. Each of the six simulation windows is a ten-second seamless loop. <a href="../openmhd-rs/movies/newyear-2027-showreel-hd.mp4">Open the HD movie</a> (63 MB) · <a href="https://github.com/arm2arm/openmhd-rs-">OpenMHD-RS on GitHub</a></figcaption>
+</figure>
+
+<p>The windows are an outreach tour, not new validation claims. The vortex is the synchronized Drift run on a fixed 64³ periodic mesh. The adaptive mesh is a passive refinement replay driven by the OpenMHD-RS planar Orszag–Tang flow. The rotating disc, galaxy winds and planar cosmic web use separate non-magnetic solvers. The merger’s Voronoi cells are reconstructed from Rust gravity trajectories. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/CORE_SOLVER_LIMITS.md">solver limits</a> and the <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/ROADMAP.md">roadmap</a> keep the failed checks and open work beside these results.</p>
+
+<div class="fig-grid">
+  <figure class="post-fig">
+    <a class="fig-link" href="../openmhd-rs/figures/newyear-2027/focus.webp"><img loading="lazy" src="../openmhd-rs/figures/newyear-2027/focus.webp" width="1920" height="1080" alt="A 3D-framed panel of cyan magnetic field lines and amber current sheets in the 64³ Orszag–Tang vortex, beside the text “Ideal MHD in 3D” and “64³ periodic cells”."></a>
+    <figcaption>Ideal MHD in 3D. Cyan lines trace the magnetic field and amber marks current sheets in the 64³ Orszag–Tang vortex. The frame is tilted in perspective as the camera pushes in. <a href="../openmhd-rs/figures/newyear-2027/focus.webp">Open the still</a></figcaption>
+  </figure>
+  <figure class="post-fig">
+    <a class="fig-link" href="../openmhd-rs/figures/newyear-2027/knowledge-graph.webp"><img loading="lazy" src="../openmhd-rs/figures/newyear-2027/knowledge-graph.webp" width="1920" height="1080" alt="A 3D-framed graph evolution panel beside counters for 3,714 commits, 204,568 lines of Rust, 115 works and named methods, and 54 tracked components."></a>
+    <figcaption>Everything connects. The knowledge graph grows to the 26 December snapshot beside the project counters. A reactive node-link background sits behind the floating panel. <a href="../openmhd-rs/figures/newyear-2027/knowledge-graph.webp">Open the still</a></figcaption>
+  </figure>
+</div>
+
+<h3 id="latest-roadmap">Where the roadmap stands on 30 December</h3>
+
+<p><strong>135 of 144 roadmap items are checked (93.8%), including all 92 core and release decisions.</strong> A checked item records a decision and can keep a failed limit on record. Three disc items and six cosmology items remain open. The owner closed the C1 item on matched 3D cosmological initial conditions on 30 December with one failed halo count recorded: at softening 0.02 comoving Mpc/h the coarse clock found 35 halos of 256–511 particles where the local clock found 42. The difference of seven exceeds the allowed 6.48. <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/cosmology/nonlinear-clock/softening/histories/closure.json">Read the closure record</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/main/docs/DEVELOPMENT_UPDATE_20261230.md">Read the 30 December update</a></p>
+
 <h2 id="december-27">27 December · Stellar winds and synthetic observations</h2>
 
 <p>In a matched pair of isolated discs, the mean outward rate at 1 kpc is 0.200 versus 0.0084 solar masses per year. Returning gas dominates both estimates. The <a href="openmhd-rs-winds-hubble-dust-2026-12-27.html">movies and measurements</a> follow the stars, gas and dust, including a comparison with NGC 3184. A separate expanding-box experiment passes 25 short source checks on prepared gas. The resolved cosmological galaxy comparison remains open.</p>
@@ -215,6 +244,7 @@
 <nav class="toc" aria-label="Report sections">
   <div class="toc-title">In this report</div>
   <ol>
+    <li><a href="#december-31">The New Year 2027 showreel and the 30 December roadmap</a></li>
     <li><a href="#december-26">The 26 December roadmap and magnetic transport</a></li>
     <li><a href="#december-16">What changed on 16 December</a></li>
     <li><a href="#gas-box">What refinement changed</a></li>

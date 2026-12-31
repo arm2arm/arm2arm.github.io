@@ -10,7 +10,7 @@ html:has(#orszag-tang-vortex:target) { scroll-behavior: auto; }
   margin-inline: auto;
 }
 
-.blog-prose > #december-26:first-child { margin-top: 0; }
+.blog-prose > #december-31:first-child { margin-top: 0; }
 .blog-prose .post-table.roadmap-tally { display: table; font-variant-numeric: tabular-nums; }
 .blog-prose .roadmap-tally :is(td, th) { min-width: 0; line-height: 1.4; }
 .blog-prose .roadmap-tally [scope="row"] {
