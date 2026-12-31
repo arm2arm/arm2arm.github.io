@@ -70,10 +70,10 @@
   {
    "slug": "openmhd-rs-development-progress-report",
    "date": "2026-12-11",
-   "updated": "2026-12-27",
+   "updated": "2026-12-31",
    "title": "OpenMHD-RS Development Progress Report",
    "subtitle": "How far the magnetic solver, discs and cosmological boxes have come",
-   "summary": "All 92 core and release decisions are closed. Follow the remaining 24 disc and cosmology items, and see why a growing magnetic wave still leaves the stress uncertain.",
+   "summary": "All 92 core and release decisions are closed, with 135 of 144 roadmap items checked. Watch the New Year 2027 showreel and follow the remaining disc and cosmology questions.",
    "tags": [
     "Computational Astrophysics",
     "Simulations",
