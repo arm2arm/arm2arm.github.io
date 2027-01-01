@@ -3,6 +3,26 @@
  "figures": [
   {
    "group": "Movies",
+   "src": "openmhd-rs/movies/kh-2027-voronoi.poster.jpg",
+   "w": 1280,
+   "h": 720,
+   "video": "openmhd-rs/movies/kh-2027-voronoi.mp4",
+   "alt": "Bright gas spelling 2027 curls into spirals. A close-up shows the moving Voronoi cells at the foot of the second 2.",
+   "caption": "<b>Writing 2027 in gas.</b> An 8× close-up shows the moving cells inside a vortex. <a href=\"blog/openmhd-rs-kelvin-helmholtz-2027-01-01.html\">How the digits dissolve</a>.",
+   "wide": true
+  },
+  {
+   "group": "Movies",
+   "src": "openmhd-rs/movies/kh-2027.poster.jpg",
+   "w": 1280,
+   "h": 720,
+   "video": "openmhd-rs/movies/kh-2027.mp4",
+   "alt": "The tips of the orange digits in 2027 roll up against a purple background on a fine grid of square cells.",
+   "caption": "<b>2027 on a fixed grid.</b> The same gas streams past its surroundings on 3,840 × 2,160 square cells. <a href=\"blog/openmhd-rs-kelvin-helmholtz-2027-01-01.html#fixed\">Compare the two movies</a>.",
+   "wide": true
+  },
+  {
+   "group": "Movies",
    "src": "img/gallery/movie-disc-sph-lloyd-32k.jpg",
    "w": 1024,
    "h": 576,

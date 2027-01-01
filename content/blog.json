@@ -3,6 +3,18 @@
  "intro": "Essays on astrophysics, artificial intelligence and scientific research",
  "posts": [
   {
+   "slug": "openmhd-rs-kelvin-helmholtz-2027-01-01",
+   "date": "2027-01-01",
+   "title": "Writing 2027 in gas",
+   "subtitle": "The Kelvin–Helmholtz instability on a moving Voronoi mesh and a fixed grid",
+   "summary": "The gas inside the digits streams to the right while the gas around them flows to the left. Watch the foot of the second 2 curl into a spiral, first on a moving mesh and then on a finer fixed grid.",
+   "tags": [
+    "OpenMHD-RS",
+    "Fluid Dynamics",
+    "Simulations"
+   ]
+  },
+  {
    "slug": "openmhd-rs-adaptive-disc-2026-12-28",
    "date": "2026-12-28",
    "title": "The same gas disc, 288 million years later",

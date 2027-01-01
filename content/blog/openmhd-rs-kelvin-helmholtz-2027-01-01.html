@@ -1,0 +1,41 @@
+<p>We wrote 2027 in gas. Inside the digits the gas is twice as dense as its surroundings and streams to the right. Outside, even in the hole in the 0, the gas streams to the left. The pressure starts out the same everywhere. Watch the foot of the second 2 as the digits dissolve into vortices.</p>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/kh-2027-voronoi.poster.jpg" aria-label="Gas spelling 2027 rolls up into spirals. The view zooms in on the moving cells at the foot of the second 2, then pulls back.">
+    <source src="../openmhd-rs/movies/kh-2027-voronoi.mp4" type="video/mp4">
+    <a href="../openmhd-rs/movies/kh-2027-voronoi.mp4">Watch the moving mesh movie</a>
+  </video>
+  <figcaption><strong>Moving Voronoi mesh.</strong> Brighter colours mark denser gas. At 8× magnification the thin lines trace the edges of the actual cells in the calculation. <a href="../openmhd-rs/movies/kh-2027-voronoi.mp4">Open the movie (37 MB)</a>.</figcaption>
+</figure>
+
+<p>Along the flat base of the 2 the streams slide past each other. A small ripple in the boundary can grow as it draws energy from the relative motion of the gas. The ripple steepens and rolls up, carrying a tongue of dense gas around with it. This is the <strong>Kelvin–Helmholtz instability</strong>.</p>
+
+<p>Pause in the middle of the close-up. Each polygon belongs to a point moving with the flow. Wherever you are inside that polygon, its point is the nearest one. As the points move past one another, these Voronoi cells change shape and exchange neighbours.</p>
+
+<p>We started with 129,600 cells. Where the density or velocity changed sharply from one cell to the next, we could split a cell in two. In smoother regions we could merge small neighbours. The count in the top left corner reaches 139,317 by the last frame.</p>
+
+<h2 id="fixed">The same digits on a finer grid</h2>
+
+<figure class="post-fig">
+  <video controls loop muted playsinline preload="none" width="1920" height="1080" poster="../openmhd-rs/movies/kh-2027.poster.jpg" aria-label="On a fixed grid the full year stays in view as the ends of the digits stretch into thin curling filaments.">
+    <source src="../openmhd-rs/movies/kh-2027.mp4" type="video/mp4">
+    <a href="../openmhd-rs/movies/kh-2027.mp4">Watch the fixed grid movie</a>
+  </video>
+  <figcaption><strong>Fixed grid.</strong> The gas flows through 3,840 × 2,160 square cells. The view stays wide and the colours show the same range of densities as in the first movie. <a href="../openmhd-rs/movies/kh-2027.mp4">Open the movie (28 MB)</a>.</figcaption>
+</figure>
+
+<p>Both movies show 541 saved states in 19 seconds. We hold the opening frame so you can read the year. After that each frame shows the next saved state, with no interpolation in time. Neither calculation includes a magnetic field.</p>
+
+<p>For the fixed grid we wrote a small time loop just for this benchmark. At each step it calls the OpenMHD-RS flux solver to work out how much mass, momentum and energy cross each cell face.</p>
+
+<p>We also repeated the moving calculation with a constant number of cells. In the last frame we compared the density at each pixel with the fine grid. The average size of the difference was nearly the same for both moving meshes. Splitting and merging gave no clear accuracy advantage. Even on the fixed grid, changing the resolution changed the smallest swirls. Treat those details as illustrations.</p>
+
+<h2 id="test">How fast does one ripple grow?</h2>
+
+<p>We gave the gas a small up-and-down motion with a single wavelength. The outlines of the digits add many wavelengths of their own. At the upright edges the streams run into one another or pull apart, sending waves through the gas. We cannot measure the growth of one isolated ripple from the movie.</p>
+
+<p>For that we used the smooth layers of the <a href="https://arxiv.org/pdf/1111.1764" target="_blank" rel="noopener">reference test by McNally, Lyra and Passy (2012)</a>. We measured how fast the imposed wave grew. The fixed grid passed at all three resolutions.</p>
+
+<p>The moving mesh failed the test overall. In the first attempt the mesh points drifted out of the plane. We repeated the test with the points confined to the plane. On the coarsest mesh of 64 × 64 cells the growth rate was 21.15% too low. The limit was 15%. Both finer meshes, 128 × 128 and 256 × 256, met their growth limits.</p>
+
+<p><a href="https://github.com/arm2arm/openmhd-rs-/blob/cf007781a0e74b2559e89fb1e156bb339d39fb03/benchmarks/kelvin-helmholtz/README.md" target="_blank" rel="noopener">Benchmark setup and measurements</a> · <a href="https://github.com/arm2arm/openmhd-rs-/pull/578" target="_blank" rel="noopener">OpenMHD-RS pull request 578</a></p>
